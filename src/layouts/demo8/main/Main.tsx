@@ -36,12 +36,12 @@ const Main = () => {
         <div className="flex flex-col lg:flex-row grow pt-[--tw-header-height] lg:pt-0">
           <Sidebar />
 
-          <div className="flex flex-col grow rounded-xl bg-[--tw-content-bg] dark:bg-[--tw-content-bg-dark] border border-gray-300 dark:border-gray-200 lg:ms-[--tw-sidebar-width] mt-0 lg:mt-5 m-5 ml-8">
-            <div className="flex flex-col grow lg:scrollable-y-auto lg:[scrollbar-width:auto] lg:light:[--tw-scrollbar-thumb-color:var(--tw-content-scrollbar-color)] pt-5">
+          <div className="flex flex-col grow bg-[--tw-content-bg] dark:bg-[--tw-content-bg-dark] dark:border-gray-200 lg:ms-[--tw-sidebar-width] mt-0">
+            <div className="flex flex-col grow lg:scrollable-y-auto lg:[scrollbar-width:auto] lg:light:[--tw-scrollbar-thumb-color:var(--tw-content-scrollbar-color)]">
               <main className="grow" role="content">
-                <Toolbar>
+                
+                {/* <Toolbar>
                   <ToolbarHeading />
-
                   <ToolbarActions>
                     <button
                       onClick={handleOpen}
@@ -83,7 +83,7 @@ const Main = () => {
                       Export
                     </Link>
                   </ToolbarActions>
-                </Toolbar>
+                </Toolbar> */}
 
                 <Outlet />
               </main>

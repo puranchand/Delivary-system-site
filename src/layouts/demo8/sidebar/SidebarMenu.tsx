@@ -22,43 +22,55 @@ const SidebarMenu = () => {
   const primaryMenuConfig = getMenuConfig('primary');
   const megaMenuConfig = getMenuConfig('mega');
   const { isRTL } = useLanguage();
+  console.log(primaryMenuConfig, "primaryMenuConfig")
   const menuConfig = [
     {
       title: 'Dashboard',
-      icon: 'element-11',
+      type: 'img',
+      icon: toAbsoluteUrl('/media/app/sidebar/dashboard-menu-icon.svg'),
       path: '/'
     },
     {
       title: 'Operation',
       type: 'img',
-      icon: 'setting-2',
-      // toAbsoluteUrl('/media/app/cogwheel.svg'),
-      children: primaryMenuConfig?.[2].children
+      icon: toAbsoluteUrl('/media/app/sidebar/cogwheel.svg'),
+      path: '/operation',
+      // children: primaryMenuConfig?.[2].children
     },
     {
       title: 'Drivers',
-      icon: 'profile-circle',
-      children: primaryMenuConfig?.[3].children
+      type: 'img',
+      icon: toAbsoluteUrl('/media/app/sidebar/Driver-icon.svg'),
+      path: '/drivers',
+      // children: primaryMenuConfig?.[3].children
     },
     {
       title: 'Vehicles',
-      icon: 'delivery-geolocation',
-      children: primaryMenuConfig?.[4].children
+      type: 'img',
+      icon: toAbsoluteUrl('/media/app/sidebar/delivery-icon.svg'),
+      path: '/vehicles',
+      // children: primaryMenuConfig?.[4].children
     },
     {
       title: 'Customers',
-      icon: 'people',
-      children: primaryMenuConfig?.[4].children
+      type: 'img',
+      icon: toAbsoluteUrl('/media/app/sidebar/customer-icon.svg'),
+      path: '/customers',
+      // children: primaryMenuConfig?.[4].children
     },
     {
       title: 'Shipments',
-      icon: 'courier',
-      children: primaryMenuConfig?.[4].children
+      type: 'img',
+      icon: toAbsoluteUrl('/media/app/sidebar/distribution-icon.svg'),
+      path: '/shipments',
+      // children: primaryMenuConfig?.[4].children
     },
     {
       title: 'Settings',
-      icon: 'setting-2',
-      children: megaMenuConfig?.[5].children
+      type: 'img',
+      icon: toAbsoluteUrl('/media/app/sidebar/setting-icon.svg'),
+      path: '/settings',
+      // children: megaMenuConfig?.[5].children
     }
   ];
 
@@ -110,14 +122,14 @@ const SidebarMenu = () => {
                   text-gray-600
                 "
               >
-                {/* {item.type === "img" ? 
+                {item.type === "img" ?
                   <img
                     src={item.icon}
-                    className="w-7 h-auto active-svg"
+                    className="active-svg"
                   />
-                :  */}
-                <KeenIcon icon={item.icon} className="text-1.5xl" />
-                {/* } */}
+                  :
+                  <KeenIcon icon={item.icon} className="text-1.5xl" />
+                }
               </MenuIcon>
             )}
             <MenuTitle
@@ -165,7 +177,16 @@ const SidebarMenu = () => {
                   text-gray-600
                 "
               >
-                <KeenIcon icon={item.icon} className="text-1.5xl" />
+                {item.type === "img" ?
+                  <img
+                    src={item.icon}
+                    className="active-svg"
+                  />
+                  :
+                  <KeenIcon icon={item.icon} className="text-1.5xl" />
+                }
+
+                {/* <KeenIcon icon={item.icon} className="text-1.5xl" /> */}
               </MenuIcon>
             )}
             <MenuTitle

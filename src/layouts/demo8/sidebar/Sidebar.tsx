@@ -55,7 +55,7 @@ const Sidebar = () => {
 
   const renderContent = () => {
     return (
-      <div className="grow lg:grow-0 lg:fixed top-0 bottom-0 z-20 flex flex-col items-stretch shrink-0 bg-[--tw-page-bg] dark:bg-[--tw-page-bg-dark] px-2 proway-sideBar">
+      <div className="grow lg:grow-0 lg:fixed top-0 bottom-0 z-20 flex flex-col items-stretch shrink-0 bg-[--tw-content-bg] dark:bg-[--tw-page-bg-dark] px-2 proway-sideBar">
         {desktopMode && (
           <div
             ref={headerRef}
