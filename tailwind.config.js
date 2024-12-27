@@ -1,7 +1,7 @@
 module.exports = {
   content: ['index.html', './src/**/*.{ts,tsx}'],
   safelist: [
-    'demo8',
+    'demo1',
     'hidden',
     'ki-filled',
     'ki-outline',

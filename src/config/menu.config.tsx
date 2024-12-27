@@ -3,20 +3,21 @@ import { type TMenuConfig } from '@/components/menu';
 export const MENU_SIDEBAR: TMenuConfig = [
   {
     title: 'Dashboards',
+    icon: 'element-11',
     children: [
       {
-        title: 'Dashboard',
+        title: 'Light Sidebar',
         path: '/'
       },
-      // {
-      //   title: 'Dark Sidebar',
-      //   path: '/dark-sidebar'
-      // }
+      {
+        title: 'Dark Sidebar',
+        path: '/dark-sidebar'
+      }
     ]
   },
-  // {
-  //   heading: 'User'
-  // },
+  {
+    heading: 'User'
+  },
   {
     title: 'Public Profile',
     icon: 'profile-circle',
@@ -28,53 +29,53 @@ export const MENU_SIDEBAR: TMenuConfig = [
             title: 'Default',
             path: '/public-profile/profiles/default'
           },
-          // {
-          //   title: 'Creator',
-          //   path: '/public-profile/profiles/creator'
-          // },
-          // {
-          //   title: 'Company',
-          //   path: '/public-profile/profiles/company'
-          // },
-          // {
-          //   title: 'NFT',
-          //   path: '/public-profile/profiles/nft'
-          // },
-          // {
-          //   title: 'Blogger',
-          //   path: '/public-profile/profiles/blogger'
-          // },
-          // {
-          //   title: 'CRM',
-          //   path: '/public-profile/profiles/crm'
-          // },
-          // {
-          //   title: 'More',
-          //   collapse: true,
-          //   collapseTitle: 'Show less',
-          //   expandTitle: 'Show 4 more',
-          //   dropdownProps: {
-          //     placement: 'right-start'
-          //   },
-          //   children: [
-          //     {
-          //       title: 'Gamer',
-          //       path: '/public-profile/profiles/gamer'
-          //     },
-          //     {
-          //       title: 'Feeds',
-          //       path: '/public-profile/profiles/feeds'
-          //     },
-          //     {
-          //       title: 'Plain',
-          //       path: '/public-profile/profiles/plain'
-          //     },
-          //     {
-          //       title: 'Modal',
-          //       path: '/public-profile/profiles/modal'
-          //     }
-          //   ]
-          // }
+          {
+            title: 'Creator',
+            path: '/public-profile/profiles/creator'
+          },
+          {
+            title: 'Company',
+            path: '/public-profile/profiles/company'
+          },
+          {
+            title: 'NFT',
+            path: '/public-profile/profiles/nft'
+          },
+          {
+            title: 'Blogger',
+            path: '/public-profile/profiles/blogger'
+          },
+          {
+            title: 'CRM',
+            path: '/public-profile/profiles/crm'
+          },
+          {
+            title: 'More',
+            collapse: true,
+            collapseTitle: 'Show less',
+            expandTitle: 'Show 4 more',
+            dropdownProps: {
+              placement: 'right-start'
+            },
+            children: [
+              {
+                title: 'Gamer',
+                path: '/public-profile/profiles/gamer'
+              },
+              {
+                title: 'Feeds',
+                path: '/public-profile/profiles/feeds'
+              },
+              {
+                title: 'Plain',
+                path: '/public-profile/profiles/plain'
+              },
+              {
+                title: 'Modal',
+                path: '/public-profile/profiles/modal'
+              }
+            ]
+          }
         ]
       },
       {

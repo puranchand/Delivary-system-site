@@ -153,7 +153,6 @@ export interface IMenuHeadingProps {
 }
 
 export interface IMenuItemConfig {
-  type: string;
   title?: string;
   disabled?: boolean;
   heading?: string;
@@ -183,10 +182,3 @@ export interface IMenuBreadcrumb {
 }
 
 export type TMenuBreadcrumbs = IMenuBreadcrumb[];
-
-export interface BreadcrumbType {
-  title?: string;
-  path?: string;
-}
-
-export type BreadcrumbTypes = BreadcrumbType[];
