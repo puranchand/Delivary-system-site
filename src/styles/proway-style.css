@@ -15,3 +15,16 @@
 .menu-item .menu-link:hover .menu-icon .active-svg {
     filter: invert(47%) sepia(34%) saturate(7258%) hue-rotate(198deg) brightness(100%) contrast(102%) !important;
 }
+
+.operation-header {
+    box-shadow: 1px 0px 10px 0px #646262;
+    width: calc(100% - 112px);
+}
+
+.menu-link.active-opration .menu-icon .active-svg, .menu-link.active-opration .menu-title {
+    filter: invert(47%) sepia(34%) saturate(7258%) hue-rotate(198deg) brightness(100%) contrast(102%) !important;
+}
+
+.menu-link:hover .menu-icon .active-svg, .menu-link:hover.active-opration .menu-title {
+    filter: invert(47%) sepia(34%) saturate(7258%) hue-rotate(198deg) brightness(100%) contrast(102%) !important;
+}

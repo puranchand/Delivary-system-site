@@ -183,3 +183,10 @@ export interface IMenuBreadcrumb {
 }
 
 export type TMenuBreadcrumbs = IMenuBreadcrumb[];
+
+export interface BreadcrumbType {
+  title?: string;
+  path?: string;
+}
+
+export type BreadcrumbTypes = BreadcrumbType[];
