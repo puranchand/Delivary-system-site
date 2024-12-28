@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 import { KeenIcon } from '@/components/keenicons';
 import {
   IMenuItemConfig,
@@ -11,18 +12,13 @@ import {
   MenuSub,
   MenuTitle
 } from '@/components/menu';
-import { useMenus } from '@/providers';
 import { useResponsive } from '@/hooks';
 import { useLanguage } from '@/i18n';
 import { toAbsoluteUrl } from '@/utils';
 
 const SidebarMenu = () => {
   const isDesktop = useResponsive('up', 'lg');
-  const { getMenuConfig } = useMenus();
-  const primaryMenuConfig = getMenuConfig('primary');
-  const megaMenuConfig = getMenuConfig('mega');
   const { isRTL } = useLanguage();
-  console.log(primaryMenuConfig, 'primaryMenuConfig');
   const menuConfig = [
     {
       title: 'Dashboard',
@@ -35,7 +31,6 @@ const SidebarMenu = () => {
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/cogwheel.svg'),
       path: '/operation'
-      // children: primaryMenuConfig?.[2].children
     },
     {
       title: 'Drivers',
