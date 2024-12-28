@@ -153,7 +153,7 @@ export interface IMenuHeadingProps {
 }
 
 export interface IMenuItemConfig {
-  type: string;
+  type?: string;
   title?: string;
   disabled?: boolean;
   heading?: string;
