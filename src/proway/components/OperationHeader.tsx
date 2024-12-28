@@ -21,13 +21,13 @@ const routeConfig: any = [
     {
         title: 'Plotting',
         type: 'img',
-        icon: toAbsoluteUrl('/media/app/opration-icon/mapping.svg'),
+        icon: toAbsoluteUrl('/media/app/opration-icon/plotting.svg'),
         path: '/operation/plotting'
     },
     {
         title: 'Plans',
         type: 'img',
-        icon: toAbsoluteUrl('/media/app/opration-icon/order-processing.svg'),
+        icon: toAbsoluteUrl('/media/app/opration-icon/plans.svg'),
         path: '/operation/plans'
     },
     {
