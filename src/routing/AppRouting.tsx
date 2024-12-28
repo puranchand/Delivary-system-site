@@ -2,7 +2,7 @@ import { ReactElement, useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
 import { useAuthContext } from '@/auth';
 import { useLoaders } from '@/providers';
-import { AppRoutingSetup } from '.';
+import { AppRoutes } from '.';
 
 const AppRouting = (): ReactElement => {
   const { setProgressBarLoader } = useLoaders();
@@ -45,7 +45,7 @@ const AppRouting = (): ReactElement => {
     }
   }, [previousLocation]);
 
-  return <AppRoutingSetup />;
+  return <AppRoutes />;
 };
 
 export { AppRouting };
