@@ -22,7 +22,7 @@ const SidebarMenu = () => {
   const primaryMenuConfig = getMenuConfig('primary');
   const megaMenuConfig = getMenuConfig('mega');
   const { isRTL } = useLanguage();
-  console.log(primaryMenuConfig, "primaryMenuConfig")
+  console.log(primaryMenuConfig, 'primaryMenuConfig');
   const menuConfig = [
     {
       title: 'Dashboard',
@@ -34,42 +34,42 @@ const SidebarMenu = () => {
       title: 'Operation',
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/cogwheel.svg'),
-      path: '/operation',
+      path: '/operation'
       // children: primaryMenuConfig?.[2].children
     },
     {
       title: 'Drivers',
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/Driver-icon.svg'),
-      path: '/drivers',
+      path: '/drivers'
       // children: primaryMenuConfig?.[3].children
     },
     {
       title: 'Vehicles',
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/delivery-icon.svg'),
-      path: '/vehicles',
+      path: '/vehicles'
       // children: primaryMenuConfig?.[4].children
     },
     {
       title: 'Customers',
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/customer-icon.svg'),
-      path: '/customers',
+      path: '/customers'
       // children: primaryMenuConfig?.[4].children
     },
     {
       title: 'Shipments',
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/distribution-icon.svg'),
-      path: '/shipments',
+      path: '/shipments'
       // children: primaryMenuConfig?.[4].children
     },
     {
       title: 'Settings',
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/setting-icon.svg'),
-      path: '/settings',
+      path: '/settings'
       // children: megaMenuConfig?.[5].children
     }
   ];
@@ -122,14 +122,11 @@ const SidebarMenu = () => {
                   text-gray-600
                 "
               >
-                {item.type === "img" ?
-                  <img
-                    src={item.icon}
-                    className="active-svg"
-                  />
-                  :
+                {item.type === 'img' ? (
+                  <img src={item.icon} className="active-svg" />
+                ) : (
                   <KeenIcon icon={item.icon} className="text-1.5xl" />
-                }
+                )}
               </MenuIcon>
             )}
             <MenuTitle
@@ -177,14 +174,11 @@ const SidebarMenu = () => {
                   text-gray-600
                 "
               >
-                {item.type === "img" ?
-                  <img
-                    src={item.icon}
-                    className="active-svg"
-                  />
-                  :
+                {item.type === 'img' ? (
+                  <img src={item.icon} className="active-svg" />
+                ) : (
                   <KeenIcon icon={item.icon} className="text-1.5xl" />
-                }
+                )}
 
                 {/* <KeenIcon icon={item.icon} className="text-1.5xl" /> */}
               </MenuIcon>

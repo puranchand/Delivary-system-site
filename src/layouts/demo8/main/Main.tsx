@@ -39,7 +39,6 @@ const Main = () => {
           <div className="flex flex-col grow bg-[--tw-content-bg] dark:bg-[--tw-content-bg-dark] dark:border-gray-200 lg:ms-[--tw-sidebar-width] mt-0">
             <div className="flex flex-col grow lg:scrollable-y-auto lg:[scrollbar-width:auto] lg:light:[--tw-scrollbar-thumb-color:var(--tw-content-scrollbar-color)]">
               <main className="grow" role="content">
-                
                 {/* <Toolbar>
                   <ToolbarHeading />
                   <ToolbarActions>

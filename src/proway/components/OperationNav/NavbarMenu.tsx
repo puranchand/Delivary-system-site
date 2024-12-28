@@ -10,20 +10,20 @@ const NavbarMenu = () => {
   const items: INavbarMenuItems = [
     {
       title: 'Flash Route',
-      path: '/',
+      path: '/'
     },
     {
       title: 'Batch Route',
-      path: '/',
+      path: '/'
     },
     {
       title: 'Domestic',
-      path: '/',
+      path: '/'
     },
     {
       title: 'International',
-      path: '/',
-    },
+      path: '/'
+    }
   ];
 
   return (

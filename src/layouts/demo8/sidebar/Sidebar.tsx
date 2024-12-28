@@ -62,10 +62,7 @@ const Sidebar = () => {
             className="hidden lg:flex items-center justify-center shrink-0 pt-6 pb-6"
           >
             <Link to="/">
-              <img
-                src={toAbsoluteUrl('/media/app/proway-logo.svg')}
-                className="w-24 h-auto"
-              />
+              <img src={toAbsoluteUrl('/media/app/proway-logo.svg')} className="w-24 h-auto" />
             </Link>
           </div>
         )}

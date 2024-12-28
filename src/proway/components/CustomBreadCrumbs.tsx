@@ -6,7 +6,7 @@ import { TMenuBreadcrumbs } from '@/components/menu';
 
 const CustomBreadCrumbs = (props: any) => {
   const { pathname } = useLocation();
-  const items = props.data
+  const items = props.data;
 
   const renderItems = (items: TMenuBreadcrumbs) => {
     return items.map((item, index) => {
@@ -15,7 +15,7 @@ const CustomBreadCrumbs = (props: any) => {
       return (
         <Fragment key={`root-${index}`}>
           <span
-            className={(item.path == pathname) ? 'text-gray-700' : 'text-gray-700'}
+            className={item.path == pathname ? 'text-gray-700' : 'text-gray-700'}
             key={`item-${index}`}
           >
             {item.title}

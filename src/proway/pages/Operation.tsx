@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react'
+import React, { Fragment, useState } from 'react';
 import OperationHeader from '../components/OperationHeader';
 import { NetworkUserTableTeamCrewPage } from '@/pages/network/user-table/team-crew/NetworkUserTableTeamCrewPage';
 import clsx from 'clsx';
@@ -13,42 +13,34 @@ import OperationWrapper from '../components/OperationWrapper';
 import CustomBreadCrumbs from '../components/CustomBreadCrumbs';
 
 const routeConfig: BreadcrumbTypes = [
-    {
-        title: 'Operation',
-        path: '/operation',
-    },
-    {
-        title: 'Order Processing',
-        path: '/operation/order-processing'
-    },
-]
-
+  {
+    title: 'Operation',
+    path: '/operation'
+  },
+  {
+    title: 'Order Processing',
+    path: '/operation/order-processing'
+  }
+];
 
 const Operation = () => {
-    const [activeTab, setActiveTab] = useState("")
+  const [activeTab, setActiveTab] = useState('');
 
-    
-   
-    return (
-        <OperationWrapper>
-            <div className=''>
-                <div className='ml-7'>
-                    <CustomBreadCrumbs data={routeConfig} />
-                </div>
-                <div className='mt-4 '>
-                    <div className=''>
-                        
-                    </div>
-                    <div className=''>
-                        
-                    </div>
-                </div>
-                <Navbar />
-                <NetworkUserTableTeamCrewPage />
-            </div>
-
-        </OperationWrapper>
-    )
-}
+  return (
+    <OperationWrapper>
+      <div className="">
+        <div className="ml-7">
+          <CustomBreadCrumbs data={routeConfig} />
+        </div>
+        <div className="mt-4 ">
+          <div className=""></div>
+          <div className=""></div>
+        </div>
+        <Navbar />
+        <NetworkUserTableTeamCrewPage />
+      </div>
+    </OperationWrapper>
+  );
+};
 
 export default Operation;
