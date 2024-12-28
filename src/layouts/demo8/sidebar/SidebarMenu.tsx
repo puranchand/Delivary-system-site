@@ -14,6 +14,7 @@ import {
 import { useMenus } from '@/providers';
 import { useResponsive } from '@/hooks';
 import { useLanguage } from '@/i18n';
+import { toAbsoluteUrl } from '@/utils';
 
 const SidebarMenu = () => {
   const isDesktop = useResponsive('up', 'lg');
@@ -21,31 +22,55 @@ const SidebarMenu = () => {
   const primaryMenuConfig = getMenuConfig('primary');
   const megaMenuConfig = getMenuConfig('mega');
   const { isRTL } = useLanguage();
+  console.log(primaryMenuConfig, "primaryMenuConfig")
   const menuConfig = [
     {
-      title: 'Boards',
-      icon: 'chart-line-star',
+      title: 'Dashboard',
+      type: 'img',
+      icon: toAbsoluteUrl('/media/app/sidebar/dashboard-menu-icon.svg'),
       path: '/'
     },
     {
-      title: 'Profiles',
-      icon: 'profile-circle',
-      children: primaryMenuConfig?.[2].children
+      title: 'Operation',
+      type: 'img',
+      icon: toAbsoluteUrl('/media/app/sidebar/cogwheel.svg'),
+      path: '/operation',
+      // children: primaryMenuConfig?.[2].children
     },
     {
-      title: 'Account',
-      icon: 'setting-2',
-      children: primaryMenuConfig?.[3].children
+      title: 'Drivers',
+      type: 'img',
+      icon: toAbsoluteUrl('/media/app/sidebar/Driver-icon.svg'),
+      path: '/drivers',
+      // children: primaryMenuConfig?.[3].children
     },
     {
-      title: 'Network',
-      icon: 'users',
-      children: primaryMenuConfig?.[4].children
+      title: 'Vehicles',
+      type: 'img',
+      icon: toAbsoluteUrl('/media/app/sidebar/delivery-icon.svg'),
+      path: '/vehicles',
+      // children: primaryMenuConfig?.[4].children
     },
     {
-      title: 'Help',
-      icon: 'share',
-      children: megaMenuConfig?.[5].children
+      title: 'Customers',
+      type: 'img',
+      icon: toAbsoluteUrl('/media/app/sidebar/customer-icon.svg'),
+      path: '/customers',
+      // children: primaryMenuConfig?.[4].children
+    },
+    {
+      title: 'Shipments',
+      type: 'img',
+      icon: toAbsoluteUrl('/media/app/sidebar/distribution-icon.svg'),
+      path: '/shipments',
+      // children: primaryMenuConfig?.[4].children
+    },
+    {
+      title: 'Settings',
+      type: 'img',
+      icon: toAbsoluteUrl('/media/app/sidebar/setting-icon.svg'),
+      path: '/settings',
+      // children: megaMenuConfig?.[5].children
     }
   ];
 
@@ -79,10 +104,6 @@ const SidebarMenu = () => {
               rounded-[9px] 
               border 
               border-transparent
-              menu-item-here:border-gray-200 
-              menu-item-here:bg-light 
-              menu-link-hover:bg-light  
-              menu-link-hover:border-gray-200  
               w-[62px]
               h-[60px]
               flex flex-col 
@@ -101,7 +122,14 @@ const SidebarMenu = () => {
                   text-gray-600
                 "
               >
-                <KeenIcon icon={item.icon} className="text-1.5xl" />
+                {item.type === "img" ?
+                  <img
+                    src={item.icon}
+                    className="active-svg"
+                  />
+                  :
+                  <KeenIcon icon={item.icon} className="text-1.5xl" />
+                }
               </MenuIcon>
             )}
             <MenuTitle
@@ -131,10 +159,6 @@ const SidebarMenu = () => {
               rounded-[9px] 
               border 
               border-transparent
-              menu-item-active:border-gray-200 
-              menu-item-active:bg-light 
-              menu-link-hover:bg-light  
-              menu-link-hover:border-gray-200
               w-[62px]
               h-[60px]
               flex 
@@ -153,7 +177,16 @@ const SidebarMenu = () => {
                   text-gray-600
                 "
               >
-                <KeenIcon icon={item.icon} className="text-1.5xl" />
+                {item.type === "img" ?
+                  <img
+                    src={item.icon}
+                    className="active-svg"
+                  />
+                  :
+                  <KeenIcon icon={item.icon} className="text-1.5xl" />
+                }
+
+                {/* <KeenIcon icon={item.icon} className="text-1.5xl" /> */}
               </MenuIcon>
             )}
             <MenuTitle

@@ -55,27 +55,23 @@ const Sidebar = () => {
 
   const renderContent = () => {
     return (
-      <div className="grow lg:grow-0 lg:fixed top-0 bottom-0 z-20 flex flex-col items-stretch shrink-0 bg-[--tw-page-bg] dark:bg-[--tw-page-bg-dark]">
+      <div className="grow lg:grow-0 lg:fixed top-0 bottom-0 z-20 flex flex-col items-stretch shrink-0 bg-[--tw-content-bg] dark:bg-[--tw-page-bg-dark] px-2 proway-sideBar">
         {desktopMode && (
           <div
             ref={headerRef}
-            className="hidden lg:flex items-center justify-center shrink-0 pt-8 pb-3.5"
+            className="hidden lg:flex items-center justify-center shrink-0 pt-6 pb-6"
           >
             <Link to="/">
               <img
-                src={toAbsoluteUrl('/media/app/mini-logo-square-gray.svg')}
-                className="dark:hidden min-h-[42px]"
-              />
-              <img
-                src={toAbsoluteUrl('/media/app/mini-logo-square-gray-dark.svg')}
-                className="hidden dark:block min-h-[42px]"
+                src={toAbsoluteUrl('/media/app/proway-logo.svg')}
+                className="w-24 h-auto"
               />
             </Link>
           </div>
         )}
 
         <div
-          className="scrollable-y-hover grow gap-2.5 shrink-0 flex items-center pt-5 lg:pt-0 ps-3 pe-3 lg:pe-0 flex-col"
+          className="scrollable-y-hover grow gap-2.5 shrink-0 flex items-center pt-5 lg:pt-0 flex-col"
           style={{
             ...(desktopMode && scrollableHeight > 0 && { height: `${scrollableHeight}px` })
           }}

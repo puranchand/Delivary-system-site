@@ -8,6 +8,8 @@ import { App } from './App';
 import { setupAxios } from './auth';
 import { ProvidersWrapper } from './providers';
 import React from 'react';
+import { store } from './redux/store';
+import { Provider } from 'react-redux'
 
 /**
  * Inject interceptors for axios.
@@ -20,7 +22,9 @@ const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement)
 root.render(
   <React.StrictMode>
     <ProvidersWrapper>
+    <Provider store={store}>
       <App />
+      </Provider>
     </ProvidersWrapper>
   </React.StrictMode>
 );
