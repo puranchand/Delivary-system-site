@@ -25,6 +25,8 @@ const Main = () => {
     setSearchModalOpen(false);
   };
 
+  console.log(mobileMode, "mobileMode")
+
   return (
     <Fragment>
       <Helmet>

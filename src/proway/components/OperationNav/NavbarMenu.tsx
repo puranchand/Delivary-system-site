@@ -3,26 +3,28 @@ import { Menu, MenuItem, MenuLink, MenuTitle } from '@/components';
 interface INavbarMenuItem {
   title: string;
   path: string;
+  icon?: any;
+  type?: string;
 }
 interface INavbarMenuItems extends Array<INavbarMenuItem> {}
 
-const NavbarMenu = () => {
-  const items: INavbarMenuItems = [
+const NavbarMenu = (props:any) => {
+  const items: INavbarMenuItems = props.data ? props.data : [
     {
       title: 'Flash Route',
-      path: '/',
+      path: '/operation/order-processing/flash-route',
     },
     {
       title: 'Batch Route',
-      path: '/',
+      path: '/operation/order-processing/batch-route',
     },
     {
       title: 'Domestic',
-      path: '/',
+      path: '/operation/order-processing/domestic',
     },
     {
       title: 'International',
-      path: '/',
+      path: '/operation/order-processing/international',
     },
   ];
 

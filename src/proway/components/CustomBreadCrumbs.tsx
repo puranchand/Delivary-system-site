@@ -2,7 +2,7 @@ import { Fragment } from 'react';
 import { useLocation } from 'react-router';
 
 import { KeenIcon } from '@/components';
-import { TMenuBreadcrumbs } from '@/components/menu';
+import { MenuLink, TMenuBreadcrumbs } from '@/components/menu';
 
 const CustomBreadCrumbs = (props: any) => {
   const { pathname } = useLocation();
@@ -14,12 +14,21 @@ const CustomBreadCrumbs = (props: any) => {
 
       return (
         <Fragment key={`root-${index}`}>
-          <span
-            className={(item.path == pathname) ? 'text-gray-700' : 'text-gray-700'}
-            key={`item-${index}`}
-          >
-            {item.title}
-          </span>
+          {item.path == pathname ?
+            <MenuLink
+              path={item.path}
+              className={`text-gray-700 ${item.active === true ? 'hover:text-primary' : ''}`}
+            >
+              {item.title}
+            </MenuLink>
+            :
+            <span
+              className={`text-gray-700`}
+              key={`item-${index}`}
+            >
+              {item.title}
+            </span>
+          }
           {!last && (
             <KeenIcon icon="right" className="text-gray-500 text-3xs" key={`separator-${index}`} />
           )}

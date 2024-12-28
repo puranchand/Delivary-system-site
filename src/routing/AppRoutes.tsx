@@ -1,6 +1,7 @@
+/* eslint-disable prettier/prettier */
 import { ReactElement } from 'react';
 import { Navigate, Route, Routes } from 'react-router';
-import { DefaultPage, Demo1DarkSidebarPage } from '@/pages/dashboards';
+import { Demo1DarkSidebarPage } from '@/pages/dashboards';
 import {
   ProfileDefaultPage,
 } from '@/pages/public-profile';
@@ -18,6 +19,10 @@ import OperationPlotting from '@/proway/pages/OperationPlotting';
 import OperationPlans from '@/proway/pages/OperationPlans';
 import OperationMappedOut from '@/proway/pages/OperationMappedOut';
 import OperationShipments from '@/proway/pages/OperationShipments';
+import FlashRoute from '@/proway/pages/operationRoute/FlashRoute';
+import BatchRoute from '@/proway/pages/operationRoute/BatchRoute';
+import Domestic from '@/proway/pages/operationRoute/Domestic';
+import International from '@/proway/pages/operationRoute/International';
 
 const AppRoutes = (): ReactElement => {
   return (
@@ -26,11 +31,15 @@ const AppRoutes = (): ReactElement => {
         <Route element={<Demo8Layout />}>
           <Route path="/" element={<Dashboard />} />
           <Route path="/operation" element={<Operation />} />
-          <Route path="/operation/order-processing" element={<Operation />} />
+          <Route path="/operation/order-processing" element={<FlashRoute />} />
           <Route path="/operation/plotting" element={<OperationPlotting />} />
           <Route path="/operation/plans" element={<OperationPlans />} />
           <Route path="/operation/mapped-out" element={<OperationMappedOut />} />
           <Route path="/operation/shipments" element={<OperationShipments />} />
+          <Route path="/operation/order-processing/flash-route" element={<FlashRoute />} />
+          <Route path="/operation/order-processing/batch-route" element={<BatchRoute />} />
+          <Route path="/operation/order-processing/domestic" element={<Domestic />} />
+          <Route path="/operation/order-processing/international" element={<International />} />
           <Route path="/drivers" element={<Dashboard />} />
           <Route path="/vehicles" element={<Dashboard />} />
           <Route path="/customers" element={<Dashboard />} />

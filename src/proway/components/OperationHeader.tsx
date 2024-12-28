@@ -7,9 +7,8 @@ import {
 } from '@/components/menu';
 import { toAbsoluteUrl } from '@/utils';
 import { useNavigate } from 'react-router-dom';
-
-
-
+import { useResponsive } from "@/hooks";
+import { Navbar } from "./OperationNav";
 
 const routeConfig: any = [
     {
@@ -44,10 +43,10 @@ const routeConfig: any = [
     },
 ]
 
-
-
 const OperationHeader = () => {
     const history = useNavigate();
+    const desktopMode = useResponsive('up', 'lg');
+    const mobileMode = useResponsive('down', 'lg');
     const [activePath, setActivePath] = useState("")
 
 
@@ -56,7 +55,6 @@ const OperationHeader = () => {
         setActivePath(path)
     }, [])
 
-    console.log(activePath, "activePath")
     const handleLinkClick = (link: string):any => {
         setActivePath(link)
         history(link)
@@ -115,7 +113,8 @@ const OperationHeader = () => {
     }
 
     return (
-        <header className="operation-header w-full z-10 top-0 h-[120px] bg-[--tw-content-bg] fixed">
+        <>
+        {desktopMode && <header className="operation-header w-full z-10 top-0 h-[120px] bg-[--tw-content-bg] fixed">
             <Container className="flex items-center justify-center flex-wrap gap-3 py-5">
                 <div className="flex items-center justify-between max-w-[600px] w-full">
                     {routeConfig.map((route: any, i: number) => {
@@ -124,6 +123,15 @@ const OperationHeader = () => {
                 </div>
             </Container>
         </header>
+        }
+        {mobileMode && 
+            <>
+                <Navbar data={routeConfig} />
+            </>
+        }
+
+        </>
+        
     )
 }
 

@@ -11,18 +11,18 @@ import {
   MenuSub,
   MenuTitle
 } from '@/components/menu';
-import { useMenus } from '@/providers';
+// import { useMenus } from '@/providers';
 import { useResponsive } from '@/hooks';
 import { useLanguage } from '@/i18n';
 import { toAbsoluteUrl } from '@/utils';
 
 const SidebarMenu = () => {
   const isDesktop = useResponsive('up', 'lg');
-  const { getMenuConfig } = useMenus();
-  const primaryMenuConfig = getMenuConfig('primary');
-  const megaMenuConfig = getMenuConfig('mega');
+  // const { getMenuConfig } = useMenus();
+  // const primaryMenuConfig = getMenuConfig('primary');
+  // const megaMenuConfig = getMenuConfig('mega');
   const { isRTL } = useLanguage();
-  console.log(primaryMenuConfig, "primaryMenuConfig")
+
   const menuConfig = [
     {
       title: 'Dashboard',
@@ -34,7 +34,7 @@ const SidebarMenu = () => {
       title: 'Operation',
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/cogwheel.svg'),
-      path: '/operation',
+      path: '/operation/order-processing',
       // children: primaryMenuConfig?.[2].children
     },
     {
@@ -56,14 +56,12 @@ const SidebarMenu = () => {
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/customer-icon.svg'),
       path: '/customers',
-      // children: primaryMenuConfig?.[4].children
     },
     {
       title: 'Shipments',
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/distribution-icon.svg'),
       path: '/shipments',
-      // children: primaryMenuConfig?.[4].children
     },
     {
       title: 'Settings',
