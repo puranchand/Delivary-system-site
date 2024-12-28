@@ -78,10 +78,9 @@ const OperationHeader = () => {
                     items-center 
                     gap-1 p-2 
                     grow
-                ${activePath == data.path ? ' active-opration' : ''}
+                ${activePath.includes(data.path) ? ' active-opration' : ''}
                 `}
             >
-
                 <MenuIcon
                     className="
                         menu-item-here:text-primary
