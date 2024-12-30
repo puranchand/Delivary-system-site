@@ -73,7 +73,7 @@ const Highlights = ({ limit }: IHighlightsProps) => {
   return (
     <div className="card h-full">
       <div className="card-header">
-        <h3 className="card-title">Highlights</h3>
+        <h3 className="card-title">Highlights4</h3>
 
         <Menu>
           <MenuItem

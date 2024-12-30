@@ -9,7 +9,7 @@ const Demo8Layout = () => {
     [--tw-content-bg:var(--tw-light)]
     [--tw-content-bg-dark:var(--tw-coal-500)]
     [--tw-content-scrollbar-color:#e8e8e8]
-    [--tw-header-height:60px]
+    [--tw-header-height:80px]
     [--tw-sidebar-width:112px]
     bg-[--tw-page-bg]
     dark:bg-[--tw-page-bg-dark]  

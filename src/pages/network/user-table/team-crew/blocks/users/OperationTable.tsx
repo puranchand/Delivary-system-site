@@ -2,18 +2,22 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toAbsoluteUrl } from '@/utils';
-import { DataGrid, DataGridColumnHeader, KeenIcon, useDataGrid, DataGridRowSelectAll, DataGridRowSelect } from '@/components';
-import { ColumnDef, Column, RowSelectionState } from '@tanstack/react-table';
 import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue
-} from '@/components/ui/select';
+    DataGrid, DataGridColumnHeader, KeenIcon, useDataGrid, DataGridRowSelectAll, DataGridRowSelect, Menu, MenuToggle,
+    MenuArrow,
+    MenuIcon,
+    MenuItem,
+    MenuLink,
+    MenuSeparator,
+    MenuSub,
+    MenuTitle
+} from '@/components';
+import { ColumnDef, Column, RowSelectionState } from '@tanstack/react-table';
 import { toast } from 'sonner';
 import { Input } from '@/components/ui/input';
 import { IUsersData, UsersData } from './constant';
+import { useLanguage } from '@/i18n';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 
 interface IColumnFilterProps<TData, TValue> {
@@ -21,6 +25,9 @@ interface IColumnFilterProps<TData, TValue> {
 }
 
 const OperationTable = () => {
+
+    const { isRTL } = useLanguage();
+
     const ColumnInputFilter = <TData, TValue>({ column }: IColumnFilterProps<TData, TValue>) => {
         return (
             <Input
@@ -57,8 +64,55 @@ const OperationTable = () => {
                                 View
                             </Link>
                             <button className="btn btn-sm btn-icon btn-clear btn-light">
-                            <KeenIcon icon="dots-vertical" />
-                        </button>
+                                {/* <KeenIcon icon="dots-vertical" /> */}
+                                <Menu>
+                                    <MenuItem
+                                        toggle="dropdown"
+                                        trigger="click"
+                                        dropdownProps={{
+                                            placement: isRTL() ? 'bottom-start' : 'bottom-end',
+                                            modifiers: [
+                                                {
+                                                    name: 'offset',
+                                                    options: {
+                                                        offset: isRTL() ? [0, -10] : [0, 10] // [skid, distance]
+                                                    }
+                                                }
+                                            ]
+                                        }}
+                                    >
+                                        <MenuToggle className="btn btn-sm btn-icon btn-light btn-clear">
+                                            <KeenIcon icon="dots-vertical" />
+                                        </MenuToggle>
+                                        <MenuSub className="menu-default" rootClassName="w-full max-w-[142px]">
+                                            <MenuItem>
+                                                <MenuLink className='px-0'>
+                                                    <MenuIcon>
+                                                        <KeenIcon icon="check" />
+                                                    </MenuIcon>
+                                                    <MenuTitle>Accept</MenuTitle>
+                                                </MenuLink>
+                                            </MenuItem>
+                                            <MenuItem>
+                                                <MenuLink className='px-0'>
+                                                    <MenuIcon>
+                                                        <KeenIcon icon="row-vertical" />
+                                                    </MenuIcon>
+                                                    <MenuTitle className='whitespace-nowrap'>Put On Hold</MenuTitle>
+                                                </MenuLink>
+                                            </MenuItem>
+                                            <MenuItem>
+                                                <MenuLink className='px-0'>
+                                                    <MenuIcon>
+                                                        <KeenIcon icon="abstract-11" />
+                                                    </MenuIcon>
+                                                    <MenuTitle>Cancel</MenuTitle>
+                                                </MenuLink>
+                                            </MenuItem>
+                                        </MenuSub>
+                                    </MenuItem>
+                                </Menu>
+                            </button>
                         </div>
                     );
                 },
@@ -193,8 +247,9 @@ const OperationTable = () => {
                     return (
                         <div className="flex items-center gap-4">
                             <div className="flex flex-col gap-0.5">
-                                <Link to="#" className="text-sm font-medium text-gray-900 hover:text-primary-active mb-px">
-                                    {row.original.from}
+                                <Link to="#" className="text-sm font-medium hover:text-primary-active mb-px whitespace-nowrap">
+                                    <span className='min-w-12 inline-block'>{row.original.from}</span>
+                                    <img src={toAbsoluteUrl('/media/app/link-icon.svg')} className='w-auto h-17 inline-block mx-2'  alt="link-icon" />
                                 </Link>
                             </div>
                         </div>
@@ -213,16 +268,17 @@ const OperationTable = () => {
                     return (
 
                         <div className="flex items-center gap-4">
-                            <div className="flex flex-col gap-0.5">
-                                <Link to="#" className="text-sm font-medium text-gray-900 hover:text-primary-active mb-px">
-                                    {row.original.to}
+                            <div className="flex flex-col gap-0.5 whitespace-nowrap">
+                                <Link to="#" className="text-sm font-medium hover:text-primary-active mb-px">
+                                    <span className='min-w-12 inline-block'>{row.original.to}</span>
+                                    <img src={toAbsoluteUrl('/media/app/link-icon.svg')} className='w-auto h-17 inline-block mx-2'  alt="link-icon" />
                                 </Link>
                             </div>
                         </div>
                     );
                 },
                 meta: {
-                    headerClassName: 'w-[60px]'
+                    headerClassName: 'w-[90px]'
                 }
             },
             {
@@ -231,7 +287,7 @@ const OperationTable = () => {
                 enableSorting: false,
                 cell: () => {
                     return (
-                        <button className="btn btn-sm btn-light">
+                        <button className="btn btn-xs btn-light border-slate-600 rounded-2xl bg-gray-200 w-[80px] justify-center">
                             Placed
                         </button>
                     );
@@ -266,9 +322,9 @@ const OperationTable = () => {
 
         return (
             <div className="card-header flex-wrap gap-2 border-b-0 px-5">
-                <h3 className="card-title font-medium text-sm">Showing 20 of 68 users</h3>
+                {/* <h3 className="card-title font-medium text-sm">Showing 20 of 68 users</h3> */}
 
-                <div className="flex flex-wrap gap-2 lg:gap-5">
+                <div className="flex flex-wrap gap-2 lg:gap-5 justify-between	w-full">
                     <div className="flex">
                         <label className="input input-sm">
                             <KeenIcon icon="magnifier" />
@@ -279,25 +335,15 @@ const OperationTable = () => {
                                 onChange={(e) => setSearchInput(e.target.value)}
                             />
                         </label>
+                        
                     </div>
 
                     <div className="flex flex-wrap gap-2.5">
-                        <Select defaultValue="active">
-                            <SelectTrigger className="w-28" size="sm">
-                                <SelectValue placeholder="Select" />
+                        <Select defaultValue="">
+                            <SelectTrigger className="w-40" size="sm">
+                                <SelectValue placeholder="Select Action" />
                             </SelectTrigger>
-                            <SelectContent className="w-32">
-                                <SelectItem value="active">Active</SelectItem>
-                                <SelectItem value="disabled">Disabled</SelectItem>
-                                <SelectItem value="pending">Pending</SelectItem>
-                            </SelectContent>
-                        </Select>
-
-                        <Select defaultValue="latest">
-                            <SelectTrigger className="w-28" size="sm">
-                                <SelectValue placeholder="Select" />
-                            </SelectTrigger>
-                            <SelectContent className="w-32">
+                            <SelectContent className="w-40">
                                 <SelectItem value="latest">Latest</SelectItem>
                                 <SelectItem value="older">Older</SelectItem>
                                 <SelectItem value="oldest">Oldest</SelectItem>
@@ -305,7 +351,8 @@ const OperationTable = () => {
                         </Select>
 
                         <button className="btn btn-sm btn-outline btn-primary">
-                            <KeenIcon icon="setting-4" /> Filters
+                            {/* <KeenIcon icon="setting-4" /> */}
+                             Submit
                         </button>
                     </div>
                 </div>

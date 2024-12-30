@@ -3,6 +3,7 @@ import { Container } from '@/components/container';
 import { toAbsoluteUrl } from '@/utils';
 import { Link } from 'react-router-dom';
 import { useDemo8Layout } from '../';
+import NavHeader from '@/proway/components/OperationNav/NavHeader';
 
 const Header = () => {
   const { setMobileSidebarOpen } = useDemo8Layout();
@@ -16,21 +17,25 @@ const Header = () => {
       <Container className="flex items-center justify-between flex-wrap gap-3">
         <Link to="/">
           <img
-            src={toAbsoluteUrl('/media/app/mini-logo-gray.svg')}
+            src={toAbsoluteUrl('/media/app/proway-logo.svg')}
             className="dark:hidden h-[30px]"
           />
           <img
-            src={toAbsoluteUrl('/media/app/mini-logo-gray-dark.svg')}
+            src={toAbsoluteUrl('/media/app/proway-logo.svg')}
             className="hidden dark:inline-block h-[30px]"
           />
         </Link>
+       
+        <div className='flex justify-between items-center'>
+          <NavHeader />
+          <button
+            onClick={handleMobileSidebarOpen}
+            className="btn btn-icon btn-light btn-clear btn-sm me-1"
+          >
+            <KeenIcon icon="menu" />
+          </button>
+        </div>
 
-        <button
-          onClick={handleMobileSidebarOpen}
-          className="btn btn-icon btn-light btn-clear btn-sm me-1"
-        >
-          <KeenIcon icon="menu" />
-        </button>
       </Container>
     </header>
   );

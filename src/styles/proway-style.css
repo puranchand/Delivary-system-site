@@ -28,3 +28,27 @@
 .menu-link:hover .menu-icon .active-svg, .menu-link:hover.active-opration .menu-title {
     filter: invert(47%) sepia(34%) saturate(7258%) hue-rotate(198deg) brightness(100%) contrast(102%) !important;
 }
+
+
+@media only screen and (max-width: 628px) {
+    .sm-top-nav-header {
+        width: calc(100% - 2rem);
+        max-width: 300px;
+    }
+
+    .opder-processing-opt {
+        width: 100%;
+    }
+
+    .opder-processing-opt > div, .opder-processing-opt button {
+        width: 100%;
+    }
+}
+
+
+@media only screen and (max-width: 430px) {
+    .sm-top-nav-header {
+        width: calc(100% - 2rem);
+        max-width: 222px;
+    }
+}
