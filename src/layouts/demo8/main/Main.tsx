@@ -12,7 +12,7 @@ import { DropdownNotifications } from '@/partials/dropdowns/notifications';
 import { useLanguage } from '@/i18n';
 
 const Main = () => {
-  const mobileMode = useResponsive('down', 'lg');
+  const mobileMode = useResponsive('down', 'sm');
   const itemNotificationsRef = useRef<any>(null);
   const { pathname } = useLocation();
   const { getMenuConfig } = useMenus();
@@ -33,13 +33,16 @@ const Main = () => {
         <title>{menuItem?.title}</title>
       </Helmet>
       <div className="flex grow">
-        {mobileMode && <Header />}
+        {
+        mobileMode && 
+        <Header />
+        }
 
-        <div className="flex flex-col lg:flex-row grow pt-[--tw-header-height] lg:pt-0">
+        <div className="flex flex-col sm:flex-row grow pt-[--tw-header-height] sm:pt-0">
           <Sidebar />
 
-          <div className="flex flex-col grow bg-[--tw-content-bg] dark:bg-[--tw-content-bg-dark] dark:border-gray-200 lg:ms-[--tw-sidebar-width] mt-0">
-            <div className="flex flex-col grow lg:scrollable-y-auto lg:[scrollbar-width:auto] lg:light:[--tw-scrollbar-thumb-color:var(--tw-content-scrollbar-color)]">
+          <div className="flex flex-col grow bg-[--tw-content-bg] dark:bg-[--tw-content-bg-dark] dark:border-gray-200 sm:ms-[--tw-sidebar-width] mt-0">
+            <div className="flex flex-col grow sm:scrollable-y-auto sm:[scrollbar-width:auto] sm:light:[--tw-scrollbar-thumb-color:var(--tw-content-scrollbar-color)]">
               <main className="grow" role="content">
                 
                 {/* <Toolbar>

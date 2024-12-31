@@ -77,7 +77,7 @@ const Operation = (props: any) => {
     return (
         <OperationWrapper>
             <div className='px-3'>
-                <div className='ml-7'>
+                <div className='px-5'>
                     <CustomBreadCrumbs data={routeConfig} />
                 </div>
                 <div className='mt-4 mb-8'>

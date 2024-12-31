@@ -17,7 +17,8 @@ import { useLanguage } from '@/i18n';
 import { toAbsoluteUrl } from '@/utils';
 
 const SidebarMenu = () => {
-  const isDesktop = useResponsive('up', 'lg');
+  const isDesktop = true
+  // useResponsive('up', 'sm');
   // const { getMenuConfig } = useMenus();
   // const primaryMenuConfig = getMenuConfig('primary');
   // const megaMenuConfig = getMenuConfig('mega');

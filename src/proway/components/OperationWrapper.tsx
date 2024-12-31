@@ -7,9 +7,9 @@ import { Navbar } from './OperationNav';
 import { useResponsive } from '@/hooks';
 
 const OperationWrapper = (props: any) => {
-    const mobileMode = useResponsive('down', 'lg');
+    const mobileMode = useResponsive('down', 'sm');
     return (
-        <div className={`h-full w-full ${mobileMode ? '': 'mt-32'}`}>
+        <div className={`h-full w-full ${mobileMode ? '': 'mt-36'}`}>
             <OperationHeader />
             <div className='w-full z-10 mt-10'>
                 <div className='w-full h-full'>

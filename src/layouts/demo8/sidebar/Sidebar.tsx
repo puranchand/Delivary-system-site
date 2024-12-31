@@ -20,8 +20,8 @@ import {
 } from '@/components/ui/sheet';
 
 const Sidebar = () => {
-  const desktopMode = useResponsive('up', 'lg');
-  const mobileMode = useResponsive('down', 'lg');
+  const desktopMode = useResponsive('up', 'sm');
+  const mobileMode = useResponsive('down', 'sm');
   const { pathname, prevPathname } = usePathname();
   const { mobileSidebarOpen, setMobileSidebarOpen } = useDemo8Layout();
   const itemChatRef = useRef<any>(null);
@@ -55,11 +55,11 @@ const Sidebar = () => {
 
   const renderContent = () => {
     return (
-      <div className="grow lg:grow-0 lg:fixed top-0 bottom-0 z-20 flex flex-col items-stretch shrink-0 bg-[--tw-content-bg] dark:bg-[--tw-page-bg-dark] px-2 proway-sideBar">
+      <div className="grow sm:grow-0 sm:fixed top-0 bottom-0 z-20 flex flex-col items-stretch shrink-0 bg-[--tw-content-bg] dark:bg-[--tw-page-bg-dark] px-2 proway-sideBar">
         {desktopMode && (
           <div
             ref={headerRef}
-            className="hidden lg:flex items-center justify-center shrink-0 pt-6 pb-6"
+            className="hidden sm:flex items-center justify-center shrink-0 pt-6 pb-6"
           >
             <Link to="/">
               <img
@@ -71,7 +71,7 @@ const Sidebar = () => {
         )}
 
         <div
-          className="scrollable-y-hover grow gap-2.5 shrink-0 flex items-center pt-5 lg:pt-0 flex-col"
+          className="scrollable-y-hover grow gap-2.5 shrink-0 flex items-center pt-5 sm:pt-0 flex-col"
           style={{
             ...(desktopMode && scrollableHeight > 0 && { height: `${scrollableHeight}px` })
           }}

@@ -25,9 +25,9 @@ const Header = () => {
             className="hidden dark:inline-block h-[30px]"
           />
         </Link>
-       
+        {/* <NavHeader /> */}
         <div className='flex justify-between items-center'>
-          <NavHeader />
+          
           <button
             onClick={handleMobileSidebarOpen}
             className="btn btn-icon btn-light btn-clear btn-sm me-1"

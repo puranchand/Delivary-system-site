@@ -72,7 +72,7 @@ const NavHeader = () => {
             {mobileMode &&
                 <>
                     <div className="sm-top-nav-header bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark]">
-                        <div className="container-fluid flex flex-wrap justify-between items-center gap-2">
+                        <div className=" flex flex-wrap justify-between items-center gap-2">
                             <div className="grid">
                                 <div className="scrollable-x-auto">
                                     <Menu highlight={true} className="gap-2 lg:gap-7.5">
