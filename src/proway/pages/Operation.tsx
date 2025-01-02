@@ -84,7 +84,7 @@ const Operation = (props: any) => {
                     <div className="card-header flex-wrap gap-2 px-5 border-b-0">
                         <h3 className="card-title font-medium text-2xl">
                             Order Processing
-                            <p className='text-sm'>Total: 230</p>
+                            <p className='text-sm'>Total: 25</p>
                         </h3>
 
                         <div className={"flex flex-wrap gap-2 lg:gap-5 opder-processing-opt"}>

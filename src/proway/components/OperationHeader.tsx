@@ -132,62 +132,6 @@ const OperationHeader = () => {
             }
             {mobileMode &&
                 <>
-                    {/* <div className="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark] border-y border-t-gray-200 border-b-gray-200 mb-5 lg:mb-10">
-                        <div className="container-fluid flex flex-wrap justify-between items-center gap-2">
-                            <div className="grid">
-                                <div className="scrollable-x-auto">
-                                    <Menu highlight={true} className="gap-2 lg:gap-7.5">
-                                        {routeConfig.map((item: INavbarMenuItem, index: number) => (
-                                            <MenuItem
-                                                key={index}
-                                                className="pt-3 border-b border-b-transparent menu-item-active:border-b-gray-900"
-                                            >
-                                                <MenuLink path={item.path} className="
-                                                    gap-2.5
-                                                    rounded-[9px] 
-                                                    border 
-                                                    border-transparent
-                                                    w-auto
-                                                    h-[80px]
-                                                    flex flex-col 
-                                                    justify-center 
-                                                    items-center 
-                                                    gap-1 p-2 
-                                                    grow
-                                                    "
-                                                >
-                                                    <MenuIcon
-                                                        className="
-                                                            menu-item-here:text-primary
-                                                            menu-item-active:text-primary
-                                                            menu-link-hover:text-primary
-                                                            text-gray-600
-                                                        "
-                                                    >
-                                                        <img
-                                                            src={item.icon}
-                                                            className="active-svg h-[30px] w-auto"
-                                                        />
-                                                    </MenuIcon>
-                                                    <MenuTitle className="
-                                                            text-nowrap 
-                                                            font-medium 
-                                                            text-2sm 
-                                                            text-gray-800 
-                                                            menu-item-here:text-primary
-                                                            menu-item-active:text-primary
-                                                            menu-link-hover:text-primary
-                                                            ">
-                                                        {item.title}
-                                                    </MenuTitle>
-                                                </MenuLink>
-                                            </MenuItem>
-                                        ))}
-                                    </Menu>
-                                </div>
-                            </div>
-                        </div>
-                    </div> */}
                     <div className=" bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark]">
                         <div className="container-fluid flex flex-wrap justify-center items-center gap-2 mt-4">
                             <div className="grid">
@@ -198,9 +142,9 @@ const OperationHeader = () => {
                                                 key={index}
                                                 className="pt-1 border-b border-b-transparent menu-item-active:border-b-gray-900"
                                             >
-                                                <MenuLink 
-                                                path={item.path} 
-                                                className="
+                                                <MenuLink
+                                                    path={item.path}
+                                                    className="
                                                     gap-1
                                                     rounded-[9px] 
                                                     border 
@@ -211,31 +155,33 @@ const OperationHeader = () => {
                                                     justify-center 
                                                     items-center 
                                                     gap-1 px-2 
-                                                                        "
+                                                "
                                                 >
                                                     <MenuIcon
                                                         className="
-                                                                                menu-item-here:text-primary
-                                                                                menu-item-active:text-primary
-                                                                                menu-link-hover:text-primary
-                                                                                text-gray-600
-                                                                            "
-                                                    >
+                                                                menu-item-here:text-primary
+                                                                menu-item-active:text-primary
+                                                                menu-link-hover:text-primary
+                                                                text-gray-600
+                                                            "
+                                                        >
                                                         <img
                                                             src={item.icon}
                                                             className="active-svg h-[30px] w-auto"
                                                         />
                                                         {/* <KeenIcon icon={"category"} className="text-1.5xl" /> */}
                                                     </MenuIcon>
-                                                    <MenuTitle className="
-                                                                                text-nowrap 
-                                                                                font-medium 
-                                                                                text-xs 
-                                                                                text-gray-800 
-                                                                                menu-item-here:text-primary
-                                                                                menu-item-active:text-primary
-                                                                                menu-link-hover:text-primary
-                                                                                ">
+                                                    <MenuTitle 
+                                                        className="
+                                                            text-nowrap 
+                                                            font-medium 
+                                                            text-xs 
+                                                            text-gray-800 
+                                                            menu-item-here:text-primary
+                                                            menu-item-active:text-primary
+                                                            menu-link-hover:text-primary
+                                                        "
+                                                    >
                                                         {item.title}
                                                     </MenuTitle>
                                                 </MenuLink>

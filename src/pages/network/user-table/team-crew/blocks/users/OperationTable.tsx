@@ -15,10 +15,23 @@ import {
 import { ColumnDef, Column, RowSelectionState } from '@tanstack/react-table';
 import { toast } from 'sonner';
 import { Input } from '@/components/ui/input';
-import { IUsersData, UsersData } from './constant';
+import UsersData from '../data/index.json';
 import { useLanguage } from '@/i18n';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
+interface ITableData {
+    orderId?: string;
+    operationID?: string;
+    orderDate?: string;
+    collectionRequired?: string;
+    collectionID?: string;
+    dimensions?: string;
+    weight?: string;
+    carrierZone?: string;
+    from?: string;
+    to?: string;
+    status?: string;
+}
 
 interface IColumnFilterProps<TData, TValue> {
     column: Column<TData, TValue>;
@@ -39,7 +52,11 @@ const OperationTable = () => {
         );
     };
 
-    const columns = useMemo<ColumnDef<IUsersData>[]>(
+    const handleActionWithType = (type: string, data:any) => {
+        console.log(type, data, "=====>")
+    }
+
+    const columns = useMemo<ColumnDef<ITableData>[]>(
         () => [
             {
                 accessorKey: 'id',
@@ -52,19 +69,19 @@ const OperationTable = () => {
                 }
             },
             {
-                accessorFn: (row: IUsersData) => row,
+                accessorFn: (row: ITableData) => row,
                 id: 'row',
                 header: ({ column }) => <DataGridColumnHeader title="Action" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: false,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
                     return (
-                        <div className="flex items-center gap-4">
-                            <Link to="/account/security/privacy-settings" className="btn btn-sm btn-primary" >
-                                <KeenIcon icon="eye" style={"outline"} />
+                        <div className="flex items-center gap-1">
+                            <Link to="/account/security/privacy-settings" className="h-[23px] w-[79px] rounded btn btn-sm btn-outline btn-primary  no-hover" >
+                                {/* <KeenIcon icon="eye" style={"outline"} /> */}
+                                <img src={"/media/app/opration-icon//blue-eye.svg"} className="h-[14px] w-auto inline-block mr-1" alt='view-details' />
                                 View
                             </Link>
-                            <button className="btn btn-sm btn-icon btn-clear btn-light">
-                                {/* <KeenIcon icon="dots-vertical" /> */}
+                            <button className="btn-clear h-[23px] w-[23px] rounded btn btn-sm btn-outline">
                                 <Menu>
                                     <MenuItem
                                         toggle="dropdown"
@@ -81,30 +98,42 @@ const OperationTable = () => {
                                             ]
                                         }}
                                     >
-                                        <MenuToggle className="btn btn-sm btn-icon btn-light btn-clear">
+                                        <MenuToggle className="yellow-btn-tab h-[23px] w-[23px] btn-icon btn-primary rounded btn-light">
                                             <KeenIcon icon="dots-vertical" />
                                         </MenuToggle>
-                                        <MenuSub className="menu-default" rootClassName="w-full max-w-[142px]">
-                                            <MenuItem>
-                                                <MenuLink className='px-0'>
+                                        <MenuSub className="menu-default" rootClassName="w-full max-w-[150px]">
+                                            <MenuItem onClick={() => handleActionWithType("Accept", row.original)}>
+                                                <MenuLink className='px-0' >
                                                     <MenuIcon>
-                                                        <KeenIcon icon="check" />
+                                                        <img
+                                                            src={"/media/app/opration-icon/check-mark-action.svg"}
+                                                            className='h-[18] w-auto inline-block mr-2'
+                                                            alt="check-mark"
+                                                        />
                                                     </MenuIcon>
                                                     <MenuTitle>Accept</MenuTitle>
                                                 </MenuLink>
                                             </MenuItem>
-                                            <MenuItem>
+                                            <MenuItem onClick={() => handleActionWithType("Hold", row.original)}>
                                                 <MenuLink className='px-0'>
                                                     <MenuIcon>
-                                                        <KeenIcon icon="row-vertical" />
+                                                        <img
+                                                            src={"/media/app/opration-icon/pause-action.svg"}
+                                                            className='h-[18] w-auto inline-block mr-2'
+                                                            alt="check-mark"
+                                                        />
                                                     </MenuIcon>
                                                     <MenuTitle className='whitespace-nowrap'>Put On Hold</MenuTitle>
                                                 </MenuLink>
                                             </MenuItem>
-                                            <MenuItem>
+                                            <MenuItem onClick={() => handleActionWithType("Cancel", row.original)}>
                                                 <MenuLink className='px-0'>
                                                     <MenuIcon>
-                                                        <KeenIcon icon="abstract-11" />
+                                                        <img
+                                                            src={"/media/app/opration-icon/close-action.svg"}
+                                                            className='h-[18] w-auto inline-block mr-2'
+                                                            alt="check-mark"
+                                                        />
                                                     </MenuIcon>
                                                     <MenuTitle>Cancel</MenuTitle>
                                                 </MenuLink>
@@ -122,7 +151,7 @@ const OperationTable = () => {
                 }
             },
             {
-                accessorFn: (row: IUsersData) => row,
+                accessorFn: (row: ITableData) => row,
                 id: 'operationID',
                 header: ({ column }) => <DataGridColumnHeader title="Operation ID" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: true,
@@ -135,13 +164,13 @@ const OperationTable = () => {
                 }
             },
             {
-                accessorFn: (row: IUsersData) => row,
+                accessorFn: (row: ITableData) => row,
                 id: 'orderId',
                 header: ({ column }) => <DataGridColumnHeader title="Order ID" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: true,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
                     return (
-                        <div className="flex items-center gap-4">
+                        <div className="flex items-center gap-1">
                             <div className="flex flex-col gap-0.5">
                                 <Link to="#" className="text-sm font-medium text-gray-900 hover:text-primary-active mb-px">
                                     {row.original.orderId}
@@ -156,13 +185,13 @@ const OperationTable = () => {
                 }
             },
             {
-                accessorFn: (row: IUsersData) => row,
+                accessorFn: (row: ITableData) => row,
                 id: 'orderDate',
                 header: ({ column }) => <DataGridColumnHeader title="Order Date" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: true,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
                     return (
-                        <div className="flex items-center gap-4">
+                        <div className="flex items-center gap-1">
                             <div className="flex flex-col gap-0.5">
                                 <Link to="#" className="text-sm font-medium text-gray-900 hover:text-primary-active mb-px">
                                     {row.original.orderDate}
@@ -177,10 +206,10 @@ const OperationTable = () => {
                 }
             },
             {
-                accessorFn: (row: IUsersData) => row,
+                accessorFn: (row: ITableData) => row,
                 id: 'collectionRequired',
-                header: ({ column }) => <DataGridColumnHeader title="Collection Required" filter={<ColumnInputFilter column={column} />} column={column} />,
-                enableSorting: true,
+                header: ({ column }) => <DataGridColumnHeader className='whitespace-break-spaces' title="Collection Required" column={column} />,
+                enableSorting: false,
                 cell: (info) => {
                     return info.row.original.collectionRequired;
                 },
@@ -190,7 +219,7 @@ const OperationTable = () => {
                 }
             },
             {
-                accessorFn: (row: IUsersData) => row,
+                accessorFn: (row: ITableData) => row,
                 id: 'collectionID',
                 header: ({ column }) => <DataGridColumnHeader title="Collection ID" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: true,
@@ -245,11 +274,11 @@ const OperationTable = () => {
                 enableSorting: true,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
                     return (
-                        <div className="flex items-center gap-4">
+                        <div className="flex items-center gap-2">
                             <div className="flex flex-col gap-0.5">
                                 <Link to="#" className="text-sm font-medium hover:text-primary-active mb-px whitespace-nowrap">
                                     <span className='min-w-12 inline-block'>{row.original.from}</span>
-                                    <img src={toAbsoluteUrl('/media/app/link-icon.svg')} className='w-auto h-17 inline-block mx-2'  alt="link-icon" />
+                                    <img src={toAbsoluteUrl('/media/app/link-icon.svg')} className='w-auto h-17 inline-block mx-2' alt="link-icon" />
                                 </Link>
                             </div>
                         </div>
@@ -271,7 +300,7 @@ const OperationTable = () => {
                             <div className="flex flex-col gap-0.5 whitespace-nowrap">
                                 <Link to="#" className="text-sm font-medium hover:text-primary-active mb-px">
                                     <span className='min-w-12 inline-block'>{row.original.to}</span>
-                                    <img src={toAbsoluteUrl('/media/app/link-icon.svg')} className='w-auto h-17 inline-block mx-2'  alt="link-icon" />
+                                    <img src={toAbsoluteUrl('/media/app/link-icon.svg')} className='w-auto h-17 inline-block mx-2' alt="link-icon" />
                                 </Link>
                             </div>
                         </div>
@@ -300,11 +329,15 @@ const OperationTable = () => {
         []
     );
 
-    const data: IUsersData[] = useMemo(() => UsersData, []);
+
+    const data: ITableData[] = useMemo(() => UsersData, []);
+    const [tableList, setTableList] = useState(data);
+    const [searchInput, setSearchInput] = useState('');
+    const [selectedData, setSelectedData] = useState([]);
 
     const handleRowSelection = (state: RowSelectionState) => {
-        const selectedRowIds = Object.keys(state);
-
+        const selectedRowIds:any = Object.keys(state);
+        setSelectedData(selectedRowIds)
         if (selectedRowIds.length > 0) {
             toast(`Total ${selectedRowIds.length} are selected.`, {
                 description: `Selected row IDs: ${selectedRowIds}`,
@@ -316,9 +349,18 @@ const OperationTable = () => {
         }
     };
 
+    const handleSearchTable = (e: any) => {
+        e.preventDefault();
+        setSearchInput(e.target.value)
+        const updatedlist: any = UsersData.filter((val: any) => (val?.operationID?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
+            val?.collectionID?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
+            val?.orderId?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase())
+        ));
+        setTableList(updatedlist)
+    }
+
+
     const Toolbar = () => {
-        const { table } = useDataGrid();
-        const [searchInput, setSearchInput] = useState('');
 
         return (
             <div className="card-header flex-wrap gap-2 border-b-0 px-5">
@@ -330,46 +372,69 @@ const OperationTable = () => {
                             <KeenIcon icon="magnifier" />
                             <input
                                 type="text"
-                                placeholder="Search users"
+                                placeholder="Search"
                                 value={searchInput}
-                                onChange={(e) => setSearchInput(e.target.value)}
+                                onChange={(e) => handleSearchTable(e)}
                             />
                         </label>
                     </div>
 
-                    <div className="flex flex-wrap gap-2.5">
+                    {selectedData && selectedData.length ? <div className="flex flex-wrap gap-2.5">
                         <Select defaultValue="">
                             <SelectTrigger className="w-40" size="sm">
                                 <SelectValue placeholder="Select Action" />
                             </SelectTrigger>
                             <SelectContent className="w-40">
-                                <SelectItem value="latest">Latest</SelectItem>
-                                <SelectItem value="older">Older</SelectItem>
-                                <SelectItem value="oldest">Oldest</SelectItem>
+                                <SelectItem value="Accept" className='text-left'>
+                                    <img
+                                        src={"/media/app/opration-icon/check-mark-action.svg"}
+                                        className='h-[18] w-auto inline-block mr-2'
+                                        alt="check-mark"
+                                    />
+                                    Accept
+                                </SelectItem>
+                                <SelectItem value="older">
+                                    <img
+                                        src={"/media/app/opration-icon/pause-action.svg"}
+                                        className='h-[18] w-auto inline-block mr-2'
+                                        alt="check-mark"
+                                    />
+                                    Put On Hold
+                                </SelectItem>
+                                <SelectItem value="oldest">
+                                    <img
+                                        src={"/media/app/opration-icon/close-action.svg"}
+                                        className='h-[18] w-auto inline-block mr-2'
+                                        alt="check-mark"
+                                    />
+                                    Cancel
+                                </SelectItem>
                             </SelectContent>
                         </Select>
 
                         <button className="btn btn-sm btn-outline btn-primary">
                             {/* <KeenIcon icon="setting-4" /> */}
-                             Submit
+                            Submit
                         </button>
-                    </div>
+                    </div> : ""}
                 </div>
             </div>
         );
     };
 
     return (
-        <DataGrid
-            columns={columns}
-            data={data}
-            rowSelection={true}
-            onRowSelectionChange={handleRowSelection}
-            pagination={{ size: 5 }}
-            sorting={[{ id: 'users', desc: false }]}
-            toolbar={<Toolbar />}
-            layout={{ card: true }}
-        />
+        <div className=''>
+            <DataGrid
+                columns={columns}
+                data={tableList}
+                rowSelection={true}
+                onRowSelectionChange={handleRowSelection}
+                pagination={{ size: 5 }}
+                sorting={[{ id: 'users', desc: false }]}
+                toolbar={Toolbar()}
+                layout={{ card: true }}
+            />
+        </div>
     );
 };
 
