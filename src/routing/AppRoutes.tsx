@@ -30,6 +30,7 @@ const AppRoutes = (): ReactElement => {
       <Route element={<RequireAuth />}>
         <Route element={<Demo8Layout />}>
           <Route path="/" element={<Dashboard />} />
+          <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/operation" element={<Operation />} />
           <Route path="/operation/order-processing" element={<FlashRoute />} />
           <Route path="/operation/plotting" element={<OperationPlotting />} />

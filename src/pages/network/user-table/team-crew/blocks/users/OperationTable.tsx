@@ -350,7 +350,7 @@ const OperationTable = () => {
     };
 
     const handleSearchTable = (e: any) => {
-        e.preventDefault();
+        e.preventDefault()
         setSearchInput(e.target.value)
         const updatedlist: any = UsersData.filter((val: any) => (val?.operationID?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
             val?.collectionID?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||

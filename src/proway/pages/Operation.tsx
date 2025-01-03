@@ -8,7 +8,7 @@ import {
     useNavigate
 } from 'react-router';
 
-import { KeenIcon } from '@/components';
+import { Container, KeenIcon } from '@/components';
 import { BreadcrumbTypes } from '@/components/menu';
 // import { useMenus } from '@/providers';
 // import { NavbarMenu } from '@/layouts/demo5';
@@ -77,11 +77,12 @@ const Operation = (props: any) => {
     return (
         <OperationWrapper>
             <div className='px-3'>
-                <div className='px-5'>
+                <Container>
+                <div className='px-0'>
                     <CustomBreadCrumbs data={routeConfig} />
                 </div>
                 <div className='mt-4 mb-8'>
-                    <div className="card-header flex-wrap gap-2 px-5 border-b-0">
+                    <div className="card-header flex-wrap gap-2 px-0 border-b-0">
                         <h3 className="card-title font-medium text-2xl">
                             Order Processing
                             <p className='text-sm'>Total: 25</p>
@@ -123,6 +124,7 @@ const Operation = (props: any) => {
                     </div>
                 </div>
                 <Navbar data={dataItems} classes="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark] border-y border-t-gray-200 border-b-gray-200 mb-5 lg:mb-10" />
+                </Container>
                 <>
                     {props.children}
                 </>

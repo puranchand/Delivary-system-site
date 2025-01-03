@@ -22,7 +22,7 @@ const routeConfig: any = [
         title: 'Order Processing',
         type: 'img',
         icon: toAbsoluteUrl('/media/app/opration-icon/order-processing.svg'),
-        path: '/operation/order-processing'
+        path: '/operation/order-processing/flash-route'
     },
     {
         title: 'Plotting',
@@ -54,7 +54,7 @@ const OperationHeader = () => {
     const history = useNavigate();
     const desktopMode = useResponsive('up', 'sm');
     const mobileMode = useResponsive('down', 'sm');
-    const [activePath, setActivePath] = useState("")
+    const [activePath, setActivePath] = useState("/operation/order-processing/flash-route")
 
 
     useEffect(() => {

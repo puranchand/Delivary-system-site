@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+// @ts-nocheck
 import { KeenIcon } from '@/components/keenicons';
 import {
   IMenuItemConfig,
@@ -12,8 +14,9 @@ import {
   MenuTitle
 } from '@/components/menu';
 // import { useMenus } from '@/providers';
-import { useResponsive } from '@/hooks';
+// import { useResponsive } from '@/hooks';
 import { useLanguage } from '@/i18n';
+import { usePathname } from '@/providers';
 import { toAbsoluteUrl } from '@/utils';
 
 const SidebarMenu = () => {
@@ -23,19 +26,23 @@ const SidebarMenu = () => {
   // const primaryMenuConfig = getMenuConfig('primary');
   // const megaMenuConfig = getMenuConfig('mega');
   const { isRTL } = useLanguage();
+  const { pathname } = usePathname();
+  console.log(pathname, "pathname, prevPathname")
 
-  const menuConfig = [
+
+
+  const menuConfig:any = [
     {
       title: 'Dashboard',
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/dashboard-menu-icon.svg'),
-      path: '/'
+      path: '/dashboard'
     },
     {
       title: 'Operation',
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/cogwheel.svg'),
-      path: '/operation/order-processing',
+      path: '/operation/order-processing/flash-route',
       // children: primaryMenuConfig?.[2].children
     },
     {
@@ -84,6 +91,7 @@ const SidebarMenu = () => {
       return (
         <MenuItem
           key={index}
+          className={pathname.includes(item.children.path) ? ` active show here` : ''}
           toggle="dropdown"
           trigger="hover"
           dropdownProps={{
@@ -114,12 +122,11 @@ const SidebarMenu = () => {
           >
             {item.icon && (
               <MenuIcon
-                className="
+                className={`
                   menu-item-here:text-primary
                   menu-item-active:text-primary
                   menu-link-hover:text-primary
-                  text-gray-600
-                "
+                  text-gray-600`}
               >
                 {item.type === "img" ?
                   <img
@@ -151,7 +158,7 @@ const SidebarMenu = () => {
       );
     } else {
       return (
-        <MenuItem key={index}>
+        <MenuItem key={index} className={pathname.includes(item.path) ? ` active show here` : ''}>
           <MenuLink
             path={item.path}
             className="
