@@ -20,6 +20,7 @@ import { useLanguage } from '@/i18n';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 interface ITableData {
+    id: any;
     orderId?: string;
     operationID?: string;
     orderDate?: string;
@@ -76,7 +77,7 @@ const OperationTable = () => {
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
                     return (
                         <div className="flex items-center gap-1">
-                            <Link to="/account/security/privacy-settings" className="h-[23px] w-[79px] rounded btn btn-sm btn-outline btn-primary  no-hover" >
+                            <Link to={`/operation/order-processing/order-details/${row.original.id}/order-summary`} className="h-[23px] w-[79px] rounded btn btn-sm btn-outline btn-primary  no-hover" >
                                 {/* <KeenIcon icon="eye" style={"outline"} /> */}
                                 <img src={"/media/app/opration-icon//blue-eye.svg"} className="h-[14px] w-auto inline-block mr-1" alt='view-details' />
                                 View

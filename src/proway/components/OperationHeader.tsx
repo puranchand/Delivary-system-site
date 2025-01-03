@@ -9,6 +9,7 @@ import {
 import { toAbsoluteUrl } from '@/utils';
 import { useNavigate } from 'react-router-dom';
 import { useResponsive } from "@/hooks";
+import { usePathname } from "@/providers";
 
 interface INavbarMenuItem {
     title: string;
@@ -54,11 +55,15 @@ const OperationHeader = () => {
     const history = useNavigate();
     const desktopMode = useResponsive('up', 'sm');
     const mobileMode = useResponsive('down', 'sm');
-    const [activePath, setActivePath] = useState("/operation/order-processing/flash-route")
+  
+    const { pathname } = usePathname();
+    // (pathname  !== "/" ) && (item.path.includes(pathname) || item.path.includes(pathname.split("/")[1])) ? ` active show here` : ''
+   
+    const [activePath, setActivePath] = useState(pathname.split("/")[2])
 
 
     useEffect(() => {
-        let path = window.location.pathname
+        let path = pathname.split("/")[2]
         setActivePath(path)
     }, [])
 
@@ -85,7 +90,7 @@ const OperationHeader = () => {
                     items-center 
                     gap-1 p-2 
                     grow
-                ${activePath.includes(data.path) ? ' active-opration' : ''}
+                ${data.path.includes(activePath) ? ' active-opration' : ''}
                 `}
             >
                 <MenuIcon

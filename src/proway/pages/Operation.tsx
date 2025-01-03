@@ -69,61 +69,89 @@ const dataItems: INavbarMenuItems = [
 
 
 const Operation = (props: any) => {
-    const navigate = useNavigate();
-    const [activeTab, setActiveTab] = useState('/operation/order-processing/flash-route')
-    const desktopMode = useResponsive('up', 'lg');
-    const mobileMode = useResponsive('down', 'lg');
+    const { pageTitle = "Order Processing", totalCount = 0, breadcrumbRoutes = [...routeConfig], navRoutes = [...dataItems] } = props;
+    // const navigate = useNavigate();
+    // const [activeTab, setActiveTab] = useState('/operation/order-processing/flash-route')
+    // const desktopMode = useResponsive('up', 'lg');
+    // const mobileMode = useResponsive('down', 'lg');
+    const [showFilter, setShowFilter] = useState(false);
+
+    const toggleDisplayFilters = () => {
+        setShowFilter(!showFilter)
+    }
+
+    const renderfilterTab = () => {
+        return (
+            <div className='card card-header gap-2 border-b-0 px-5 items-start custom-b-shadow'>
+                <div className={"flex flex-wrap gap-2 lg:gap-5 opder-processing-opt"}>
+                    <div className="flex flex-wrap gap-2.5">
+                        <Select defaultValue="">
+                            <SelectTrigger className="w-60" size="sm">
+                                <SelectValue placeholder="City" />
+                            </SelectTrigger>
+                            <SelectContent className="w-60">
+                                <SelectItem value="CHD">CHD</SelectItem>
+                                <SelectItem value="disabled">MOHALI</SelectItem>
+                            </SelectContent>
+                        </Select>
+
+                        <Select defaultValue="">
+                            <SelectTrigger className="w-60" size="sm">
+                                <SelectValue placeholder="Area" />
+                            </SelectTrigger>
+                            <SelectContent className="w-60">
+                                <SelectItem value="CHD">CHD</SelectItem>
+                                <SelectItem value="DELHI">DELHI</SelectItem>
+                            </SelectContent>
+                        </Select>
+
+                        <Select defaultValue="Collection Required">
+                            <SelectTrigger className="w-60" size="sm">
+                                <SelectValue placeholder="Select Collection Type" />
+                            </SelectTrigger>
+                            <SelectContent className="w-60">
+                                <SelectItem value="Collection Required">Collection Required</SelectItem>
+                                <SelectItem value="Collection Not Required">Collection Not Required</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
+                </div>
+                <div className="flex flex-wrap gap-2.5 mt-4 w-full justify-end">
+                    <button className="btn btn-sm btn-outline btn-light" onClick={toggleDisplayFilters}>
+                        Clear
+                    </button>
+                    <button className="btn btn-sm btn-outline btn-primary" onClick={toggleDisplayFilters}>
+                        Search
+                    </button>
+                </div>
+            </div>
+        )
+    }
 
     return (
         <OperationWrapper>
             <div className='px-3'>
                 <Container>
-                <div className='px-0'>
-                    <CustomBreadCrumbs data={routeConfig} />
-                </div>
-                <div className='mt-4 mb-8'>
-                    <div className="card-header flex-wrap gap-2 px-0 border-b-0">
-                        <h3 className="card-title font-medium text-2xl">
-                            Order Processing
-                            <p className='text-sm'>Total: 25</p>
-                        </h3>
+                    <div className='px-0'>
+                        <CustomBreadCrumbs data={breadcrumbRoutes} />
+                    </div>
+                    <div className='mt-4 mb-8'>
+                        <div className="card-header flex-wrap gap-2 px-0 border-b-0">
+                            <h3 className="card-title font-medium text-2xl">
+                                {pageTitle}
+                                <p className='text-sm'>Total: {totalCount}</p>
+                            </h3>
 
-                        <div className={"flex flex-wrap gap-2 lg:gap-5 opder-processing-opt"}>
-                            <div className="flex flex-wrap gap-2.5">
-                                <Select defaultValue="">
-                                    <SelectTrigger className="w-60" size="sm">
-                                        <SelectValue placeholder="City" />
-                                    </SelectTrigger>
-                                    <SelectContent className="w-60">
-                                        <SelectItem value="CHD">CHD</SelectItem>
-                                        <SelectItem value="disabled">MOHALI</SelectItem>
-                                    </SelectContent>
-                                </Select>
-
-                                <Select defaultValue="">
-                                    <SelectTrigger className="w-60" size="sm">
-                                        <SelectValue placeholder="Area" />
-                                    </SelectTrigger>
-                                    <SelectContent className="w-60">
-                                        <SelectItem value="CHD">CHD</SelectItem>
-                                        <SelectItem value="DELHI">DELHI</SelectItem>
-                                    </SelectContent>
-                                </Select>
-
-                                <Select defaultValue="Collection Required">
-                                    <SelectTrigger className="w-60" size="sm">
-                                        <SelectValue placeholder="Select Collection Type" />
-                                    </SelectTrigger>
-                                    <SelectContent className="w-60">
-                                        <SelectItem value="Collection Required">Collection Required</SelectItem>
-                                        <SelectItem value="Collection Not Required">Collection Not Required</SelectItem>
-                                    </SelectContent>
-                                </Select>
+                            <div className={"flex flex-wrap gap-2 lg:gap-5"}>
+                                <button className="btn btn-sm btn-outline btn-primary" onClick={toggleDisplayFilters}>
+                                    <KeenIcon icon="filter" />
+                                    Filter
+                                </button>
                             </div>
                         </div>
+                        {showFilter ? renderfilterTab() : ""}
                     </div>
-                </div>
-                <Navbar data={dataItems} classes="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark] border-y border-t-gray-200 border-b-gray-200 mb-5 lg:mb-10" />
+                    <Navbar data={navRoutes} classes="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark] border-y border-t-gray-200 border-b-gray-200 mb-5 lg:mb-10" />
                 </Container>
                 <>
                     {props.children}

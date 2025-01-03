@@ -27,16 +27,13 @@ const SidebarMenu = () => {
   // const megaMenuConfig = getMenuConfig('mega');
   const { isRTL } = useLanguage();
   const { pathname } = usePathname();
-  console.log(pathname, "pathname, prevPathname")
-
-
 
   const menuConfig:any = [
     {
       title: 'Dashboard',
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/dashboard-menu-icon.svg'),
-      path: '/dashboard'
+      path: '/dashboard',
     },
     {
       title: 'Operation',
@@ -158,7 +155,7 @@ const SidebarMenu = () => {
       );
     } else {
       return (
-        <MenuItem key={index} className={pathname.includes(item.path) ? ` active show here` : ''}>
+        <MenuItem key={index} className={(pathname  !== "/" ) && (item.path.includes(pathname) || item.path.includes(pathname.split("/")[1])) ? ` active show here` : ''}>
           <MenuLink
             path={item.path}
             className="
