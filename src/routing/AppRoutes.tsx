@@ -24,6 +24,7 @@ import BatchRoute from '@/proway/pages/operationRoute/BatchRoute';
 import Domestic from '@/proway/pages/operationRoute/Domestic';
 import International from '@/proway/pages/operationRoute/International';
 import OperationOrderDetail from '@/proway/pages/OperationComponent/OperationOrderDetail';
+import FalshRouteNew from '@/proway/pages/operationRoute/FalshRouteNew';
 
 const AppRoutes = (): ReactElement => {
   return (
@@ -38,6 +39,7 @@ const AppRoutes = (): ReactElement => {
           <Route path="/operation/plans" element={<OperationPlans />} />
           <Route path="/operation/mapped-out" element={<OperationMappedOut />} />
           <Route path="/operation/shipments" element={<OperationShipments />} />
+          <Route path="/operation/order-processing/flash-route11" element={<FalshRouteNew />} />
           <Route path="/operation/order-processing/flash-route" element={<FlashRoute />} />
           <Route path="/operation/order-processing/order-details/:id" element={<OperationOrderDetail />} />
           <Route path="/operation/order-processing/order-details/:id/order-summary" element={<OperationOrderDetail />} />
