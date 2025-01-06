@@ -8,6 +8,7 @@ import { useResponsive } from '@/hooks';
 import CustomBreadCrumbs from './CustomBreadCrumbs';
 import { BreadcrumbTypes, Container, KeenIcon } from '@/components';
 import OperationWrapper from './OperationWrapper';
+import InnerScrollDiv from './InnerScrollDiv';
 
 
 interface INavbarMenuItem {
@@ -42,7 +43,7 @@ const dataItems: INavbarMenuItems = [
         path: `/operation/order-processing/order-details`,
     },
     {
-        title: 'Order History',
+        title: 'Tracking Info',
         path: `/operation/order-processing/order-details`,
     },
     {
@@ -55,21 +56,21 @@ const dataItems: INavbarMenuItems = [
 
 const OrderDetailWrapper = (props: any) => {
     const mobileMode = useResponsive('down', 'sm');
-    const { pageTitle = "Order Processing", totalCount = 0, breadcrumbRoutes = [...routeConfig], navRoutes = [...dataItems] } = props;
+    const { pageTitle = "Order Processing", totalCount = 0, breadcrumbRoutes = [...routeConfig], navRoutes = dataItems } = props;
     const [showFilter, setShowFilter] = useState(false);
 
     return (
         <OperationWrapper>
             <div className='px-3'>
                 <Container>
-                    <div className='px-0'>
+                    <div className='px-0 mb-4'>
                         <CustomBreadCrumbs data={breadcrumbRoutes} />
                     </div>
-                    <div className='card card-header gap-2 border-b-0 px-5 mb-4 items-start custom-b-shadow'>
-                        <Navbar data={navRoutes} classes="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark] mb-1 lg:mb-10" />
-                        <>
+                    <div className='card card-header gap-2 border-b-0 pt-0 px-5 mb-2 items-start custom-b-shadow'>
+                        <Navbar data={navRoutes} classes="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark] mb-1" />
+                        <InnerScrollDiv heigth='calc(100vh - 270px)'>
                             {props.children}
-                        </>
+                        </InnerScrollDiv>
                     </div>
                 </Container>
             </div>

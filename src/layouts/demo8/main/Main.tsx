@@ -25,8 +25,6 @@ const Main = () => {
     setSearchModalOpen(false);
   };
 
-  console.log(mobileMode, "mobileMode")
-
   return (
     <Fragment>
       <Helmet>
@@ -93,7 +91,7 @@ const Main = () => {
                 <Outlet />
               </main>
             </div>
-            <Footer />
+            {/* <Footer /> */}
           </div>
         </div>
       </div>

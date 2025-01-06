@@ -79,7 +79,6 @@ const AccountAppearanceContent = () => {
       <div className="col-span-1">
         <div className="flex flex-col gap-5 lg:gap-7.5">
           <DisableDefaultBrand />
-
           <MiscHighlightedPosts posts={posts} />
         </div>
       </div>

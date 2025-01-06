@@ -135,7 +135,7 @@ const Operation = (props: any) => {
                     <div className='px-0'>
                         <CustomBreadCrumbs data={breadcrumbRoutes} />
                     </div>
-                    <div className='mt-4 mb-8'>
+                    <div className='mt-4 mb-2'>
                         <div className="card-header flex-wrap gap-2 px-0 border-b-0">
                             <h3 className="card-title font-medium text-2xl">
                                 {pageTitle}
@@ -151,7 +151,16 @@ const Operation = (props: any) => {
                         </div>
                         {showFilter ? renderfilterTab() : ""}
                     </div>
-                    <Navbar data={navRoutes} classes="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark] border-y border-t-gray-200 border-b-gray-200 mb-0" />
+                    <Navbar
+                        data={navRoutes}
+                        classes="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark] border-y border-t-gray-200 border-b-gray-200 mb-0"
+                        rightIcon={<div>
+                            <button className="btn btn-sm btn-outline btn-light h-[28px]">
+                                <KeenIcon icon="arrows-circle" />
+                                Refresh
+                            </button>
+                        </div>}
+                    />
                 </Container>
                 <>
                     {props.children}

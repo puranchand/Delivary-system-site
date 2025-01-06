@@ -26,6 +26,8 @@ import International from '@/proway/pages/operationRoute/International';
 import OperationOrderDetail from '@/proway/pages/OperationComponent/OperationOrderDetail';
 import FalshRouteNew from '@/proway/pages/operationRoute/FalshRouteNew';
 import { AccountGetStartedContent, AccountGetStartedPage } from '@/pages/account/home/get-started';
+import OperationOrderLogs from '@/proway/pages/OperationComponent/OperationOrderLogs';
+import OperationTrackingInfo from '@/proway/pages/OperationComponent/OperationTrackingInfo';
 
 const AppRoutes = (): ReactElement => {
   return (
@@ -44,8 +46,8 @@ const AppRoutes = (): ReactElement => {
           <Route path="/operation/order-processing/flash-route" element={<FlashRoute />} />
           <Route path="/operation/order-processing/order-details/:id" element={<OperationOrderDetail />} />
           <Route path="/operation/order-processing/order-details/:id/order-summary" element={<OperationOrderDetail />} />
-          <Route path="/operation/order-processing/order-details/:id/order-history" element={<OperationOrderDetail />} />
-          <Route path="/operation/order-processing/order-details/:id/logs" element={<OperationOrderDetail />} />
+          <Route path="/operation/order-processing/order-details/:id/tracking-info" element={<OperationTrackingInfo />} />
+          <Route path="/operation/order-processing/order-details/:id/logs" element={<OperationOrderLogs />} />
           <Route path="/operation/order-processing/batch-route" element={<BatchRoute />} />
           <Route path="/operation/order-processing/domestic" element={<Domestic />} />
           <Route path="/operation/order-processing/international" element={<International />} />
