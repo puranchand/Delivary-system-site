@@ -25,6 +25,7 @@ import Domestic from '@/proway/pages/operationRoute/Domestic';
 import International from '@/proway/pages/operationRoute/International';
 import OperationOrderDetail from '@/proway/pages/OperationComponent/OperationOrderDetail';
 import FalshRouteNew from '@/proway/pages/operationRoute/FalshRouteNew';
+import { AccountGetStartedContent, AccountGetStartedPage } from '@/pages/account/home/get-started';
 
 const AppRoutes = (): ReactElement => {
   return (
@@ -54,7 +55,9 @@ const AppRoutes = (): ReactElement => {
           <Route path="/shipment" element={<Dashboard />} />
           <Route path="/settings" element={<Demo1DarkSidebarPage />} />
           <Route path="/" element={<ProfileDefaultPage />} />
-          <Route path="/authentication/get-started" element={<AuthenticationGetStartedPage />} />
+          <Route path="/test" element={<AccountGetStartedPage />} />
+          
+          <Route path="/authentication/get-started" element={<AccountGetStartedContent />} />
         </Route>
       </Route>
       <Route path="error/*" element={<ErrorsRouting />} />

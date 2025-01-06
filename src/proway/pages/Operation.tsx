@@ -151,7 +151,7 @@ const Operation = (props: any) => {
                         </div>
                         {showFilter ? renderfilterTab() : ""}
                     </div>
-                    <Navbar data={navRoutes} classes="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark] border-y border-t-gray-200 border-b-gray-200 mb-5 lg:mb-10" />
+                    <Navbar data={navRoutes} classes="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark] border-y border-t-gray-200 border-b-gray-200 mb-0" />
                 </Container>
                 <>
                     {props.children}

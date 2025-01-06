@@ -35,7 +35,7 @@ const AccountGetStartedPage = () => {
                   </a>
                   <span className="size-0.75 bg-gray-600 rounded-full"></span>
                   <Link to="/account/members/team-info" className="font-semibold btn btn-link link">
-                    Personal Info
+                    Personal Info 66
                   </Link>
                 </div>
               </ToolbarDescription>
