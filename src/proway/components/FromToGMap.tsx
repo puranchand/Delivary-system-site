@@ -8,7 +8,7 @@ const FromToGMap = (props:any) => {
         <>
         <div style={{ height: height, width: '100%' }}>
         <GoogleMapReact
-          bootstrapURLKeys={{ key: "AIzaSyDeYRdimZ9K2UL2yoYKAooKu9YL3VBWWKQ" }}
+          bootstrapURLKeys={{ key: "AlzaSyAOAIykPHt6Nwrz3eoAsJuZRaXzp4D7y8x" }}
           defaultCenter={props.center}
           defaultZoom={props.zoom}
         >
@@ -24,3 +24,4 @@ const FromToGMap = (props:any) => {
 }
 
 export default FromToGMap;
+// AIzaSyDeYRdimZ9K2UL2yoYKAooKu9YL3VBWWKQ

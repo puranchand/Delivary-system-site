@@ -69,7 +69,7 @@ const dataItems: INavbarMenuItems = [
 
 
 const Operation = (props: any) => {
-    const { pageTitle = "Order Processing", totalCount = 0, breadcrumbRoutes = [...routeConfig], navRoutes = [...dataItems] } = props;
+    const { pageTitle = "Order Processing", totalCount = 0, breadcrumbRoutes = [...routeConfig], navRoutes = dataItems } = props;
     // const navigate = useNavigate();
     // const [activeTab, setActiveTab] = useState('/operation/order-processing/flash-route')
     // const desktopMode = useResponsive('up', 'lg');
@@ -136,7 +136,7 @@ const Operation = (props: any) => {
                         <CustomBreadCrumbs data={breadcrumbRoutes} />
                     </div>
                     <div className='mt-4 mb-2'>
-                        <div className="card-header flex-wrap gap-2 px-0 border-b-0">
+                        <div className="card-header pt-0 flex-wrap gap-2 px-0 border-b-0">
                             <h3 className="card-title font-medium text-2xl">
                                 {pageTitle}
                                 <p className='text-sm'>Total: {totalCount}</p>

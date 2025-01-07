@@ -39,6 +39,12 @@ const AppRoutes = (): ReactElement => {
           <Route path="/operation" element={<Operation />} />
           <Route path="/operation/order-processing" element={<FlashRoute />} />
           <Route path="/operation/plotting" element={<OperationPlotting />} />
+          <Route path="/operation/plotting/flash-route" element={<OperationPlotting />} />
+          <Route path="/operation/plotting/order-details/:id" element={<OperationOrderDetail />} />
+          <Route path="/operation/plotting/order-details/:id/order-summary" element={<OperationOrderDetail />} />
+          <Route path="/operation/plotting/order-details/:id/tracking-info" element={<OperationTrackingInfo />} />
+          <Route path="/operation/plotting/order-details/:id/logs" element={<OperationOrderLogs />} />
+          <Route path="/operation/plotting/batch-route" element={<BatchRoute />} />
           <Route path="/operation/plans" element={<OperationPlans />} />
           <Route path="/operation/mapped-out" element={<OperationMappedOut />} />
           <Route path="/operation/shipments" element={<OperationShipments />} />

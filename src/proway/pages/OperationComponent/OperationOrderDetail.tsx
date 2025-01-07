@@ -104,7 +104,7 @@ const OperationOrderDetail = () => {
                     />
                     <div className="flex-wrap gap-2 px-0 border-b-0">
                         <h3 className="card-title font-medium text-2xl">
-                            {"Customer Details​"}
+                            {"Sender Details​"}
                         </h3>
                     </div>
                     <OrderDetailCard
@@ -128,8 +128,8 @@ const OperationOrderDetail = () => {
                 </div>
                 <div className='mt-1 mb-2'>
                     <div className="mt-6 mb-4">
-                        <img src={toAbsoluteUrl('/media/app/map-img.png')} alt="map" className="w-full" />
-                        {/* <FromToGMap /> */}
+                        {/* <img src={toAbsoluteUrl('/media/app/map-img.png')} alt="map" className="w-full" /> */}
+                        <FromToGMap />
                     </div>
                     <SmallCard
                         className="custom-b-shadow mb-4 h-24"

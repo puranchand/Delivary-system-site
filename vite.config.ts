@@ -10,6 +10,7 @@ export default defineConfig({
       plugins: [tailwindcss()]
     }
   },
+  // base: '/.prwy-ft.us-fx.pro',
   base: '/',
   resolve: {
     alias: {

@@ -29,7 +29,7 @@ const routeConfig: any = [
         title: 'Plotting',
         type: 'img',
         icon: toAbsoluteUrl('/media/app/opration-icon/plotting.svg'),
-        path: '/operation/plotting'
+        path: '/operation/plotting/flash-route'
     },
     {
         title: 'Plans',
