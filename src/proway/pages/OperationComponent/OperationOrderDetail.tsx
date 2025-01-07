@@ -1,6 +1,7 @@
 // import React from "react";
 // import { Container } from "@/components/container";
 import { BreadcrumbTypes } from "@/components";
+import { useResponsive } from "@/hooks";
 import { About } from "@/pages/public-profile/profiles/default";
 import FromToGMap from "@/proway/components/FromToGMap";
 import { Grid } from "@/proway/components/Grid";
@@ -26,6 +27,7 @@ const OperationOrderDetail = () => {
     //   const { pathname } = useLocation();
     const [open, setOpen] = useState(false) 
     const { id } = useParams();
+
 
     const routeConfig: BreadcrumbTypes = [
         {
@@ -156,6 +158,9 @@ const OperationOrderDetail = () => {
         )
     }
 
+    const desktopMode = useResponsive('up', 'sm');
+    const mobileMode = useResponsive('down', 'sm');
+
     return (
         <OrderDetailWrapper
             // pageTitle={"Order Info"}
@@ -165,10 +170,15 @@ const OperationOrderDetail = () => {
             navRoutes={dataItems}
         >
             {renderContent()}
-           
-            <ModalComponent open={open} onOpenChange={() => setOpen(!open)}>
-                {/* <ImageSlider /> */}
-            </ModalComponent>
+            <ModalComponent 
+                open={open} 
+                onOpenChange={() => setOpen(!open)} 
+                className={`product-slider-modal max-w-[1157px] ${mobileMode ? 'max-h-[480px]' : 'max-h-[720px]'} ${mobileMode ? 'w-[100%] px-2' : 'w-[82%]'} h-[72%]  top-[5%] lg:top-[15%] translate-y-0 [&>button]:top-8 [&>button]:end-7`}  
+                content={<div className="h-full w-full">
+                    <ImageSlider />
+                    </div>
+                }         
+            />
         </OrderDetailWrapper>
     )
 }

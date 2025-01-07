@@ -1,13 +1,61 @@
 import { NetworkUserTableTeamCrewPage } from "@/pages/network/user-table/team-crew";
 import React from "react";
 import Operation from "../Operation";
+import { BreadcrumbTypes } from "@/components";
 
-const BatchRoute = () => {
+
+interface INavbarMenuItem {
+    title: string;
+    path: string;
+}
+
+interface INavbarMenuItems extends Array<INavbarMenuItem> { }
+
+const routeConfig: BreadcrumbTypes = [
+    {
+        title: 'Operation',
+        path: '',
+        active: false,
+
+    },
+    {
+        title: 'Plotting',
+        path: '/operation/plotting/batch-route',
+        active: true
+    },
+]
+
+const dataItems: INavbarMenuItems = [
+    {
+        title: 'Flash Route',
+        path: '/operation/plotting/flash-route',
+    },
+    {
+        title: 'Batch Route',
+        path: '/operation/plotting/batch-route',
+    },
+    {
+        title: 'Domestic',
+        path: '/operation/plotting/domestic',
+    },
+    {
+        title: 'International',
+        path: '/operation/plotting/international',
+    },
+];
+
+
+const PlottingBatch = () => {
     return (
-        <Operation>
+        <Operation
+            pageTitle={"Plotting"}
+            totalCount={25}
+            breadcrumbRoutes={routeConfig}
+            navRoutes={dataItems}
+        >
             <NetworkUserTableTeamCrewPage />
         </Operation>
     )
 }
 
-export default BatchRoute;
+export default PlottingBatch;

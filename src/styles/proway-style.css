@@ -1,4 +1,3 @@
-
 .proway-sideBar {
     box-shadow: 0px 0px 16px 0px #c0bcbc;
 }
@@ -12,7 +11,7 @@
     width: auto;
 }
 
-.menu-item.here > .menu-link .menu-item-here\:text-primary .active-svg {
+.menu-item.here>.menu-link .menu-item-here\:text-primary .active-svg {
     filter: invert(47%) sepia(34%) saturate(7258%) hue-rotate(198deg) brightness(100%) contrast(102%) !important;
 }
 
@@ -25,16 +24,21 @@
     width: calc(100% - 112px);
 }
 
-.menu-link.active-opration .menu-icon .active-svg, .menu-link.active-opration .menu-title {
+.menu-link.active-opration .menu-icon .active-svg,
+.menu-link.active-opration .menu-title {
     filter: invert(47%) sepia(34%) saturate(7258%) hue-rotate(198deg) brightness(100%) contrast(102%) !important;
 }
 
-.menu-link:hover .menu-icon .active-svg, .menu-link:hover.active-opration .menu-title {
+.menu-link:hover .menu-icon .active-svg,
+.menu-link:hover.active-opration .menu-title {
     filter: invert(47%) sepia(34%) saturate(7258%) hue-rotate(198deg) brightness(100%) contrast(102%) !important;
 }
 
 
-.btn-outline.btn-primary.no-hover:hover, .btn-outline.btn-primary.no-hover:focus, .btn-outline.btn-primary.no-hover:active, .btn-outline.btn-primary.no-hover.active {
+.btn-outline.btn-primary.no-hover:hover,
+.btn-outline.btn-primary.no-hover:focus,
+.btn-outline.btn-primary.no-hover:active,
+.btn-outline.btn-primary.no-hover.active {
     color: var(--tw-primary);
     background-color: var(--tw-primary-light);
     border-color: 2px solid var(--tw-primary-clarity);
@@ -53,11 +57,29 @@
     box-shadow: 1px 5px 10px 0px #cdcbcb;
 }
 
-
-
-@media only screen and (max-width: 768px) {
-
+.indicator {
+    cursor: pointer;
+    margin: 4px;
+    border-radius: 8px;
+    text-align: center;
+    overflow: hidden;
+    object-fit: cover;
 }
+
+.indicator.active {
+    color: #fff;
+    background: #666;
+    border: 2px solid #1B84FF;
+}
+
+.slide-container>div {
+    margin: auto;
+    text-align: center;
+    width: fit-content;
+}
+
+
+@media only screen and (max-width: 768px) {}
 
 @media only screen and (max-width: 628px) {
     .sm-top-nav-header {
@@ -69,7 +91,8 @@
         width: 100%;
     }
 
-    .opder-processing-opt > div, .opder-processing-opt button {
+    .opder-processing-opt>div,
+    .opder-processing-opt button {
         width: 100%;
     }
 }

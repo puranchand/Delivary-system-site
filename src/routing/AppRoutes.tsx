@@ -28,6 +28,9 @@ import FalshRouteNew from '@/proway/pages/operationRoute/FalshRouteNew';
 import { AccountGetStartedContent, AccountGetStartedPage } from '@/pages/account/home/get-started';
 import OperationOrderLogs from '@/proway/pages/OperationComponent/OperationOrderLogs';
 import OperationTrackingInfo from '@/proway/pages/OperationComponent/OperationTrackingInfo';
+import PlottingBatch from '@/proway/pages/operationRoute/PlottingBatch';
+import PlottingDomestic from '@/proway/pages/operationRoute/PlottingDomestic';
+import PlottingInternational from '@/proway/pages/operationRoute/PlottingInternational';
 
 const AppRoutes = (): ReactElement => {
   return (
@@ -44,7 +47,9 @@ const AppRoutes = (): ReactElement => {
           <Route path="/operation/plotting/order-details/:id/order-summary" element={<OperationOrderDetail />} />
           <Route path="/operation/plotting/order-details/:id/tracking-info" element={<OperationTrackingInfo />} />
           <Route path="/operation/plotting/order-details/:id/logs" element={<OperationOrderLogs />} />
-          <Route path="/operation/plotting/batch-route" element={<BatchRoute />} />
+          <Route path="/operation/plotting/batch-route" element={<PlottingBatch />} />
+          <Route path="/operation/plotting/domestic" element={<PlottingDomestic />} />
+          <Route path="/operation/plotting/international" element={<PlottingInternational />} />
           <Route path="/operation/plans" element={<OperationPlans />} />
           <Route path="/operation/mapped-out" element={<OperationMappedOut />} />
           <Route path="/operation/shipments" element={<OperationShipments />} />

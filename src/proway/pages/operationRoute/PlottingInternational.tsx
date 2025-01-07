@@ -1,0 +1,59 @@
+import { BreadcrumbTypes } from "@/components";
+import Operation from "../Operation";
+import { NetworkUserTableTeamCrewPage } from "@/pages/network";
+
+
+interface INavbarMenuItem {
+    title: string;
+    path: string;
+}
+
+interface INavbarMenuItems extends Array<INavbarMenuItem> { }
+
+const routeConfig: BreadcrumbTypes = [
+    {
+        title: 'Operation',
+        path: '',
+        active: false,
+
+    },
+    {
+        title: 'Plotting',
+        path: '/operation/plotting/international',
+        active: true
+    },
+]
+
+const dataItems: INavbarMenuItems = [
+    {
+        title: 'Flash Route',
+        path: '/operation/plotting/flash-route',
+    },
+    {
+        title: 'Batch Route',
+        path: '/operation/plotting/batch-route',
+    },
+    {
+        title: 'Domestic',
+        path: '/operation/plotting/domestic',
+    },
+    {
+        title: 'International',
+        path: '/operation/plotting/international',
+    },
+];
+
+const PlottingInternational = () => {
+    return (
+        <Operation
+            pageTitle={"Plotting Page"}
+            totalCount={25}
+            breadcrumbRoutes={routeConfig}
+            navRoutes={dataItems}
+        >
+            <NetworkUserTableTeamCrewPage />
+        </Operation>
+    )
+}
+
+export default PlottingInternational;

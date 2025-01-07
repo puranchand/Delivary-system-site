@@ -49,7 +49,7 @@ const OperationPlotting = () => {
     
     return (
         <Operation 
-            pageTitle={"Plotting Page"} 
+            pageTitle={"Plotting"} 
             totalCount={25} 
             breadcrumbRoutes={routeConfig} 
             navRoutes={dataItems}
