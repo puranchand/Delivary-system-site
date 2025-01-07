@@ -4,10 +4,13 @@ import { BreadcrumbTypes } from "@/components";
 import { About } from "@/pages/public-profile/profiles/default";
 import FromToGMap from "@/proway/components/FromToGMap";
 import { Grid } from "@/proway/components/Grid";
+import ImageSlider from "@/proway/components/ImageSlider";
+import { ModalComponent } from "@/proway/components/ModalComponent";
 import { OrderCardTypes, OrderDetailCard } from "@/proway/components/OrderDetailCard";
 import OrderDetailWrapper from "@/proway/components/OrderDetailWrapper";
 import SmallCard from "@/proway/components/SmallCard";
 import { toAbsoluteUrl } from "@/utils";
+import { useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
 
 
@@ -21,6 +24,7 @@ interface INavbarMenuItems extends Array<INavbarMenuItem> { }
 const OperationOrderDetail = () => {
 
     //   const { pathname } = useLocation();
+    const [open, setOpen] = useState(false) 
     const { id } = useParams();
 
     const routeConfig: BreadcrumbTypes = [
@@ -124,12 +128,12 @@ const OperationOrderDetail = () => {
                     <div className="text-sm text-gray-600 pb-2 pe-1">
                         {"Lorem Ipsum is simply dummy text of the printing and typesetting industry"}
                     </div>
-                    <a href="#" className="underline text-primary text-sm">View Images</a>
+                    <a href="#" onClick={() => setOpen(true)} className="underline text-primary text-sm" >View Images</a>
                 </div>
                 <div className='mt-1 mb-2'>
                     <div className="mt-6 mb-4">
-                        {/* <img src={toAbsoluteUrl('/media/app/map-img.png')} alt="map" className="w-full" /> */}
-                        <FromToGMap />
+                        <img src={toAbsoluteUrl('/media/app/map-img.png')} alt="map" className="w-full" />
+                        {/* <FromToGMap /> */}
                     </div>
                     <SmallCard
                         className="custom-b-shadow mb-4 h-24"
@@ -161,6 +165,10 @@ const OperationOrderDetail = () => {
             navRoutes={dataItems}
         >
             {renderContent()}
+           
+            <ModalComponent open={open} onOpenChange={() => setOpen(!open)}>
+                {/* <ImageSlider /> */}
+            </ModalComponent>
         </OrderDetailWrapper>
     )
 }
