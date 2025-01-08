@@ -99,6 +99,16 @@
     border-radius: 4px;
 }
 
+.right-tab-wrapper .btn-right-tabs {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.tracking-info-chip .right {
+    display: flex;
+    justify-content: flex-end;
+}
+
 @media only screen and (max-width: 1180px) {
     .product-image-slider-modal {
         max-width: 980px;
@@ -132,6 +142,16 @@
         height: 100%;
         object-fit: contain;
         border-radius: 4px;
+    }
+
+    .btn-right-tabs button {
+        min-width: 80px;
+        font-size: 12px;
+    }
+
+    .right-tab-wrapper .btn-right-tabs {
+        display: flex;
+        justify-content: flex-start;
     }
 }
 

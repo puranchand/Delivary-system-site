@@ -1,6 +1,7 @@
 // import React from "react";
 // import { Container } from "@/components/container";
-import { BreadcrumbTypes } from "@/components";
+import { BreadcrumbTypes, Drawer } from "@/components";
+import { Textarea } from "@/components/ui/textarea";
 import { About } from "@/pages/public-profile/profiles/default";
 import FromToGMap from "@/proway/components/FromToGMap";
 import { Grid } from "@/proway/components/Grid";
@@ -8,6 +9,7 @@ import { IAboutTable, OrderCardTypes, OrderDetailCard } from "@/proway/component
 import OrderDetailWrapper from "@/proway/components/OrderDetailWrapper";
 import SmallCard from "@/proway/components/SmallCard";
 import { toAbsoluteUrl } from "@/utils";
+import { useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
 
 
@@ -18,10 +20,28 @@ interface INavbarMenuItem {
 
 interface INavbarMenuItems extends Array<INavbarMenuItem> { }
 
+const OrderProductType: OrderCardTypes = [
+    { label: 'Operation ID', value: '27-1973-05' },
+    { label: 'Order ID', value: '545-866-888' },
+    { label: 'Collection Required', value: 'Yes' },
+    { label: 'Order Status', value: 'Placed' },
+    { label: 'Carrier Zone', value: 'In-City' },
+    { label: 'Date', value: '24-10-2024 14:15:00' },
+    { label: 'Signature Required:', value: 'Yes' },
+    { label: '2FA', value: 'No' },
+];
+
 const OperationOrderLogs = () => {
 
     //   const { pathname } = useLocation();
     const { id } = useParams();
+    const [open, setOpen] = useState(false);
+    const [drawerTitle, setDrawerTitle] = useState("");
+
+    const toggleDrawer = (value: boolean, title: string = "") => {
+        setOpen(value)
+        setDrawerTitle(title)
+    }
 
     const routeConfig: BreadcrumbTypes = [
         {
@@ -95,6 +115,16 @@ const OperationOrderLogs = () => {
         )
     }
 
+    const renderRightSideButton = () => {
+        return (
+            <div className="btn-right-tabs">
+                <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(true, "Accept")}>Accept</button>
+                <button className="btn btn-sm btn-outline btn-warning text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(true, "Put On Hold")}>Put On Hold</button>
+                <button className="btn btn-sm btn-outline btn-danger text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(true, "Cancel")}>Cancel</button>
+            </div>
+        )
+    }
+
     return (
         <OrderDetailWrapper
             // pageTitle={"Order Info"}
@@ -102,8 +132,30 @@ const OperationOrderLogs = () => {
             totalCount={25}
             breadcrumbRoutes={routeConfig}
             navRoutes={dataItems}
+            rightSideTab={renderRightSideButton}
         >
             {renderContent()}
+            <Drawer anchor={"right"} open={open} onClose={() => toggleDrawer(false)}>
+                <div className="">
+                    <div className="flex-wrap gap-2 px-0 border-b-0">
+                        <h3 className="card-title font-medium text-2xl my-2 mx-4">
+                            {drawerTitle}
+                        </h3>
+                    </div>
+                    <OrderDetailCard
+                        className="border-0 mx-2 px-2 custom-b-shadow rounded-lg"
+                        detailList={OrderProductType}
+                    />
+                    <div className="flex-wrap gap-2 px-0 border-b-0 mt-2 mx-2">
+                        <div className="text-sm text-gray-600 pb-2 px-2 pe-1">
+                            {"Notes"}
+                        </div>
+                        <div className="px-2">
+                            <Textarea className="bg-slate-200"/>
+                        </div>
+                    </div>
+                </div>
+            </Drawer>
         </OrderDetailWrapper>
     )
 }

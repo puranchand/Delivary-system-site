@@ -1,6 +1,7 @@
 // import React from "react";
 // import { Container } from "@/components/container";
-import { BreadcrumbTypes } from "@/components";
+import { BreadcrumbTypes, Drawer } from "@/components";
+import { Textarea } from "@/components/ui/textarea";
 import { useResponsive } from "@/hooks";
 import { About } from "@/pages/public-profile/profiles/default";
 import FromToGMap from "@/proway/components/FromToGMap";
@@ -15,6 +16,18 @@ import { useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
 
 
+const OrderProductType: OrderCardTypes = [
+    { label: 'Operation ID', value: '27-1973-05' },
+    { label: 'Order ID', value: '545-866-888' },
+    { label: 'Collection Required', value: 'Yes' },
+    { label: 'Order Status', value: 'Placed' },
+    { label: 'Carrier Zone', value: 'In-City' },
+    { label: 'Date', value: '24-10-2024 14:15:00' },
+    { label: 'Signature Required:', value: 'Yes' },
+    { label: '2FA', value: 'No' },
+];
+
+
 interface INavbarMenuItem {
     title: string;
     path: string;
@@ -25,8 +38,17 @@ interface INavbarMenuItems extends Array<INavbarMenuItem> { }
 const OperationOrderDetail = () => {
 
     //   const { pathname } = useLocation();
-    const [open, setOpen] = useState(false) 
+    
+    const [isOpen, setIsOpen] = useState(false)
+    const [open, setOpen] = useState(false)
     const { id } = useParams();
+
+    const [drawerTitle, setDrawerTitle] = useState("");
+
+    const toggleDrawer = (value: boolean, title: string = "") => {
+        setOpen(value)
+        setDrawerTitle(title)
+    }
 
 
     const routeConfig: BreadcrumbTypes = [
@@ -89,6 +111,8 @@ const OperationOrderDetail = () => {
     ]
 
     const renderContent = () => {
+
+
         return (
             <Grid mdCol='2' lgCol='2' xlCol='2' className="px-2">
                 <div className='mt-1 mb-2'>
@@ -123,14 +147,14 @@ const OperationOrderDetail = () => {
                         </h3>
                     </div>
                     <div className="mt-3">
-                    <div className="text-sm text-gray-600 pb-2 pe-1">
-                        {"Includes Lithium Battery"}
-                    </div>
+                        <div className="text-sm text-gray-600 pb-2 pe-1">
+                            {"Includes Lithium Battery"}
+                        </div>
                     </div>
                     <div className="text-sm text-gray-600 pb-2 pe-1">
                         {"Lorem Ipsum is simply dummy text of the printing and typesetting industry"}
                     </div>
-                    <a href="#" onClick={() => setOpen(true)} className="underline text-primary text-sm" >View Images</a>
+                    <a href="#" onClick={() => setIsOpen(true)} className="underline text-primary text-sm" >View Images</a>
                 </div>
                 <div className='mt-1 mb-2'>
                     <div className="mt-6 mb-4">
@@ -158,6 +182,16 @@ const OperationOrderDetail = () => {
         )
     }
 
+    const renderRightSideButton = () => {
+        return (
+            <div className="btn-right-tabs">
+                <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(true, "Accept")}>Accept</button>
+                <button className="btn btn-sm btn-outline btn-warning text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(true, "Put On Hold")}>Put On Hold</button>
+                <button className="btn btn-sm btn-outline btn-danger text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(true, "Cancel")}>Cancel</button>
+            </div>
+        )
+    }
+
     // const desktopMode = useResponsive('up', 'sm');
     // const mobileMode = useResponsive('down', 'sm');
 
@@ -168,17 +202,39 @@ const OperationOrderDetail = () => {
             totalCount={25}
             breadcrumbRoutes={routeConfig}
             navRoutes={dataItems}
+            rightSideTab={renderRightSideButton}
         >
             {renderContent()}
-            <ModalComponent 
-                open={open} 
-                onOpenChange={() => setOpen(!open)} 
-                className={`product-image-slider-modal rounded-2xl`}  
+            <ModalComponent
+                open={isOpen}
+                onOpenChange={() => setIsOpen(!isOpen)}
+                className={`product-image-slider-modal rounded-2xl`}
                 content={<div className="h-full w-full">
                     <ImageSlider />
-                    </div>
-                }         
+                </div>
+                }
             />
+            <Drawer anchor={"right"} open={open} onClose={() => toggleDrawer(false)}>
+                <div className="">
+                    <div className="flex-wrap gap-2 px-0 border-b-0">
+                        <h3 className="card-title font-medium text-2xl my-2 mx-4">
+                            {drawerTitle}
+                        </h3>
+                    </div>
+                    <OrderDetailCard
+                        className="border-0 mx-2 px-2 custom-b-shadow rounded-lg"
+                        detailList={OrderProductType}
+                    />
+                    <div className="flex-wrap gap-2 px-0 border-b-0 mt-2 mx-2">
+                        <div className="text-sm text-gray-600 pb-2 px-2 pe-1">
+                            {"Notes"}
+                        </div>
+                        <div className="px-2">
+                            <Textarea className="bg-slate-200" />
+                        </div>
+                    </div>
+                </div>
+            </Drawer>
         </OrderDetailWrapper>
     )
 }

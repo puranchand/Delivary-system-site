@@ -9,6 +9,7 @@ import CustomBreadCrumbs from './CustomBreadCrumbs';
 import { BreadcrumbTypes, Container, KeenIcon } from '@/components';
 import OperationWrapper from './OperationWrapper';
 import InnerScrollDiv from './InnerScrollDiv';
+import { Grid } from './Grid';
 
 
 interface INavbarMenuItem {
@@ -56,7 +57,7 @@ const dataItems: INavbarMenuItems = [
 
 const OrderDetailWrapper = (props: any) => {
     const mobileMode = useResponsive('down', 'sm');
-    const { pageTitle = "Order Processing", totalCount = 0, breadcrumbRoutes = [...routeConfig], navRoutes = dataItems } = props;
+    const { pageTitle = "Order Processing", totalCount = 0, breadcrumbRoutes = [...routeConfig], navRoutes = dataItems, rightSideTab } = props;
     const [showFilter, setShowFilter] = useState(false);
 
     return (
@@ -67,7 +68,10 @@ const OrderDetailWrapper = (props: any) => {
                         <CustomBreadCrumbs data={breadcrumbRoutes} />
                     </div>
                     <div className='card card-header gap-2 border-b-0 pt-0 px-5 mb-2 items-start custom-b-shadow'>
-                        <Navbar data={navRoutes} classes="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark] mb-1" />
+                        <Grid className="w-full" xlCol="2" lgCol="2" mdCol="1">
+                            <Navbar data={navRoutes} classes="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark] mb-1" />
+                            {rightSideTab ? <div className='right-tab-wrapper'>{rightSideTab()}</div> : ""}
+                        </Grid>
                         <InnerScrollDiv heigth='calc(100vh - 270px)'>
                             {props.children}
                         </InnerScrollDiv>
