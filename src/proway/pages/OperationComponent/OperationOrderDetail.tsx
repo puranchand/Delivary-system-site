@@ -173,7 +173,7 @@ const OperationOrderDetail = () => {
             <ModalComponent 
                 open={open} 
                 onOpenChange={() => setOpen(!open)} 
-                className={`product-slider-modal max-w-[1157px] ${mobileMode ? 'max-h-[480px]' : 'max-h-[720px]'} ${mobileMode ? 'w-[100%] px-2' : 'w-[82%]'} h-[72%]  top-[5%] lg:top-[15%] translate-y-0 [&>button]:top-8 [&>button]:end-7`}  
+                className={`product-image-slider-modal `}  
                 content={<div className="h-full w-full">
                     <ImageSlider />
                     </div>

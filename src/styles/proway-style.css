@@ -78,8 +78,26 @@
     width: fit-content;
 }
 
+.product-image-slider-modal {
+    max-width: 1138px;
+    width: 100%;
+    max-height: 717px;
+    height: 88%;
+}
 
-@media only screen and (max-width: 768px) {}
+
+@media only screen and (max-width: 1180px) {
+    .product-image-slider-modal {
+        max-width: 980px;
+        width: 90%;
+        max-height: 600px;
+        height: 80%;
+    }
+}
+
+@media only screen and (max-width: 768px) {
+
+}
 
 @media only screen and (max-width: 628px) {
     .sm-top-nav-header {

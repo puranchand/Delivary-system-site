@@ -43,7 +43,7 @@ const ImageSlider = () => {
 // nextArrow
 
   return (
-    <div className="slide-container max-h-[580px] w-[82%] h-[72%] p-2 m-auto">
+    <div className="slide-container p-2 m-auto">
       <Zoom indicators={indicators} scale={0.5} cssClass={`${mobileMode ? 'max-w-[430px]' : 'max-w-[537px]'} max-h-[470px] w-[100%] h-[100%]`} >
       {fadeImages.map((fadeImage, index) => (
           <div key={index} className=''>
