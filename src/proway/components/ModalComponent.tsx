@@ -30,7 +30,7 @@ const ModalComponent = forwardRef<HTMLDivElement, IModalSearchProps>(({ open, on
           <DialogTitle>Title</DialogTitle>
           <DialogDescription></DialogDescription>
         </DialogHeader> */}
-        <DialogBody className="p-0 pb-2 flex justify-center">
+        <DialogBody className="p-0 py-2 flex justify-center">
           {content}
         </DialogBody>
       </DialogContent>

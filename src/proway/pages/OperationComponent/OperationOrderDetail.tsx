@@ -158,8 +158,8 @@ const OperationOrderDetail = () => {
         )
     }
 
-    const desktopMode = useResponsive('up', 'sm');
-    const mobileMode = useResponsive('down', 'sm');
+    // const desktopMode = useResponsive('up', 'sm');
+    // const mobileMode = useResponsive('down', 'sm');
 
     return (
         <OrderDetailWrapper
@@ -173,7 +173,7 @@ const OperationOrderDetail = () => {
             <ModalComponent 
                 open={open} 
                 onOpenChange={() => setOpen(!open)} 
-                className={`product-image-slider-modal `}  
+                className={`product-image-slider-modal rounded-2xl`}  
                 content={<div className="h-full w-full">
                     <ImageSlider />
                     </div>
