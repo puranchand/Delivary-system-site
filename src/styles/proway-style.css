@@ -118,6 +118,10 @@
     left: 4px;
 }
 
+.oparation-table td, .oparation-table th {
+    padding: 0.3rem 1rem !important;
+}
+
 @media only screen and (max-width: 1180px) {
     .product-image-slider-modal {
         max-width: 980px;

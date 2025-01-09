@@ -424,7 +424,7 @@ const OperationTable = () => {
     };
 
     return (
-        <div className=''>
+        <div className='oparation-table mb-2'>
             <DataGrid
                 columns={columns}
                 data={tableList}
