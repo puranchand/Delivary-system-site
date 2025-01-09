@@ -15,13 +15,13 @@ interface INavbarMenuItems extends Array<INavbarMenuItem> { }
 const routeConfig: BreadcrumbTypes = [
     {
         title: 'Operation',
-        path: '',
-        active: false,
+        path: '/operation/order-processing/flash-route',
+        active: true,
 
     },
     {
         title: 'Plotting',
-        path: '/operation/plotting/domestic',
+        path: '/operation/plotting/flash-route',
         active: true
     },
 ]

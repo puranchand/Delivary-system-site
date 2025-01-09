@@ -14,21 +14,21 @@ const CustomBreadCrumbs = (props: any) => {
 
       return (
         <Fragment key={`root-${index}`}>
-          {item.path == pathname ?
-            <MenuLink
-              path={item.path}
-              className={`text-gray-700 ${item.active === true ? 'hover:text-primary' : ''}`}
-            >
-              {item.title}
-            </MenuLink>
-            :
+          {/* {item.path == pathname ? */}
+          <MenuLink
+            path={item.path}
+            className={`text-gray-700 ${item.active === true ? 'hover:text-primary' : 'hover:text-primary'}`}
+          >
+            {item.title}
+          </MenuLink>
+          {/* :
             <span
               className={`text-gray-700`}
               key={`item-${index}`}
             >
               {item.title}
             </span>
-          }
+          } */}
           {!last && (
             <KeenIcon icon="right" className="text-gray-500 text-3xs" key={`separator-${index}`} />
           )}
@@ -39,8 +39,10 @@ const CustomBreadCrumbs = (props: any) => {
 
   const render = () => {
     return (
-      <div className={`flex [.header_&]:below-lg:hidden items-center gap-1.25 text-xs lg:text-sm font-medium mb-2.5 lg:mb-0 ${props.className}`}>
-        {items && renderItems(items)}
+      <div className='inline-block'>
+        <div className={`flex [.header_&]:below-lg:hidden items-center gap-1.25 text-xs lg:text-sm font-medium mb-2.5 lg:mb-0 ${props.className}`}>
+          {items && renderItems(items)}
+        </div>
       </div>
     );
   };

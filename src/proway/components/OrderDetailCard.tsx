@@ -20,9 +20,9 @@ const OrderDetailCard = (props: any) => {
   const renderTable = (table: IAboutTable, index: number) => {
     return (
       <tr key={index}>
-        <td className="text-sm text-gray-600 pb-2 pe-1">{table.label}</td>
+        <td className="text-sm text-gray-600 pb-1 pe-1">{table.label}</td>
         <td
-          className="text-sm text-gray-900 pb-2 text-right"
+          className="text-sm text-gray-900 pb-1 text-right"
           dangerouslySetInnerHTML={{ __html: table.value }}
         />
       </tr>
@@ -58,7 +58,7 @@ const OrderDetailCard = (props: any) => {
         <h3 className="card-title">{props.headerTitle}</h3>
       </div> : ""}
 
-      <div className="card-body pt-4 pb-3 px-0">
+      <div className="card-body pt-2 pb-2 px-0">
         <table className="table-auto w-full">
           <tbody>
             {DataList?.length ? DataList.map((table: IAboutTable, index: number) => {

@@ -5,7 +5,7 @@ import { Grid } from "@/proway/components/Grid";
 import { OrderCardTypes, OrderDetailCard } from "@/proway/components/OrderDetailCard";
 import OrderDetailWrapper from "@/proway/components/OrderDetailWrapper";
 import SmallCard from "@/proway/components/SmallCard";
-import { toAbsoluteUrl } from "@/utils";
+import { toAbsoluteUrl, isEven } from "@/utils";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 
@@ -41,18 +41,18 @@ const OperationTrackingInfo = () => {
     const routeConfig: BreadcrumbTypes = [
         {
             title: 'Operation',
-            path: '',
+            path: '/operation/order-processing/flash-route',
             active: false,
 
         },
         {
             title: 'Order Processing',
-            path: '/operation/order-processing/order-details',
+            path: '/operation/order-processing/flash-route',
             active: false
         },
         {
             title: 'Order Details',
-            path: `/operation/order-processing/order-details/${id}`,
+            path: `/operation/order-processing/order-details/${id}/order-summary`,
             active: true
         },
     ]
@@ -73,21 +73,51 @@ const OperationTrackingInfo = () => {
 
     ];
 
-    const renderBlueCart = (classes: string) => {
+    const trackingInfo:any = [
+        {
+            title: 'Order Placed',
+            desc: 'Your order has been placed successfully and is awaiting confirmation.',
+            dateTime: '22-11-2024 08:15',
+            status: 'placed',
+            taskCompleted: true,
+        },
+        {
+            taskCompleted: false,
+        },
+        {
+            taskCompleted: false,
+        },
+        {
+            taskCompleted: false,
+        },
+        {
+            taskCompleted: false,
+        }
+    ]
+
+    const renderBlueCart = (product: any, index: number) => {
+        const indexNum:number = index + 1
         return (
-            <div className={`${classes} w-full bg-white`}>
-                <div className={` mt-1 w-[210px] text-center bg-indigo-100 px-2 py-1 rounded-lg`}>
+            <div className={`${isEven(indexNum) ? 'right' : ''} w-full bg-white relative`}>
+                <div className="w-100-0 start-0 top-9 absolute bottom-0 rtl:-translate-x-1/2 translate-x-1/2 border-s-4 border-dashed border-s-gray-300">
+                    <div className="relative top-[-36px] left-[-20px] flex items-center justify-center shrink-0 bg-grey-300 rounded-full size-9 text-gray-600">
+                        {product.taskCompleted ? 
+                        <img className="text-base w-[20px]" src={toAbsoluteUrl('/media/app/green-tick.svg')} /> : 
+                        <span className="h-[20px] w-[20px] inline-block rounded-full bg-slate-300"></span>}
+                    </div>
+                </div>
+                <div className={` mt-1 w-[180px] h-[100px] text-center bg-indigo-100 px-1 py-1 rounded-lg`}>
                     <div className="flex-wrap gap-2 px-0 border-b-0">
-                        <h3 className="card-title font-medium text-xl">
-                            {"Order Placed"}
+                        <h3 className="card-title font-medium text-l">
+                            {product.title}
                         </h3>
                     </div>
-                    <div className="">
-                        <div className="text-sm text-gray-600 leading-4">
-                            {"Your order has been placed successfully and is awaiting confirmation."}
+                    <div className="p-0">
+                        <div className="text-xs text-gray-600 leading-4">
+                            {product.desc}
                         </div>
                         <div className="text-sm text-gray-900">
-                            {"22-11-2024 08:15"}
+                            {product.dateTime}
                         </div>
                     </div>
                 </div>
@@ -97,13 +127,11 @@ const OperationTrackingInfo = () => {
 
     const renderContent = () => {
         return (
-            <Grid mdCol='2' lgCol='2' xlCol='2' className="px-2">
+            <Grid mdCol='2' lgCol='2' xlCol='2' gap = '2' lgGap="2"  className="px-0">
                 <div className="tracking-info-chip w-full">
-                    {renderBlueCart("left")}
-                    {renderBlueCart("right")}
-                    {renderBlueCart("left")}
-                    {renderBlueCart("right")}
-                    {renderBlueCart("left")}
+                    {trackingInfo.map((product: any, index: number) => {
+                        return renderBlueCart(product, index)
+                    })}
                 </div>
 
 

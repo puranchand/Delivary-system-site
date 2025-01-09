@@ -40,13 +40,13 @@ interface INavbarMenuItems extends Array<INavbarMenuItem> { }
 const routeConfig: BreadcrumbTypes = [
     {
         title: 'Operation',
-        path: '',
+        path: 'operation/order-processing/flash-route',
         active: false,
 
     },
     {
         title: 'Order Processing',
-        path: '/operation/order-processing',
+        path: '/operation/order-processing/flash-route',
         active: true
     },
 ]

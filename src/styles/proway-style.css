@@ -109,6 +109,15 @@
     justify-content: flex-end;
 }
 
+.w-100-0 {
+    width: calc(100% - 0rem);
+}
+
+.tracking-info-chip > div:last-child > .w-100-0.start-0.top-9.absolute.bottom-0 {
+    border: none;
+    left: 4px;
+}
+
 @media only screen and (max-width: 1180px) {
     .product-image-slider-modal {
         max-width: 980px;

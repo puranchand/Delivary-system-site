@@ -54,18 +54,18 @@ const OperationOrderDetail = () => {
     const routeConfig: BreadcrumbTypes = [
         {
             title: 'Operation',
-            path: '',
+            path: '/operation/order-processing/flash-route',
             active: false,
 
         },
         {
             title: 'Order Processing',
-            path: '/operation/order-processing/order-details',
+            path: '/operation/order-processing/flash-route',
             active: false
         },
         {
             title: 'Order Details',
-            path: `/operation/order-processing/order-details/${id}`,
+            path: `/operation/order-processing/order-details/${id}/order-summary`,
             active: true
         },
     ]
@@ -111,8 +111,6 @@ const OperationOrderDetail = () => {
     ]
 
     const renderContent = () => {
-
-
         return (
             <Grid mdCol='2' lgCol='2' xlCol='2' className="px-2">
                 <div className='mt-1 mb-2'>
@@ -127,7 +125,7 @@ const OperationOrderDetail = () => {
                     />
                     {/* <SmallCard className="custom-b-shadow" /> */}
                     <OrderDetailCard
-                        className="border-0 custom-b-shadow h-32 mb-2"
+                        className="border-0 custom-b-shadow h-28 mb-2"
                         withIcon={true}
                         iconSrc={toAbsoluteUrl('/media/app/opration-icon/delivary-Box.svg')}
                         detailList={itemInfo}
@@ -146,12 +144,12 @@ const OperationOrderDetail = () => {
                             {"Commodities​"}
                         </h3>
                     </div>
-                    <div className="mt-3">
-                        <div className="text-sm text-gray-600 pb-2 pe-1">
+                    <div className="mt-1">
+                        <div className="text-sm text-gray-600 pb-1 pe-1">
                             {"Includes Lithium Battery"}
                         </div>
                     </div>
-                    <div className="text-sm text-gray-600 pb-2 pe-1">
+                    <div className="text-sm text-gray-600 pb-1 pe-1">
                         {"Lorem Ipsum is simply dummy text of the printing and typesetting industry"}
                     </div>
                     <a href="#" onClick={() => setIsOpen(true)} className="underline text-primary text-sm" >View Images</a>

@@ -11,4 +11,9 @@ const toAbsoluteUrl = (pathname: string): string => {
   }
 };
 
-export { toAbsoluteUrl };
+const isEven = (n:number) => {
+  n = Number(n);
+  return n === 0 || !!(n && !(n%2));
+}
+
+export { toAbsoluteUrl, isEven };

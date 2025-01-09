@@ -37,13 +37,13 @@ interface INavbarMenuItems extends Array<INavbarMenuItem> { }
 const routeConfig: BreadcrumbTypes = [
     {
         title: 'Operation',
-        path: '',
+        path: 'operation/order-processing/flash-route',
         active: false,
 
     },
     {
         title: 'Order Processing',
-        path: '/operation/order-processing',
+        path: '/operation/order-processing/flash-route',
         active: true
     },
 ]
@@ -130,14 +130,14 @@ const Operation = (props: any) => {
 
     return (
         <OperationWrapper>
-            <div className='px-3'>
+            <div className='px-0'>
                 <Container>
                     <div className='px-0'>
                         <CustomBreadCrumbs data={breadcrumbRoutes} />
                     </div>
                     <div className='mt-4 mb-2'>
                         <div className="card-header pt-0 flex-wrap gap-2 px-0 border-b-0">
-                            <h3 className="card-title font-medium text-2xl">
+                            <h3 className="card-title font-medium text-2xl leading-4">
                                 {pageTitle}
                                 <p className='text-sm'>Total: {totalCount}</p>
                             </h3>

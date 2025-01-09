@@ -46,18 +46,18 @@ const OperationOrderLogs = () => {
     const routeConfig: BreadcrumbTypes = [
         {
             title: 'Operation',
-            path: '',
+            path: '/operation/order-processing/flash-route',
             active: false,
 
         },
         {
             title: 'Order Processing',
-            path: '/operation/order-processing/order-details',
+            path: '/operation/order-processing/flash-route',
             active: false
         },
         {
             title: 'Order Details',
-            path: `/operation/order-processing/order-details/${id}`,
+            path: `/operation/order-processing/order-details/${id}/order-summary`,
             active: true
         },
     ]
