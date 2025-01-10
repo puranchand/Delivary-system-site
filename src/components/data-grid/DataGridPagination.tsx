@@ -90,11 +90,11 @@ const DataGridPagination = () => {
 
   return (
     <div
-      className="flex flex-col md:flex-row justify-between items-center gap-5 md:gap-4"
+      className="flex flex-col md:flex-row justify-between items-center gap-2 md:gap-2"
       data-pagination
     >
-      <div className="flex items-center space-x-2 order-2 md:order-1 pb-2 md:pb-0">
-        <div className="text-sm text-muted-foreground">Rows per page</div>
+      <div className="flex items-center space-x-1 order-2 md:order-1 pb-2 md:pb-0">
+        <div className="text-xs text-muted-foreground">Show per page</div>
         <Select
           value={`${table.getState().pagination.pageSize}`}
           onValueChange={(value) => {
@@ -114,7 +114,7 @@ const DataGridPagination = () => {
         </Select>
       </div>
       <div className="flex items-center gap-2 order-1 md:order-2 pt-2 md:pt-0">
-        <div className="text-sm text-muted-foreground">{paginationInfo}</div>
+        <div className="text-xs text-muted-foreground">{paginationInfo}</div>
         <div className="flex items-center space-x-1">
           <Button
             variant="ghost"

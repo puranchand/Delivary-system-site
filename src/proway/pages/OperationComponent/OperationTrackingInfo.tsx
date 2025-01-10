@@ -1,5 +1,6 @@
 import { BreadcrumbTypes, Drawer } from "@/components";
 import { Textarea } from "@/components/ui/textarea";
+import FromToGMap from "@/proway/components/FromToGMap";
 // import { ProfileActivityContent } from "@/pages/public-profile/activity";
 import { Grid } from "@/proway/components/Grid";
 import { OrderCardTypes, OrderDetailCard } from "@/proway/components/OrderDetailCard";
@@ -137,8 +138,8 @@ const OperationTrackingInfo = () => {
 
                 <div className='mt-1 mb-2'>
                     <div className="mt-0 mb-4">
-                        <img src={toAbsoluteUrl('/media/app/map-img.png')} alt="map" className="w-full" />
-                        {/* <FromToGMap /> */}
+                        {/* <img src={toAbsoluteUrl('/media/app/map-img.png')} alt="map" className="w-full" /> */}
+                        <FromToGMap />
                     </div>
                     <SmallCard
                         className="custom-b-shadow mb-4 h-20"

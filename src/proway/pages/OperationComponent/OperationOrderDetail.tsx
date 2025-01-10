@@ -15,6 +15,15 @@ import { toAbsoluteUrl } from "@/utils";
 import { useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
 
+interface AddressType {
+    fromAddress: string;
+    toAddress: string;
+}
+
+const userAddress:AddressType = {
+    fromAddress: "https://www.google.com/maps/place/HC48%2B4QG,+Sulaymaniyah,+Kurdistan+Region,+Iraq/@35.5560672,45.4141989,17.31z/data=!4m5!3m4!1s0x40002c0536d143b1:0x16fc478b0991a069!8m2!3d35.5553125!4d45.4169531?entry=ttu&g_ep=EgoyMDI1MDEwNy4wIKXMDSoASAFQAw%3D%3D",
+    toAddress: "https://www.google.com/maps/place/888P%2BWJM,+Baghdad,+Baghdad+Governorate,+Iraq/@33.3173375,44.3339666,17z/data=!3m1!4b1!4m5!3m4!1s0x15577f67a0a74193:0x578d37177bdf3d1e!8m2!3d33.3173375!4d44.3365469?entry=ttu&g_ep=EgoyMDI1MDEwNy4wIKXMDSoASAFQAw%3D%3D",
+}
 
 const OrderProductType: OrderCardTypes = [
     { label: 'Operation ID', value: '27-1973-05' },
@@ -38,7 +47,7 @@ interface INavbarMenuItems extends Array<INavbarMenuItem> { }
 const OperationOrderDetail = () => {
 
     //   const { pathname } = useLocation();
-    
+
     const [isOpen, setIsOpen] = useState(false)
     const [open, setOpen] = useState(false)
     const { id } = useParams();
@@ -156,8 +165,8 @@ const OperationOrderDetail = () => {
                 </div>
                 <div className='mt-1 mb-2'>
                     <div className="mt-6 mb-4">
-                        <img src={toAbsoluteUrl('/media/app/map-img.png')} alt="map" className="w-full" />
-                        {/* <FromToGMap /> */}
+                        {/* <img src={toAbsoluteUrl('/media/app/map-img.png')} alt="map" className="w-full" /> */}
+                        <FromToGMap />
                     </div>
                     <SmallCard
                         className="custom-b-shadow mb-4 h-24"
@@ -166,6 +175,9 @@ const OperationOrderDetail = () => {
                             {"HC48+4QG, Sulaymaniyah, Sulaymaniyah Governorate, Iraq"}
                         </span>}
                         iconSrc={toAbsoluteUrl('/media/app/opration-icon/geo-alt-fill.svg')}
+                        primaryBtn={<a className="btn btn-icon btn-xs btn-clear btn-light" href={userAddress.fromAddress} target="_blank" >
+                            <img src={toAbsoluteUrl('/media/app/opration-icon/link-icon.svg')} className="h-[17px]" alt="" />
+                        </a>}
                     />
                     <SmallCard
                         className="custom-b-shadow mb-4 h-24"
@@ -174,6 +186,9 @@ const OperationOrderDetail = () => {
                             {"888P+WJM, Baghdad, Baghdad Governorate, Iraq"}
                         </span>}
                         iconSrc={toAbsoluteUrl('/media/app/opration-icon/geo-alt-fill.svg')}
+                        primaryBtn={<a className="btn btn-icon btn-xs btn-clear btn-light" href={userAddress.toAddress} target="_blank" >
+                            <img src={toAbsoluteUrl('/media/app/opration-icon/link-icon.svg')} className="h-[17px]" alt="" />
+                        </a>}
                     />
                 </div>
             </Grid>

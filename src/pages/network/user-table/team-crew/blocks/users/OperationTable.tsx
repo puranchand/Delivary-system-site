@@ -15,11 +15,13 @@ import {
 import { ColumnDef, Column, RowSelectionState } from '@tanstack/react-table';
 import { toast } from 'sonner';
 import { Input } from '@/components/ui/input';
-import UsersData from '../data/index.json';
+import UsersData from '@/proway/data/UserTableData.json';
 import { useLanguage } from '@/i18n';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 interface ITableData {
+    fromAddress: string | undefined;
+    toAddress: string | undefined;
     id: any;
     orderId?: string;
     operationID?: string;
@@ -38,7 +40,7 @@ interface IColumnFilterProps<TData, TValue> {
     column: Column<TData, TValue>;
 }
 
-const OperationTable = () => {
+const OperationTable = (props: any) => {
 
     const { isRTL } = useLanguage();
 
@@ -53,7 +55,7 @@ const OperationTable = () => {
         );
     };
 
-    const handleActionWithType = (type: string, data:any) => {
+    const handleActionWithType = (type: string, data: any) => {
         console.log(type, data, "=====>")
     }
 
@@ -277,10 +279,11 @@ const OperationTable = () => {
                     return (
                         <div className="flex items-center gap-2">
                             <div className="flex flex-col gap-0.5">
-                                <Link to="#" className="text-sm font-medium hover:text-primary-active mb-px whitespace-nowrap">
+                                {/* <Link to="" */}
+                                <a href={row.original.fromAddress} target='_blank' className="text-sm font-medium hover:text-primary-active mb-px whitespace-nowrap">
                                     <span className='min-w-12 inline-block'>{row.original.from}</span>
                                     <img src={toAbsoluteUrl('/media/app/link-icon.svg')} className='w-auto h-17 inline-block mx-2' alt="link-icon" />
-                                </Link>
+                                </a>
                             </div>
                         </div>
                     );
@@ -299,10 +302,11 @@ const OperationTable = () => {
 
                         <div className="flex items-center gap-4">
                             <div className="flex flex-col gap-0.5 whitespace-nowrap">
-                                <Link to="#" className="text-sm font-medium hover:text-primary-active mb-px">
+                                {/* <Link></Link> */}
+                                <a href={row.original.toAddress} target='_blank' className="text-sm font-medium hover:text-primary-active mb-px">
                                     <span className='min-w-12 inline-block'>{row.original.to}</span>
                                     <img src={toAbsoluteUrl('/media/app/link-icon.svg')} className='w-auto h-17 inline-block mx-2' alt="link-icon" />
-                                </Link>
+                                </a>
                             </div>
                         </div>
                     );
@@ -331,23 +335,27 @@ const OperationTable = () => {
     );
 
 
-    const data: ITableData[] = useMemo(() => UsersData, []);
+    const data: ITableData[] = useMemo(() => props?.dataList?.length ? props.dataList : UsersData, []);
     const [tableList, setTableList] = useState(data);
     const [searchInput, setSearchInput] = useState('');
     const [selectedData, setSelectedData] = useState([]);
 
     const handleRowSelection = (state: RowSelectionState) => {
-        const selectedRowIds:any = Object.keys(state);
+        console.log(state, "state")
+        const selectedRowIds: any = Object.keys(state);
         setSelectedData(selectedRowIds)
-        if (selectedRowIds.length > 0) {
-            toast(`Total ${selectedRowIds.length} are selected.`, {
-                description: `Selected row IDs: ${selectedRowIds}`,
-                action: {
-                    label: 'Undo',
-                    onClick: () => console.log('Undo')
-                }
-            });
-        }
+        // if (selectedRowIds.length > 0) {
+        //     toast(`Total ${selectedRowIds.length} are selected.`, {
+        //         description: `Selected row IDs: ${selectedRowIds}`,
+        //         action: {
+        //             label: 'Undo',
+        //             onClick: () => {
+        //                 setSelectedData([])
+        //                 handleRowSelection({})
+        //             }
+        //         }
+        //     });
+        // }
     };
 
     const handleSearchTable = (e: any) => {
@@ -433,7 +441,7 @@ const OperationTable = () => {
                 pagination={{ size: 5 }}
                 sorting={[{ id: 'users', desc: false }]}
                 toolbar={Toolbar()}
-                layout={{ card: true }}
+                layout={{ card: true, cellSpacing: 'xs' }}
             />
         </div>
     );

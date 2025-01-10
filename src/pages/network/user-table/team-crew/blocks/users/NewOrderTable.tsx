@@ -15,7 +15,7 @@ import {
 import { ColumnDef, Column, RowSelectionState } from '@tanstack/react-table';
 import { toast } from 'sonner';
 import { Input } from '@/components/ui/input';
-import UsersData from '../data/index.json';
+import UsersData from '@/proway/data/UserTableData.json';
 import { useLanguage } from '@/i18n';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
@@ -296,7 +296,6 @@ const NewOrderTable = () => {
                 enableSorting: false,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
                     return (
-
                         <div className="flex items-center gap-4">
                             <div className="flex flex-col gap-0.5 whitespace-nowrap">
                                 <Link to="#" className="text-sm font-medium hover:text-primary-active mb-px">
@@ -329,7 +328,6 @@ const NewOrderTable = () => {
         ],
         []
     );
-
 
     const data: ITableData[] = useMemo(() => UsersData, []);
     const [tableList, setTableList] = useState(data);

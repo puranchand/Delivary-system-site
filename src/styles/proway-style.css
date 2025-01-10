@@ -138,6 +138,30 @@
         object-fit: contain;
         border-radius: 4px;
     }
+
+    .operation-header img.active-svg.h-\[50px\] {
+        height: 36px;
+    }
+
+    .operation-header .h-\[80px\] {
+        height: 66px;
+    }
+
+    .operation-header.w-\[80px\] {
+        width: 66px;
+    }
+
+    header.operation-header.w-full.h-\[120px\] {
+        height: 100px;
+    }
+
+    .operation-wrapper.mt-36 {
+        margin-top: 7.5rem;
+    }
+
+    .card-header h3.card-title.font-medium.text-2xl.leading-4 {
+        font-size: 1.2rem;
+    }
 }
 
 @media only screen and (max-width: 1024px) {
