@@ -55,10 +55,6 @@ const OperationBatchTable = (props: any) => {
         );
     };
 
-    const handleActionWithType = (type: string, data: any) => {
-        console.log(type, data, "=====>")
-    }
-
     const columns = useMemo<ColumnDef<ITableData>[]>(
         () => [
             {
@@ -246,44 +242,6 @@ const OperationBatchTable = (props: any) => {
                     <button className="btn btn-sm btn-outline btn-primary">
                         {props.btnTitle}
                     </button>
-
-                    {/* {selectedData && selectedData.length ? <div className="flex flex-wrap gap-2.5">
-                        <Select defaultValue="">
-                            <SelectTrigger className="w-40" size="sm">
-                                <SelectValue placeholder="Select Action" />
-                            </SelectTrigger>
-                            <SelectContent className="w-40">
-                                <SelectItem value="Accept" className='text-left'>
-                                    <img
-                                        src={"/media/app/opration-icon/check-mark-action.svg"}
-                                        className='h-[18] w-auto inline-block mr-2'
-                                        alt="check-mark"
-                                    />
-                                    Accept
-                                </SelectItem>
-                                <SelectItem value="older">
-                                    <img
-                                        src={"/media/app/opration-icon/pause-action.svg"}
-                                        className='h-[18] w-auto inline-block mr-2'
-                                        alt="check-mark"
-                                    />
-                                    Put On Hold
-                                </SelectItem>
-                                <SelectItem value="oldest">
-                                    <img
-                                        src={"/media/app/opration-icon/close-action.svg"}
-                                        className='h-[18] w-auto inline-block mr-2'
-                                        alt="check-mark"
-                                    />
-                                    Cancel
-                                </SelectItem>
-                            </SelectContent>
-                        </Select>
-
-                        <button className="btn btn-sm btn-outline btn-primary">
-                            Submit
-                        </button>
-                    </div> : ""} */}
                 </div>
             </div>
         );

@@ -8,6 +8,7 @@ import UserSortTableData from '@/proway/data/UserSortTableData.json';
 import { Grid } from "@/proway/components/Grid";
 import InnerScrollDiv from "@/proway/components/InnerScrollDiv";
 import { OperationBatchTable } from "@/pages/network/user-table/team-crew/blocks/users/OperationBatchTable";
+import DragDrop from "@/proway/components/DragAndDrop/DragDrop";
 
 
 
@@ -63,22 +64,24 @@ const BatchRoute = () => {
             breadcrumbRoutes={routeConfig}
             navRoutes={dataItems}
         >
-            <Container>
+              <DragDrop />
+
+            {/* <Container>
                 <Grid gap='2' lgGap='2' lgCol='2' xlCol='2'>
                     <div className="">
-                        {/* <InnerScrollDiv heigth='calc(100vh - 305px)'> */}
+                        <InnerScrollDiv heigth='calc(100vh - 305px)'>
                             <OperationBatchTable dataList={table1List} btnTitle="Add" />
-                        {/* </InnerScrollDiv> */}
+                        </InnerScrollDiv>
 
                     </div>
                     <div className="">
-                        {/* <InnerScrollDiv heigth='calc(100vh - 305px)'> */}
+                        <InnerScrollDiv heigth='calc(100vh - 305px)'>
                             <OperationBatchTable dataList={table2List} btnTitle="Accept"/>
-                        {/* </InnerScrollDiv> */}
+                        </InnerScrollDiv>
                     </div>
                 </Grid>
 
-            </Container>
+            </Container> */}
         </Operation>
     )
 }

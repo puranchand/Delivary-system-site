@@ -22,31 +22,31 @@ const routeConfig: any = [
         title: 'Order Processing',
         type: 'img',
         icon: toAbsoluteUrl('/media/app/opration-icon/order-processing.svg'),
-        path: '/operation/order-processing'
+        path: '/operation/order-processing/flash-route'
     },
     {
         title: 'Plotting',
         type: 'img',
         icon: toAbsoluteUrl('/media/app/opration-icon/plotting.svg'),
-        path: '/operation/plotting'
+        path: '/operation/plotting/flash-route'
     },
     {
         title: 'Plans',
         type: 'img',
         icon: toAbsoluteUrl('/media/app/opration-icon/plans.svg'),
-        path: '/operation/plans'
+        path: '/operation/plans/flash-route'
     },
     {
         title: 'Mapped Out',
         type: 'img',
         icon: toAbsoluteUrl('/media/app/opration-icon/mapping.svg'),
-        path: '/operation/mapped-out'
+        path: '/operation/mapped-out/flash-route'
     },
     {
         title: 'Shipments',
         type: 'img',
         icon: toAbsoluteUrl('/media/app/opration-icon/shipping.svg'),
-        path: '/operation/shipments'
+        path: '/operation/shipments/flash-route'
     },
 ]
 

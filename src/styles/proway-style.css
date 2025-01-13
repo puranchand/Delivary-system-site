@@ -122,6 +122,10 @@
     padding: 0.3rem 1rem !important;
 }
 
+.css-1hgtqms-MuiModal-root-MuiDrawer-root .MuiModal-backdrop, .bg-black\/80 {
+    background-color: rgb(0 0 0 / 62%) !important;
+}
+
 @media only screen and (max-width: 1180px) {
     .product-image-slider-modal {
         max-width: 980px;
