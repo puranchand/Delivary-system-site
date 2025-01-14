@@ -153,7 +153,7 @@ const Operation = (props: any) => {
                     </div>
                     <Navbar
                         data={navRoutes}
-                        classes="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark] border-y border-t-gray-200 border-b-gray-200 mb-0"
+                        classes="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark] border-y border-t-gray-200 border-b-0 mb-0"
                         rightIcon={<div>
                             <button className="btn btn-sm btn-outline btn-light h-[28px]">
                                 <KeenIcon icon="arrows-circle" />

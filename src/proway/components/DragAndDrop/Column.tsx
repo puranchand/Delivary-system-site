@@ -9,8 +9,6 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import { useState } from "react";
 
-// import { Task } from "./Task";
-
 const Task = ({ id, data }: any) => {
   const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id });
 
