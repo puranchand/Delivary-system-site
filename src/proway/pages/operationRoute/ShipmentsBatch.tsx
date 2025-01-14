@@ -26,8 +26,8 @@ const routeConfig: BreadcrumbTypes = [
 
     },
     {
-        title: 'Order Processing',
-        path: '/operation/order-processing/flash-route',
+        title: 'Shipments',
+        path: '/operation/shipments/flash-route',
         active: true
     },
 ]
@@ -35,19 +35,19 @@ const routeConfig: BreadcrumbTypes = [
 const dataItems: INavbarMenuItems = [
     {
         title: 'Flash Route',
-        path: '/operation/order-processing/flash-route',
+        path: '/operation/shipments/flash-route',
     },
     {
         title: 'Batch Route',
-        path: '/operation/order-processing/batch-route',
+        path: '/operation/shipments/batch-route',
     },
     {
         title: 'Domestic',
-        path: '/operation/order-processing/domestic',
+        path: '/operation/shipments/domestic',
     },
     {
         title: 'International',
-        path: '/operation/order-processing/international',
+        path: '/operation/shipments/international',
     },
 ];
 
@@ -58,7 +58,7 @@ const ShipmentsBatch = () => {
 
     return (
         <Operation
-            pageTitle={"Order Processing"}
+            pageTitle={"Shipments"}
             totalCount={tableData?.length}
             breadcrumbRoutes={routeConfig}
             navRoutes={dataItems}

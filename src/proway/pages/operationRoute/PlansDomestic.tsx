@@ -2,10 +2,57 @@ import { NetworkUserTableTeamCrewPage } from "@/pages/network/user-table/team-cr
 import React from "react";
 import Operation from "../Operation";
 import { NetworkSaasUsersPage } from "@/pages/network";
+import { BreadcrumbTypes } from "@/components";
+
+
+interface INavbarMenuItem {
+    title: string;
+    path: string;
+}
+
+interface INavbarMenuItems extends Array<INavbarMenuItem> { }
+
+const routeConfig: BreadcrumbTypes = [
+    {
+        title: 'Operation',
+        path: 'operation/order-processing/flash-route',
+        active: false,
+
+    },
+    {
+        title: 'Plans',
+        path: '/operation/plans/flash-route',
+        active: true
+    },
+]
+
+const dataItems: INavbarMenuItems = [
+    {
+        title: 'Flash Route',
+        path: '/operation/plans/flash-route',
+    },
+    {
+        title: 'Batch Route',
+        path: '/operation/plans/batch-route',
+    },
+    {
+        title: 'Domestic',
+        path: '/operation/plans/domestic',
+    },
+    {
+        title: 'International',
+        path: '/operation/plans/international',
+    },
+];
 
 const PlansDomestic = () => {
     return (
-        <Operation>
+        <Operation
+            pageTitle={"Plans"} 
+            totalCount={25} 
+            breadcrumbRoutes={routeConfig} 
+            navRoutes={dataItems}
+        >
             <NetworkSaasUsersPage />
         </Operation>
     )

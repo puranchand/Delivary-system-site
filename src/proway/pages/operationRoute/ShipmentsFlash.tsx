@@ -4,7 +4,6 @@ import { OperationTable } from "@/pages/network/user-table/team-crew/blocks/user
 import { Container } from "@/components/container";
 import { BreadcrumbTypes } from "@/components";
 import { NewOrderTable } from "@/pages/network/user-table/team-crew/blocks/users/NewOrderTable";
-import DemoOperation from "./DemoOperation";
 
 
 interface INavbarMenuItem {
@@ -22,8 +21,8 @@ const routeConfig: BreadcrumbTypes = [
 
     },
     {
-        title: 'Order Processing',
-        path: '/operation/order-processing/flash-route',
+        title: 'shipments',
+        path: '/operation/shipments/flash-route',
         active: true
     },
 ]
@@ -31,26 +30,26 @@ const routeConfig: BreadcrumbTypes = [
 const dataItems: INavbarMenuItems = [
     {
         title: 'Flash Route',
-        path: '/operation/order-processing/flash-route',
+        path: '/operation/shipments/flash-route',
     },
     {
         title: 'Batch Route',
-        path: '/operation/order-processing/batch-route',
+        path: '/operation/shipments/batch-route',
     },
     {
         title: 'Domestic',
-        path: '/operation/order-processing/domestic',
+        path: '/operation/shipments/domestic',
     },
     {
         title: 'International',
-        path: '/operation/order-processing/international',
+        path: '/operation/shipments/international',
     },
 ];
 
 const ShipmentsFlash = () => {
     
     return (
-        <DemoOperation 
+        <Operation 
             pageTitle={"Shipments"}
             totalCount={25} 
             breadcrumbRoutes={routeConfig} 
@@ -59,7 +58,7 @@ const ShipmentsFlash = () => {
             <Container>
                 <NewOrderTable />
             </Container>
-        </DemoOperation>
+        </Operation>
     )
 }
 

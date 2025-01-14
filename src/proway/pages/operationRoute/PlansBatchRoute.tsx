@@ -21,13 +21,13 @@ interface INavbarMenuItems extends Array<INavbarMenuItem> { }
 const routeConfig: BreadcrumbTypes = [
     {
         title: 'Operation',
-        path: '/operation/order-processing/flash-route',
+        path: 'operation/order-processing/flash-route',
         active: false,
 
     },
     {
-        title: 'Order Processing',
-        path: '/operation/order-processing/flash-route',
+        title: 'Plans',
+        path: '/operation/plans/flash-route',
         active: true
     },
 ]
@@ -35,19 +35,19 @@ const routeConfig: BreadcrumbTypes = [
 const dataItems: INavbarMenuItems = [
     {
         title: 'Flash Route',
-        path: '/operation/order-processing/flash-route',
+        path: '/operation/plans/flash-route',
     },
     {
         title: 'Batch Route',
-        path: '/operation/order-processing/batch-route',
+        path: '/operation/plans/batch-route',
     },
     {
         title: 'Domestic',
-        path: '/operation/order-processing/domestic',
+        path: '/operation/plans/domestic',
     },
     {
         title: 'International',
-        path: '/operation/order-processing/international',
+        path: '/operation/plans/international',
     },
 ];
 
@@ -58,7 +58,7 @@ const PlansBatchRoute = () => {
 
     return (
         <Operation
-            pageTitle={"Order Processing"}
+            pageTitle={"Plans"}
             totalCount={tableData?.length}
             breadcrumbRoutes={routeConfig}
             navRoutes={dataItems}

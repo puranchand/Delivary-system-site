@@ -22,8 +22,8 @@ const routeConfig: BreadcrumbTypes = [
 
     },
     {
-        title: 'Order Processing',
-        path: '/operation/order-processing/flash-route',
+        title: 'Plans',
+        path: '/operation/plans/flash-route',
         active: true
     },
 ]
@@ -31,27 +31,27 @@ const routeConfig: BreadcrumbTypes = [
 const dataItems: INavbarMenuItems = [
     {
         title: 'Flash Route',
-        path: '/operation/order-processing/flash-route',
+        path: '/operation/plans/flash-route',
     },
     {
         title: 'Batch Route',
-        path: '/operation/order-processing/batch-route',
+        path: '/operation/plans/batch-route',
     },
     {
         title: 'Domestic',
-        path: '/operation/order-processing/domestic',
+        path: '/operation/plans/domestic',
     },
     {
         title: 'International',
-        path: '/operation/order-processing/international',
+        path: '/operation/plans/international',
     },
 ];
 
 const PlansFlashRoute = () => {
     
     return (
-        <DemoOperation 
-            pageTitle={"Order Processing"} 
+        <Operation 
+            pageTitle={"Plans"} 
             totalCount={25} 
             breadcrumbRoutes={routeConfig} 
             navRoutes={dataItems}
@@ -59,7 +59,7 @@ const PlansFlashRoute = () => {
             <Container>
                 <NewOrderTable />
             </Container>
-        </DemoOperation>
+        </Operation>
     )
 }
 

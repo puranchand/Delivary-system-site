@@ -1,11 +1,11 @@
-import React from "react";
+import React, { useState } from "react";
 import Operation from "../Operation";
 import { OperationTable } from "@/pages/network/user-table/team-crew/blocks/users/OperationTable";
 import { Container } from "@/components/container";
 import { BreadcrumbTypes } from "@/components";
 import { NewOrderTable } from "@/pages/network/user-table/team-crew/blocks/users/NewOrderTable";
-import DemoOperation from "./DemoOperation";
-
+import UsersData from '@/proway/data/UserTableData.json';
+import UserSortTableData from '@/proway/data/UserSortTableData.json';
 
 interface INavbarMenuItem {
     title: string;
@@ -17,13 +17,13 @@ interface INavbarMenuItems extends Array<INavbarMenuItem> { }
 const routeConfig: BreadcrumbTypes = [
     {
         title: 'Operation',
-        path: 'operation/order-processing/flash-route',
+        path: '/operation/order-processing/flash-route',
         active: false,
 
     },
     {
-        title: 'Order Processing',
-        path: '/operation/order-processing/flash-route',
+        title: 'Mapped Out',
+        path: '/operation/mapped-out/flash-route',
         active: true
     },
 ]
@@ -31,27 +31,30 @@ const routeConfig: BreadcrumbTypes = [
 const dataItems: INavbarMenuItems = [
     {
         title: 'Flash Route',
-        path: '/operation/order-processing/flash-route',
+        path: '/operation/mapped-out/flash-route',
     },
     {
         title: 'Batch Route',
-        path: '/operation/order-processing/batch-route',
+        path: '/operation/mapped-out/batch-route',
     },
     {
         title: 'Domestic',
-        path: '/operation/order-processing/domestic',
+        path: '/operation/mapped-out/domestic',
     },
     {
         title: 'International',
-        path: '/operation/order-processing/international',
+        path: '/operation/mapped-out/international',
     },
 ];
 
 const MappedOutFlash = () => {
+    const tableData = UsersData
+    const [table1List, setTable1List] = useState([...UsersData]);
+    const [table2List, setTable2List] = useState([...UserSortTableData]);
     
     return (
-        <DemoOperation 
-            pageTitle={"Order Processing"} 
+        <Operation 
+            pageTitle={"Mapped Out"} 
             totalCount={25} 
             breadcrumbRoutes={routeConfig} 
             navRoutes={dataItems}
@@ -59,7 +62,7 @@ const MappedOutFlash = () => {
             <Container>
                 <NewOrderTable />
             </Container>
-        </DemoOperation>
+        </Operation>
     )
 }
 
