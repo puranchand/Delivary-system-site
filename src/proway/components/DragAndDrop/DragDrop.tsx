@@ -86,7 +86,10 @@ const DragDrop = () => {
 
         setTasks((tasks: any) => {
             const originalPos = getTaskPos(active.id);
+            console.log(originalPos, "originalPos")
             const newPos = getTaskPos(over.id);
+            console.log(newPos, "newPos")
+            console.log(arrayMove(tasks, originalPos, newPos), "move2")
             return arrayMove(tasks, originalPos, newPos);
         });
     };

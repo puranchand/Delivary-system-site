@@ -10,8 +10,6 @@ import InnerScrollDiv from "@/proway/components/InnerScrollDiv";
 import { OperationBatchTable } from "@/pages/network/user-table/team-crew/blocks/users/OperationBatchTable";
 import DragDrop from "@/proway/components/DragAndDrop/DragDrop";
 
-
-
 interface INavbarMenuItem {
     title: string;
     path: string;
@@ -24,7 +22,6 @@ const routeConfig: BreadcrumbTypes = [
         title: 'Operation',
         path: '/operation/order-processing/flash-route',
         active: false,
-
     },
     {
         title: 'Order Processing',

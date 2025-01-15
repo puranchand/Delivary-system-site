@@ -3,65 +3,66 @@ import { arrayMove } from "@dnd-kit/sortable";
 import { useState } from "react";
 import "./index.css";
 import TaskList from "./TaskList";
+import { Grid } from "../Grid";
 
 interface ITaskList {
   [key: string]: string[];
 }
 
 const dataList: any = [
-    {
-        id: 1,
-        operationID: "01-156-28",
-        orderId: "02-216-45",
-        orderDate: "24-10-2024",
-        collectionRequired: "No",
-        collectionID: "01-256-88",
-        dimensions: "10 x 11 x 12",
-        weight: "14 kg",
-        carrierZone: "In-City",
-        from: "Erbil",
-        to: "Dunok",
+  {
+    id: 1,
+    operationID: "01-156-28",
+    orderId: "02-216-45",
+    orderDate: "24-10-2024",
+    collectionRequired: "No",
+    collectionID: "01-256-88",
+    dimensions: "10 x 11 x 12",
+    weight: "14 kg",
+    carrierZone: "In-City",
+    from: "Erbil",
+    to: "Dunok",
 
-    },
-    {
-        id: 2,
-        operationID: "02-123-68",
-        orderId: "03-256-66",
-        orderDate: "24-10-2024",
-        collectionRequired: "Yes",
-        collectionID: "01-256-88",
-        dimensions: "10 x 13 x 12",
-        weight: "15 kg",
-        carrierZone: "In-City",
-        from: "Erbil",
-        to: "Dunok",
-    },
-    {
-        id: 3,
-        operationID: "03-426-58",
-        orderId: "01-256-77",
-        orderDate: "24-10-2024",
-        collectionRequired: "No",
-        collectionID: "01-256-88",
-        dimensions: "10 x 14 x 12",
-        weight: "16 kg",
-        carrierZone: "In-City",
-        from: "Erbil",
-        to: "Dunok",
-    },
-    {
-        id: 4,
-        operationID: "04-553-55",
-        orderId: "01-111-88",
-        orderDate: "10-10-2024",
-        collectionRequired: "Yes",
-        collectionID: "01-256-88",
-        dimensions: "10 x 15 x 12",
-        weight: "18 kg",
-        carrierZone: "In-City",
-        from: "Erbil",
-        to: "Dunok",
-    }
+  },
+  {
+    id: 2,
+    operationID: "02-123-68",
+    orderId: "03-256-66",
+    orderDate: "24-10-2024",
+    collectionRequired: "Yes",
+    collectionID: "01-256-88",
+    dimensions: "10 x 13 x 12",
+    weight: "15 kg",
+    carrierZone: "In-City",
+    from: "Erbil",
+    to: "Dunok",
+  },
+  {
+    id: 3,
+    operationID: "03-426-58",
+    orderId: "01-256-77",
+    orderDate: "24-10-2024",
+    collectionRequired: "No",
+    collectionID: "01-256-88",
+    dimensions: "10 x 14 x 12",
+    weight: "16 kg",
+    carrierZone: "In-City",
+    from: "Erbil",
+    to: "Dunok",
+  },
+  {
+    id: 4,
+    operationID: "04-553-55",
+    orderId: "01-111-88",
+    orderDate: "10-10-2024",
+    collectionRequired: "Yes",
+    collectionID: "01-256-88",
+    dimensions: "10 x 15 x 12",
+    weight: "18 kg",
+    carrierZone: "In-City",
+    from: "Erbil",
+    to: "Dunok",
+  }
 ]
 
 const MultiDragDrop = () => {
@@ -70,60 +71,55 @@ const MultiDragDrop = () => {
     table2: []
   });
 
-  console.log(taskList, "taskList===>")
+
+  const getTaskPos = (id: number, tasks: any) => tasks.findIndex((task: any) => task.id === id);
+
 
   const dragEndHandler = (e: DragEndEvent) => {
+    const { active, over } = e;
     // Check if item is drag into unknown area
-    if (!e.over || !e.active.data.current || !e.over.data.current) return;
+    if (!over || !active.data.current || !over.data.current) return;
 
     // Check if item position is the same
-    if (e.active.id === e.over.id) return;
+    if (active.id === over.id) return;
 
     // Check if item is moved outside of the column
     if (
-      e.active.data.current.sortable.containerId !==
-      e.over.data.current.sortable.containerId
+      active.data.current.sortable?.containerId !==
+      over.data.current.sortable?.containerId
     )
       return;
 
     // Sort the items list order based on item target position
-    const containerName = e.active.data.current.sortable.containerId;
-    console.log("arrayMove1")
-    console.log(containerName, "09009")
+    const containerName = active.data.current.sortable?.containerId;
+
     setTaskList((taskList) => {
-        console.log(taskList, "----->66")
       const temp = { ...taskList };
       if (!e.over) return temp;
-      const oldIdx = temp[containerName].indexOf(e.active.id.toString());
-      const newIdx = temp[containerName].indexOf(e.over.id.toString());
+      let activeId: any = active.id
+      let overId: any = over!.id
+      // const oldIdx = temp[containerName].indexOf(activeId);
+      // const newIdx = temp[containerName].indexOf(overId);
+
+      const getTaskPos: any = (id: number) => temp[containerName].findIndex((task: any) => task.id === id);
+      let dataList: any = temp[containerName]
+      const oldIdx: any = getTaskPos(activeId, dataList);
+      const newIdx: any = getTaskPos(overId, dataList);
+
       temp[containerName] = arrayMove(temp[containerName], oldIdx, newIdx);
       return temp;
     });
   };
 
-//   const getTaskPos = (id: number) => tasks.findIndex((task: any) => task.id === id);
-  
-//       const handleDragEnd = (event: any) => {
-//           const { active, over } = event;
-  
-//           if (active.id === over.id) return;
-  
-//           setTasks((tasks: any) => {
-//               const originalPos = getTaskPos(active.id);
-//               const newPos = getTaskPos(over.id);
-//               return arrayMove(tasks, originalPos, newPos);
-//           });
-//       };
-
   const dragOverHandler = (e: DragOverEvent) => {
+    let activeId: any = e.active.id
+    let overId:any = e.over!.id
     // Check if item is drag into unknown area
     if (!e.over) return;
 
     // Get the initial and target sortable list name
     const initialContainer = e.active.data.current?.sortable?.containerId;
     const targetContainer = e.over.data.current?.sortable?.containerId;
-    console.log(initialContainer, "initialContainer")
-    console.log(targetContainer, "targetContainer")
     // if there are none initial sortable list name, then item is not sortable item
     if (!initialContainer) return;
 
@@ -131,45 +127,62 @@ const MultiDragDrop = () => {
     // Order the item list based on target item position
     setTaskList((taskList) => {
       const temp = { ...taskList };
-        console.log(temp, "temp----====>", taskList[e.over!.id])
       // If there are no target container then item is moved into a droppable zone
       // droppable = whole area of the sortable list (works when the sortable list is empty)
+
       if (!targetContainer) {
+        
         // If item is already there then don't re-added it
-        if (taskList[e.over!.id].includes(e.active.id.toString())) return temp;
+        if (taskList[overId].includes(activeId)) return temp;
+        // console.log(temp[initialContainer], "temp[initialContainer]", initialContainer)
+
+        let newTempObj: any = temp[initialContainer].find(
+          (task: any) => task.id === activeId
+        );
+        // Add item to it's target container which the droppable zone belongs to
+        temp[overId].push(newTempObj);
 
         // Remove item from it's initial container
         temp[initialContainer] = temp[initialContainer].filter(
-          (task) => task !== e.active.id.toString()
+          (task: any) => task.id !== activeId
         );
-
-        // Add item to it's target container which the droppable zone belongs to
-        temp[e.over!.id].push(e.active.id.toString());
 
         return temp;
       }
 
+
       // If the item is drag around in the same container then just reorder the list
       if (initialContainer === targetContainer) {
-        const oldIdx = temp[initialContainer].indexOf(e.active.id.toString());
-        const newIdx = temp[initialContainer].indexOf(e.over!.id.toString());
+        const oldIdx = temp[initialContainer].map((val: any) => val.id).indexOf(activeId);
+        
+        const newIdx = temp[initialContainer].map((val: any) => val.id).indexOf(overId);
+
         temp[initialContainer] = arrayMove(
           temp[initialContainer],
           oldIdx,
           newIdx
         );
-        console.log("arrayMove2")
+
       } else {
         // If the item is drag into another different container
+          // Add item to it's target container
+
+          let newTempObj: any = temp[targetContainer].find(
+            (task: any) => task.id === overId
+          );
+          console.log(newTempObj, "newTempObj---Over")
+          // Add item to it's target container which the droppable zone belongs to
+          temp[targetContainer].push(newTempObj);
 
         // Remove item from it's initial container
         temp[initialContainer] = temp[initialContainer].filter(
-          (task) => task !== e.active.id.toString()
+          (task: any) => task.id !== activeId
         );
 
-        // Add item to it's target container
-        const newIdx = temp[targetContainer].indexOf(e.over!.id.toString());
-        temp[targetContainer].splice(newIdx, 0, e.active.id.toString());
+        // const newIdx = temp[targetContainer].map((val: any) => val.id).indexOf(overId);
+        // console.log(newIdx, "newIdx")
+
+        // temp[targetContainer].splice(newIdx, 0, activeId);
       }
 
       return temp;
@@ -179,16 +192,20 @@ const MultiDragDrop = () => {
   return (
     // Attach the dragEnd and dragOver event listeners
     <DndContext onDragEnd={dragEndHandler} onDragOver={dragOverHandler}>
-      <main className={"milti-main"}>
+      {/* <main className={"milti-"}> */}
         {/* <h1>Multi Sortable List</h1> */}
-        <section className={"milti-container"}>
-          {Object.keys(taskList).map((key) => {
-            console.log(taskList[key], "909090")
+        {/* <section className={"milti-container"}> */}
+        <Grid gap='2' lgGap='2' lgCol='2' xlCol='2'>
+          {Object.keys(taskList).map((keyVal:any, i: number) => {
+            
             return (
-            <TaskList key={key} title={key} tasks={taskList[key]} />
-          )})}
-        </section>
-      </main>
+             
+              <TaskList index={i} title={keyVal} tasks={taskList[keyVal]} />
+            )
+          })}
+          </Grid>
+        {/* </section> */}
+      {/* </main> */}
     </DndContext>
   );
 };
