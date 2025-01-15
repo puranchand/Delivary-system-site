@@ -47,18 +47,6 @@ const TaskList: FC<ITaskList> = (props) => {
   };
 
   return (
-    // <article className={"task-list-column"} key={`${props.index}-${props?.title}`}>
-    //   <h1>{props?.title}</h1>
-    //   <div className={"task-list-divider"} />
-    //   <SortableContext id={props.title} items={props.tasks}>
-    //     <ul ref={setNodeRef} className={"task-list"}>
-    //       {props.tasks.map((task, i) => (
-    //         <TaskItem key={i} data={task} />
-    //       ))}
-    //     </ul>
-    //   </SortableContext>
-    // </article>
-
     <div className=' mb-2' key={`${props.index}-${props?.title}`}>
       <div className="column relative w-full border rounded-md">
         {Toolbar()}
@@ -83,15 +71,10 @@ const TaskList: FC<ITaskList> = (props) => {
               }
             </tr>
           </thead>
-          {/* <SortableContext items={tasks} strategy={verticalListSortingStrategy}>
-                {tasks.map((task: any) => (<Task id={task.id} data={task} />))}
-              </SortableContext> */}
           <SortableContext id={props.title} items={props.tasks}>
-            {/* <ul  className={"task-list"}> */}
             {props.tasks.map((task, i) => (
               <TaskItem key={i} data={task} ref={setNodeRef} />
             ))}
-            {/* </ul> */}
           </SortableContext>
         </table>
       </div>

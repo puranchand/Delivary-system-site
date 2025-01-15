@@ -7,12 +7,6 @@ const TaskItem = (props: any) => {
   const { id } = data
   const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id });
 
-
-  const style = {
-    transition,
-    transform: CSS.Transform.toString(transform),
-  };
-
   return (
     <tbody
       key={props.data?.id}

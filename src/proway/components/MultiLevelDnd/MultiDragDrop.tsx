@@ -197,9 +197,7 @@ const MultiDragDrop = () => {
         {/* <section className={"milti-container"}> */}
         <Grid gap='2' lgGap='2' lgCol='2' xlCol='2'>
           {Object.keys(taskList).map((keyVal:any, i: number) => {
-            
             return (
-             
               <TaskList index={i} title={keyVal} tasks={taskList[keyVal]} />
             )
           })}
