@@ -2,36 +2,6 @@ import { toAbsoluteUrl } from "@/utils";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 
-// interface ITaskItem {
-//   title: string;
-// }
-
-// const TaskItem = (props:any) => {
-//   const { attributes, listeners, setNodeRef, transform, transition } =
-//     useSortable({
-//       id: props.data?.id
-//     });
-//   return (
-//     <li
-//       key={props.data?.id}
-//       ref={setNodeRef}
-//       {...listeners}
-//       {...attributes}
-//       style={{
-//         transform: CSS.Transform.toString(transform),
-//         transition: transition
-//       }}
-//       className={"task-list-item"}
-//     >
-//       {props.data?.operationID}
-//     </li>
-//   );
-// };
-
-
-
-// export default TaskItem;
-
 const TaskItem = (props: any) => {
   const { data } = props;
   const { id } = data
@@ -53,12 +23,6 @@ const TaskItem = (props: any) => {
         transform: CSS.Transform.toString(transform),
         transition: transition
       }}
-
-      // key={data.id}
-      // ref={setNodeRef}
-      // style={style}
-      // {...attributes}
-      // {...listeners}
       className="[&amp;_tr:last-child]:border-0 task "
     >
       <tr className="border-b hover:bg-muted/30 data-[state=selected]:bg-muted/50 [&amp;_>:last-child]:border-e-0">
