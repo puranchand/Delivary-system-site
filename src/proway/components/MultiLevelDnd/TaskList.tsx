@@ -3,6 +3,7 @@ import { SortableContext } from "@dnd-kit/sortable";
 import { FC, useState } from "react";
 import TaskItem from "./TaskItem";
 import { KeenIcon } from "@/components";
+import { Checkbox } from "@mui/material";
 
 interface ITaskList {
   title: string;
@@ -12,6 +13,7 @@ interface ITaskList {
 
 const TaskList: FC<ITaskList> = (props) => {
   const { setNodeRef } = useDroppable({ id: props?.title });
+
   const [searchInput, setSearchInput] = useState('');
   // ["Operation ID", "Order ID", "Dimensions", "Weight", "Carrier Zone", "From", "To"]
   const tableHead = ["Operation ID", "Weight", "Carrier Zone", "To"]
@@ -22,7 +24,11 @@ const TaskList: FC<ITaskList> = (props) => {
     setSearchInput(e.target.value)
   }
 
-  const Toolbar = () => {
+  const Toolbar = (tableName: any) => {
+    let buttonLabel = "Add"
+    if (tableName === "table2") {
+      buttonLabel = "Accept"
+    }
 
     return (
       <div className="card-header flex-wrap gap-2 border-b-0 px-5">
@@ -39,22 +45,25 @@ const TaskList: FC<ITaskList> = (props) => {
             </label>
           </div>
           <button className="btn btn-sm btn-outline btn-primary">
-            {"Add"}
+            {buttonLabel}
           </button>
         </div>
       </div>
     );
   };
 
+  console.log(props?.title, "props?.title")
+
   return (
     <div className=' mb-2' key={`${props.index}-${props?.title}`}>
       <div className="column relative w-full border rounded-md">
-        {Toolbar()}
+        {Toolbar(props?.title)}
         <table className="w-full align-middle text-left rtl:text-right caption-bottom text-sm min-height-[200px]" data-table="true" ref={setNodeRef} >
           <thead className="[&_tr]:border-b">
             <tr className="border-b bg-muted/30 data-[state=selected]:bg-muted [&_>:last-child]:border-e-0">
               <th colSpan={1} className="px-2.5 border-e h-12 text-left rtl:text-right align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pe-0 w-0">
-                <button type="button" role="checkbox" aria-checked="false" data-state="unchecked" value="on" className="peer size-5 bg-light-light shrink-0 rounded-md border border-input ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=checked]:text-primary-foreground align-[inherit]" aria-label="Select all" />
+                {/* <button type="button" role="checkbox" aria-checked="false" data-state="unchecked" value="on" className="peer size-5 bg-light-light shrink-0 rounded-md border border-input ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=checked]:text-primary-foreground align-[inherit]" aria-label="Select all" /> */}
+                <Checkbox className="peer size-5 bg-light-light shrink-0 rounded-md border border-input ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=checked]:text-primary-foreground align-[inherit]" aria-label="Select all" />
               </th>
               {tableHead.map((head: string, index: number) => {
                 return (
@@ -72,9 +81,42 @@ const TaskList: FC<ITaskList> = (props) => {
             </tr>
           </thead>
           <SortableContext id={props.title} items={props.tasks}>
-            {props.tasks.map((task, i) => (
-              <TaskItem key={i} data={task} ref={setNodeRef} />
-            ))}
+            <tbody
+              className="[&amp;_tr:last-child]:border-0 task"
+              ref={setNodeRef}
+            >
+              {props.tasks?.length ? props.tasks.map((task, i) => (
+                <TaskItem key={i} data={task} />
+              ))
+                :
+                <tr className="border-b hover:bg-muted/30 data-[state=selected]:bg-muted/50 [&amp;_>:last-child]:border-e-0">
+                  <td className="p-2.5 border align-middle [&amp;:has([role=checkbox])]:p-0">
+                    {/* <button type="button" role="checkbox" aria-checked="false" data-state="unchecked" value="on"
+                      className="peer size-5 bg-light-light shrink-0 rounded-md border border-input ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=checked]:text-primary-foreground align-[inherit]"
+                      aria-label="Select row">
+                    </button> */}
+                    <Checkbox
+                      className="peer size-5 bg-light-light shrink-0 rounded-md border border-input ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=checked]:text-primary-foreground align-[inherit]"
+                      aria-label="Select row"
+                    />
+                  </td>
+                  <td className="p-2.5 border align-middle [&amp;:has([role=checkbox])]:p-0 text-gray-800 font-normal">
+
+                  </td>
+
+                  <td className="p-2.5 border align-middle [&amp;:has([role=checkbox])]:p-0">
+
+                  </td>
+                  <td className="p-2.5 border align-middle [&amp;:has([role=checkbox])]:p-0">
+
+                  </td>
+
+                  <td className="p-2.5 border align-middle [&amp;:has([role=checkbox])]:p-0">
+
+                  </td>
+                </tr>
+              }
+            </tbody>
           </SortableContext>
         </table>
       </div>

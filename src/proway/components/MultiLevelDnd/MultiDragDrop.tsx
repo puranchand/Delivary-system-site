@@ -4,6 +4,7 @@ import { useState } from "react";
 import "./index.css";
 import TaskList from "./TaskList";
 import { Grid } from "../Grid";
+import { Container } from "@/components";
 
 interface ITaskList {
   [key: string]: string[];
@@ -62,18 +63,110 @@ const dataList: any = [
     carrierZone: "In-City",
     from: "Erbil",
     to: "Dunok",
+  },
+  {
+    id: 5,
+    operationID: "01-156-28",
+    orderId: "02-216-45",
+    orderDate: "24-10-2024",
+    collectionRequired: "No",
+    collectionID: "01-256-88",
+    dimensions: "10 x 11 x 12",
+    weight: "14 kg",
+    carrierZone: "In-City",
+    from: "Erbil",
+    to: "Dunok",
+
+  },
+  {
+    id: 6,
+    operationID: "02-123-68",
+    orderId: "03-256-66",
+    orderDate: "24-10-2024",
+    collectionRequired: "Yes",
+    collectionID: "01-256-88",
+    dimensions: "10 x 13 x 12",
+    weight: "15 kg",
+    carrierZone: "In-City",
+    from: "Erbil",
+    to: "Dunok",
+  },
+  {
+    id: 7,
+    operationID: "03-426-58",
+    orderId: "01-256-77",
+    orderDate: "24-10-2024",
+    collectionRequired: "No",
+    collectionID: "01-256-88",
+    dimensions: "10 x 14 x 12",
+    weight: "16 kg",
+    carrierZone: "In-City",
+    from: "Erbil",
+    to: "Dunok",
+  },
+  {
+    id: 8,
+    operationID: "04-553-55",
+    orderId: "01-111-88",
+    orderDate: "10-10-2024",
+    collectionRequired: "Yes",
+    collectionID: "01-256-88",
+    dimensions: "10 x 15 x 12",
+    weight: "18 kg",
+    carrierZone: "In-City",
+    from: "Erbil",
+    to: "Dunok",
   }
+]
+
+const dataList2: any = [
+  {
+    id: 9,
+    operationID: "01-156-28",
+    orderId: "02-216-45",
+    orderDate: "24-10-2024",
+    collectionRequired: "No",
+    collectionID: "01-256-88",
+    dimensions: "10 x 11 x 12",
+    weight: "14 kg",
+    carrierZone: "In-City",
+    from: "Erbil",
+    to: "Dunok",
+
+  },
+  {
+    id: 10,
+    operationID: "02-123-68",
+    orderId: "03-256-66",
+    orderDate: "24-10-2024",
+    collectionRequired: "Yes",
+    collectionID: "01-256-88",
+    dimensions: "10 x 13 x 12",
+    weight: "15 kg",
+    carrierZone: "In-City",
+    from: "Erbil",
+    to: "Dunok",
+  },
+  {
+    id: 11,
+    operationID: "03-426-58",
+    orderId: "01-256-77",
+    orderDate: "24-10-2024",
+    collectionRequired: "No",
+    collectionID: "01-256-88",
+    dimensions: "10 x 14 x 12",
+    weight: "16 kg",
+    carrierZone: "In-City",
+    from: "Erbil",
+    to: "Dunok",
+  },
 ]
 
 const MultiDragDrop = () => {
   const [taskList, setTaskList] = useState<ITaskList>({
     table1: [...dataList],
-    table2: []
+    table2: [...dataList2]
   });
-
-
-  const getTaskPos = (id: number, tasks: any) => tasks.findIndex((task: any) => task.id === id);
-
 
   const dragEndHandler = (e: DragEndEvent) => {
     const { active, over } = e;
@@ -95,13 +188,13 @@ const MultiDragDrop = () => {
 
     setTaskList((taskList) => {
       const temp = { ...taskList };
-      if (!e.over) return temp;
+      if (!over) return temp;
       let activeId: any = active.id
       let overId: any = over!.id
       // const oldIdx = temp[containerName].indexOf(activeId);
       // const newIdx = temp[containerName].indexOf(overId);
 
-      const getTaskPos: any = (id: number) => temp[containerName].findIndex((task: any) => task.id === id);
+      const getTaskPos: any = (id: number, list:any) => list.findIndex((task: any) => task.id === id);
       let dataList: any = temp[containerName]
       const oldIdx: any = getTaskPos(activeId, dataList);
       const newIdx: any = getTaskPos(overId, dataList);
@@ -112,10 +205,12 @@ const MultiDragDrop = () => {
   };
 
   const dragOverHandler = (e: DragOverEvent) => {
-    let activeId: any = e.active.id
-    let overId:any = e.over!.id
+  
     // Check if item is drag into unknown area
     if (!e.over) return;
+
+    let activeId: any = e.active.id
+    let overId: any = e.over!.id
 
     // Get the initial and target sortable list name
     const initialContainer = e.active.data.current?.sortable?.containerId;
@@ -131,7 +226,7 @@ const MultiDragDrop = () => {
       // droppable = whole area of the sortable list (works when the sortable list is empty)
 
       if (!targetContainer) {
-        
+
         // If item is already there then don't re-added it
         if (taskList[overId].includes(activeId)) return temp;
         // console.log(temp[initialContainer], "temp[initialContainer]", initialContainer)
@@ -154,7 +249,7 @@ const MultiDragDrop = () => {
       // If the item is drag around in the same container then just reorder the list
       if (initialContainer === targetContainer) {
         const oldIdx = temp[initialContainer].map((val: any) => val.id).indexOf(activeId);
-        
+
         const newIdx = temp[initialContainer].map((val: any) => val.id).indexOf(overId);
 
         temp[initialContainer] = arrayMove(
@@ -164,15 +259,15 @@ const MultiDragDrop = () => {
         );
 
       } else {
-        // If the item is drag into another different container
-          // Add item to it's target container
 
-          let newTempObj: any = temp[targetContainer].find(
-            (task: any) => task.id === overId
-          );
-          console.log(newTempObj, "newTempObj---Over")
-          // Add item to it's target container which the droppable zone belongs to
-          temp[targetContainer].push(newTempObj);
+        // If the item is drag into another different container
+        // Add item to it's target container
+
+        let newTempObj: any = temp[targetContainer].find(
+          (task: any) => task.id === overId
+        );
+        // Add item to it's target container which the droppable zone belongs to
+        temp[targetContainer].push(newTempObj);
 
         // Remove item from it's initial container
         temp[initialContainer] = temp[initialContainer].filter(
@@ -191,20 +286,19 @@ const MultiDragDrop = () => {
 
   return (
     // Attach the dragEnd and dragOver event listeners
-    <DndContext onDragEnd={dragEndHandler} onDragOver={dragOverHandler}>
-      {/* <main className={"milti-"}> */}
-        {/* <h1>Multi Sortable List</h1> */}
-        {/* <section className={"milti-container"}> */}
+    <Container>
+      <DndContext onDragEnd={dragEndHandler} onDragOver={dragOverHandler}>
         <Grid gap='2' lgGap='2' lgCol='2' xlCol='2'>
-          {Object.keys(taskList).map((keyVal:any, i: number) => {
+          {Object.keys(taskList).map((keyVal: any, i: number) => {
             return (
               <TaskList index={i} title={keyVal} tasks={taskList[keyVal]} />
             )
           })}
-          </Grid>
+        </Grid>
         {/* </section> */}
-      {/* </main> */}
-    </DndContext>
+        {/* </main> */}
+      </DndContext>
+    </Container>
   );
 };
 

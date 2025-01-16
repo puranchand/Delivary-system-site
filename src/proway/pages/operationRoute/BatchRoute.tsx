@@ -61,24 +61,9 @@ const BatchRoute = () => {
             breadcrumbRoutes={routeConfig}
             navRoutes={dataItems}
         >
-              <DragDrop />
-
-            {/* <Container>
-                <Grid gap='2' lgGap='2' lgCol='2' xlCol='2'>
-                    <div className="">
-                        <InnerScrollDiv heigth='calc(100vh - 305px)'>
-                            <OperationBatchTable dataList={table1List} btnTitle="Add" />
-                        </InnerScrollDiv>
-
-                    </div>
-                    <div className="">
-                        <InnerScrollDiv heigth='calc(100vh - 305px)'>
-                            <OperationBatchTable dataList={table2List} btnTitle="Accept"/>
-                        </InnerScrollDiv>
-                    </div>
-                </Grid>
-
-            </Container> */}
+            <Container>
+                <OperationTable />
+            </Container>
         </Operation>
     )
 }
