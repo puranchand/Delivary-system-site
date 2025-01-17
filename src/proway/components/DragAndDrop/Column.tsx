@@ -33,9 +33,9 @@ const Task = ({ id, data }: any) => {
             aria-label="Select row">
           </button>
         </td>
-        <td className="p-2.5 border align-middle [&amp;:has([role=checkbox])]:p-0 text-gray-800 font-normal">
+        {/* <td className="p-2.5 border align-middle [&amp;:has([role=checkbox])]:p-0 text-gray-800 font-normal">
           {data.operationID}
-        </td>
+        </td> */}
         <td className="p-2.5 border align-middle [&amp;:has([role=checkbox])]:p-0 text-gray-800 font-normal">
           <div className="flex items-center gap-1">
             <div className="flex flex-col gap-0.5">
@@ -52,8 +52,8 @@ const Task = ({ id, data }: any) => {
         <td className="p-2.5 border align-middle [&amp;:has([role=checkbox])]:p-0">
           {data.weight}
         </td>
-        <td className="p-2.5 border align-middle [&amp;:has([role=checkbox])]:p-0">
-          {data.carrierZone}
+        {/* <td className="p-2.5 border align-middle [&amp;:has([role=checkbox])]:p-0">
+          {data.courierZone}
         </td>
         <td className="p-2.5 border align-middle [&amp;:has([role=checkbox])]:p-0 text-gray-800 font-normal">
           <div className="flex items-center gap-2">
@@ -76,7 +76,7 @@ const Task = ({ id, data }: any) => {
               </a>
             </div>
           </div>
-        </td>
+        </td> */}
       </tr>
     </tbody>
   );
@@ -84,7 +84,8 @@ const Task = ({ id, data }: any) => {
 
 export const Column = ({ tasks }: any) => {
   const [searchInput, setSearchInput] = useState('');
-  const tableHead = ["Operation ID", "Order ID", "Dimensions", "Weight", "Carrier Zone", "From", "To"]
+  // const tableHead = ["Operation ID", "Order ID", "Dimensions", "Weight", "Courier Zone", "From", "To"]
+  const tableHead = ["Order ID", "Dimensions", "Weight"]
   const tableColumn = [...tasks]
 
 
@@ -124,9 +125,9 @@ export const Column = ({ tasks }: any) => {
 
 
   return (
-    <div className='Operation-Batch-split-Table mb-2'>
+    <div className='Operation-Batch-split-Table mb-2 mr-3'>
       <div className="column relative w-full scrollable-x-auto border rounded-md">
-        {Toolbar()}
+        {/* {Toolbar()} */}
         <table className="w-full align-middle text-left rtl:text-right caption-bottom text-sm" data-table="true">
           <thead className="[&_tr]:border-b">
             <tr className="border-b bg-muted/30 data-[state=selected]:bg-muted [&_>:last-child]:border-e-0">

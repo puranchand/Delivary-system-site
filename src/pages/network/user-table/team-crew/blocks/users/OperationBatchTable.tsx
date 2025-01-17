@@ -30,7 +30,7 @@ interface ITableData {
     collectionID?: string;
     dimensions?: string;
     weight?: string;
-    carrierZone?: string;
+    courierZone?: string;
     from?: string;
     to?: string;
     status?: string;
@@ -41,6 +41,7 @@ interface IColumnFilterProps<TData, TValue> {
 }
 
 const OperationBatchTable = (props: any) => {
+    const { btnClass = "" } = props
 
     const { isRTL } = useLanguage();
 
@@ -126,12 +127,12 @@ const OperationBatchTable = (props: any) => {
                 }
             },
             {
-                accessorFn: (row) => row.carrierZone,
-                id: 'carrierZone',
-                header: ({ column }) => <DataGridColumnHeader title="Carrier Zone" column={column} />,
+                accessorFn: (row) => row.courierZone,
+                id: 'courierZone',
+                header: ({ column }) => <DataGridColumnHeader title="Courier Zone" column={column} />,
                 enableSorting: true,
                 cell: (info) => {
-                    return info.row.original.carrierZone;
+                    return info.row.original.courierZone;
                 },
                 meta: {
                     headerClassName: 'min-w-[80px]'
@@ -239,7 +240,7 @@ const OperationBatchTable = (props: any) => {
                             />
                         </label>
                     </div>
-                    <button className="btn btn-sm btn-outline btn-primary">
+                    <button className={`btn btn-sm btn-outline ${btnClass ? btnClass : "btn-primary"}`}>
                         {props.btnTitle}
                     </button>
                 </div>

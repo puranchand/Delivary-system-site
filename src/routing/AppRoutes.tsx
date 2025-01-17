@@ -55,7 +55,7 @@ const AppRoutes = (): ReactElement => {
           <Route path="/" element={<Dashboard />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/operation" element={<Operation />} />
-          <Route path="/operation/order-processing" element={<FlashRoute />} />
+          <Route path="/operation/order-processing/flash-route" element={<FlashRoute />} />
           <Route path="/operation/order-processing/flash-route11" element={<FalshRouteNew />} />
 
           <Route path="/operation/order-processing/flash-route" element={<FlashRoute />} />

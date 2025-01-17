@@ -69,11 +69,9 @@ const dataItems: INavbarMenuItems = [
 
 
 const Operation = (props: any) => {
-    const { pageTitle = "Order Processing", totalCount = 0, breadcrumbRoutes = [...routeConfig], navRoutes = dataItems } = props;
+    const { pageTitle = "Order Processing", totalCount = 0, breadcrumbRoutes = [...routeConfig], navRoutes = dataItems, navRoutesRightButtons } = props;
     // const navigate = useNavigate();
-    // const [activeTab, setActiveTab] = useState('/operation/order-processing/flash-route')
-    // const desktopMode = useResponsive('up', 'lg');
-    // const mobileMode = useResponsive('down', 'lg');
+   
     const [showFilter, setShowFilter] = useState(false);
 
     const toggleDisplayFilters = () => {
@@ -155,10 +153,10 @@ const Operation = (props: any) => {
                         data={navRoutes}
                         classes="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark] border-y border-t-gray-200 border-b-0 mb-0"
                         rightIcon={<div>
-                            <button className="btn btn-sm btn-outline btn-light h-[28px]">
+                            {navRoutesRightButtons ? navRoutesRightButtons : <button className="btn btn-sm btn-outline btn-light h-[28px]">
                                 <KeenIcon icon="arrows-circle" />
                                 Refresh
-                            </button>
+                            </button>}
                         </div>}
                     />
                 </Container>

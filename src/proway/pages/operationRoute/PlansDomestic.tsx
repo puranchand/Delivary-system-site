@@ -1,7 +1,7 @@
 import { NetworkUserTableTeamCrewPage } from "@/pages/network/user-table/team-crew";
 import React from "react";
 import Operation from "../Operation";
-import { BreadcrumbTypes } from "@/components";
+import { BreadcrumbTypes, Container } from "@/components";
 import { OperationTable } from "@/pages/network/user-table/team-crew/blocks/users/OperationTable";
 
 
@@ -53,7 +53,9 @@ const PlansDomestic = () => {
             breadcrumbRoutes={routeConfig} 
             navRoutes={dataItems}
         >
-            <OperationTable gotoDetailRoutePrefix="/operation/order-processing/flash-route" />
+            <Container>
+                <OperationTable gotoDetailRoutePrefix="/operation/plans/flash-route" />
+            </Container>
         </Operation>
     )
 }

@@ -38,7 +38,7 @@ const TaskItem = (props: any) => {
         {data.weight}
       </td>
       <td className="p-2.5 border align-middle [&amp;:has([role=checkbox])]:p-0">
-        {data.carrierZone}
+        {data.courierZone}
       </td>
 
       <td className="p-2.5 border align-middle [&amp;:has([role=checkbox])]:p-0">

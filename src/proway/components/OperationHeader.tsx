@@ -102,7 +102,7 @@ const OperationHeader = () => {
                     grow
                     border-slate-200
                     border-solid
-                    mr-2
+                    mr-4
                 `}
             >
 
@@ -176,7 +176,7 @@ const OperationHeader = () => {
         <>
             {desktopMode && <header className="operation-header w-full z-10 top-0 h-[120px] bg-[--tw-content-bg] fixed">
                 <Container className="flex items-center justify-center flex-wrap gap-3 py-3 h-full">
-                    <div className="flex items-center justify-between max-w-[720px] w-full">
+                    <div className="flex items-center justify-between max-w-[760px] w-full">
                         {onBoardingTabs()}
                         {routeConfig.map((route: any, i: number) => {
                             return menuItem(route, i)
@@ -187,7 +187,7 @@ const OperationHeader = () => {
             }
             {mobileMode &&
                 <>
-                    <div className=" bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark]">
+                    <div className="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark]">
                         <div className="container-fluid flex flex-wrap justify-center items-center gap-2 mt-4">
                             <div className="grid">
                                 <div className="scrollable-x-auto">

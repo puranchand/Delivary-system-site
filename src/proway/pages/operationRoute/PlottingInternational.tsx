@@ -1,4 +1,4 @@
-import { BreadcrumbTypes } from "@/components";
+import { BreadcrumbTypes, Container } from "@/components";
 import Operation from "../Operation";
 import { NetworkUserTableTeamCrewPage } from "@/pages/network";
 import { OperationTable } from "@/pages/network/user-table/team-crew/blocks/users/OperationTable";
@@ -47,12 +47,14 @@ const dataItems: INavbarMenuItems = [
 const PlottingInternational = () => {
     return (
         <Operation
-            pageTitle={"Plotting Page"}
+            pageTitle={"Plotting"}
             totalCount={25}
             breadcrumbRoutes={routeConfig}
             navRoutes={dataItems}
         >
-            <OperationTable gotoDetailRoutePrefix="/operation/order-processing/flash-route" />
+            <Container>
+                <OperationTable gotoDetailRoutePrefix="/operation/plotting/flash-route" />
+            </Container>
         </Operation>
     )
 }

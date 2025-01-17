@@ -15,8 +15,8 @@ const TaskList: FC<ITaskList> = (props) => {
   const { setNodeRef } = useDroppable({ id: props?.title });
 
   const [searchInput, setSearchInput] = useState('');
-  // ["Operation ID", "Order ID", "Dimensions", "Weight", "Carrier Zone", "From", "To"]
-  const tableHead = ["Operation ID", "Weight", "Carrier Zone", "To"]
+  // ["Operation ID", "Order ID", "Dimensions", "Weight", "Courier Zone", "From", "To"]
+  const tableHead = ["Operation ID", "Weight", "Courier Zone", "To"]
   const tableColumn = [...props.tasks]
 
   const handleSearchTable = (e: any) => {

@@ -11,7 +11,7 @@ const OrderDetailCard = (props: any) => {
   const tables: OrderCardTypes = [
     { label: 'Order ID', value: '545-866-888' },
     { label: 'Order Status:', value: 'Placed' },
-    { label: 'Carrier Zone:', value: 'In-City' },
+    { label: 'Courier Zone:', value: 'In-City' },
     { label: 'Date:', value: '24-10-2024 14:15:00' },
     { label: 'Signature Required:', value: 'Yes' },
     { label: '2FA:', value: 'No' },

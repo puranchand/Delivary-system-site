@@ -28,7 +28,7 @@ interface ITableData {
     collectionID?: string;
     dimensions?: string;
     weight?: string;
-    carrierZone?: string;
+    courierZone?: string;
     from?: string;
     to?: string;
     status?: string;
@@ -257,12 +257,12 @@ const NewOrderTable = () => {
                 }
             },
             {
-                accessorFn: (row) => row.carrierZone,
-                id: 'carrierZone',
-                header: ({ column }) => <DataGridColumnHeader title="Carrier Zone" column={column} />,
+                accessorFn: (row) => row.courierZone,
+                id: 'courierZone',
+                header: ({ column }) => <DataGridColumnHeader title="Courier Zone" column={column} />,
                 enableSorting: true,
                 cell: (info) => {
-                    return info.row.original.carrierZone;
+                    return info.row.original.courierZone;
                 },
                 meta: {
                     headerClassName: 'min-w-[80px]'

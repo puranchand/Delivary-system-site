@@ -15,7 +15,7 @@ const taskList: any = [
         collectionID: "01-256-88",
         dimensions: "10 x 11 x 12",
         weight: "14 kg",
-        carrierZone: "In-City",
+        courierZone: "In-City",
         from: "Erbil",
         to: "Dunok",
 
@@ -29,7 +29,7 @@ const taskList: any = [
         collectionID: "01-256-88",
         dimensions: "10 x 13 x 12",
         weight: "15 kg",
-        carrierZone: "In-City",
+        courierZone: "In-City",
         from: "Erbil",
         to: "Dunok",
     },
@@ -42,7 +42,7 @@ const taskList: any = [
         collectionID: "01-256-88",
         dimensions: "10 x 14 x 12",
         weight: "16 kg",
-        carrierZone: "In-City",
+        courierZone: "In-City",
         from: "Erbil",
         to: "Dunok",
     },
@@ -55,16 +55,16 @@ const taskList: any = [
         collectionID: "01-256-88",
         dimensions: "10 x 15 x 12",
         weight: "18 kg",
-        carrierZone: "In-City",
+        courierZone: "In-City",
         from: "Erbil",
         to: "Dunok",
     }
 ]
 
 
-const DragDrop = () => {
+const DragDrop = (props: any) => {
 
-    const [tasks, setTasks] = useState(taskList);
+    const [tasks, setTasks] = useState(props.data ? props.data : taskList);
 
     const addTask = (title: string) => {
         setTasks((tasks: any) => [...tasks, { id: tasks.length + 1, title }]);
@@ -95,7 +95,7 @@ const DragDrop = () => {
     };
 
     return (
-        <Container>
+        // <Container>
             <DndContext
                 sensors={sensors}
                 collisionDetection={closestCorners}
@@ -103,7 +103,7 @@ const DragDrop = () => {
             >
                 <Column id="toDo" tasks={tasks} />
             </DndContext>
-        </Container>
+        // </Container>
     )
 }
 

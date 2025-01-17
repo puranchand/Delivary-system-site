@@ -11,6 +11,11 @@
     width: auto;
 }
 
+/* Plan Details drawer style */
+.plan-details-drawer .MuiPaper-root.MuiDrawer-paper {
+    width: calc(100% - var(--tw-sidebar-width));
+}
+
 .menu-item.here>.menu-link .menu-item-here\:text-primary .active-svg {
     filter: invert(47%) sepia(34%) saturate(7258%) hue-rotate(198deg) brightness(100%) contrast(102%) !important;
 }
