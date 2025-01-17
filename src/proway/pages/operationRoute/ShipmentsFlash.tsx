@@ -3,8 +3,6 @@ import Operation from "../Operation";
 import { OperationTable } from "@/pages/network/user-table/team-crew/blocks/users/OperationTable";
 import { Container } from "@/components/container";
 import { BreadcrumbTypes } from "@/components";
-import { NewOrderTable } from "@/pages/network/user-table/team-crew/blocks/users/NewOrderTable";
-
 
 interface INavbarMenuItem {
     title: string;
@@ -18,7 +16,6 @@ const routeConfig: BreadcrumbTypes = [
         title: 'Operation',
         path: 'operation/order-processing/flash-route',
         active: false,
-
     },
     {
         title: 'shipments',
@@ -56,7 +53,7 @@ const ShipmentsFlash = () => {
             navRoutes={dataItems}
         >
             <Container>
-                <NewOrderTable />
+                <OperationTable gotoDetailRoutePrefix="/operation/order-processing/flash-route" />
             </Container>
         </Operation>
     )

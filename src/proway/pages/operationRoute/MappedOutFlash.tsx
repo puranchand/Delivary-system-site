@@ -60,7 +60,7 @@ const MappedOutFlash = () => {
             navRoutes={dataItems}
         >
             <Container>
-                <NewOrderTable />
+                <OperationTable gotoDetailRoutePrefix="/operation/order-processing/flash-route" />
             </Container>
         </Operation>
     )

@@ -20,7 +20,7 @@ interface AddressType {
     toAddress: string;
 }
 
-const userAddress:AddressType = {
+const userAddress: AddressType = {
     fromAddress: "https://www.google.com/maps/place/HC48%2B4QG,+Sulaymaniyah,+Kurdistan+Region,+Iraq/@35.5560672,45.4141989,17.31z/data=!4m5!3m4!1s0x40002c0536d143b1:0x16fc478b0991a069!8m2!3d35.5553125!4d45.4169531?entry=ttu&g_ep=EgoyMDI1MDEwNy4wIKXMDSoASAFQAw%3D%3D",
     toAddress: "https://www.google.com/maps/place/888P%2BWJM,+Baghdad,+Baghdad+Governorate,+Iraq/@33.3173375,44.3339666,17z/data=!3m1!4b1!4m5!3m4!1s0x15577f67a0a74193:0x578d37177bdf3d1e!8m2!3d33.3173375!4d44.3365469?entry=ttu&g_ep=EgoyMDI1MDEwNy4wIKXMDSoASAFQAw%3D%3D",
 }
@@ -44,8 +44,8 @@ interface INavbarMenuItem {
 
 interface INavbarMenuItems extends Array<INavbarMenuItem> { }
 
-const OperationOrderDetail = () => {
-
+const OperationOrderDetail = (props: any) => {
+    const { parentPath = "/flash-route" } = props;
     //   const { pathname } = useLocation();
 
     const [isOpen, setIsOpen] = useState(false)
@@ -69,12 +69,12 @@ const OperationOrderDetail = () => {
         },
         {
             title: 'Order Processing',
-            path: '/operation/order-processing/flash-route',
+            path: `/operation/order-processing${parentPath}`,
             active: false
         },
         {
             title: 'Order Details',
-            path: `/operation/order-processing/order-details/${id}/order-summary`,
+            path: `/operation/order-processing${parentPath}/order-details/${id}/order-summary`,
             active: true
         },
     ]
@@ -82,17 +82,16 @@ const OperationOrderDetail = () => {
     const dataItems: INavbarMenuItems = [
         {
             title: 'Order Summary',
-            path: `/operation/order-processing/order-details/${id}/order-summary`,
+            path: `/operation/order-processing${parentPath}/order-details/${id}/order-summary`,
         },
         {
             title: 'Tracking Info',
-            path: `/operation/order-processing/order-details/${id}/tracking-info`,
+            path: `/operation/order-processing${parentPath}/order-details/${id}/tracking-info`,
         },
         {
             title: 'Logs',
-            path: `/operation/order-processing/order-details/${id}/logs`,
+            path: `/operation/order-processing${parentPath}/order-details/${id}/logs`,
         },
-
     ];
 
     const orderInfo: OrderCardTypes = [

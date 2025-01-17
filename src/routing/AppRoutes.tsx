@@ -43,6 +43,9 @@ import ShipmentsFlash from '@/proway/pages/operationRoute/ShipmentsFlash';
 import ShipmentsBatch from '@/proway/pages/operationRoute/ShipmentsBatch';
 import ShipmentsDomestic from '@/proway/pages/operationRoute/ShipmentsDomestic';
 import ShipmentsInternational from '@/proway/pages/operationRoute/ShipmentsInternational';
+import BatchOrderDetail from '@/proway/pages/OperationComponent/BatchOrderDetail';
+import BatchOrderTrackingInfo from '@/proway/pages/OperationComponent/BatchOrderTrackingInfo';
+import BatchOrderLogs from '@/proway/pages/OperationComponent/BatchOrderLogs';
 
 const AppRoutes = (): ReactElement => {
   return (
@@ -54,17 +57,19 @@ const AppRoutes = (): ReactElement => {
           <Route path="/operation" element={<Operation />} />
           <Route path="/operation/order-processing" element={<FlashRoute />} />
           <Route path="/operation/order-processing/flash-route11" element={<FalshRouteNew />} />
+
           <Route path="/operation/order-processing/flash-route" element={<FlashRoute />} />
-          <Route path="/operation/order-processing/order-details/:id" element={<OperationOrderDetail />} />
-          <Route path="/operation/order-processing/order-details/:id/order-summary" element={<OperationOrderDetail />} />
-          <Route path="/operation/order-processing/order-details/:id/tracking-info" element={<OperationTrackingInfo />} />
-          <Route path="/operation/order-processing/order-details/:id/logs" element={<OperationOrderLogs />} />
+          <Route path="/operation/order-processing/flash-route/order-details/:id" element={<OperationOrderDetail />} />
+          <Route path="/operation/order-processing/flash-route/order-details/:id/order-summary" element={<OperationOrderDetail />} />
+          <Route path="/operation/order-processing/flash-route/order-details/:id/tracking-info" element={<OperationTrackingInfo />} />
+          <Route path="/operation/order-processing/flash-route/order-details/:id/logs" element={<OperationOrderLogs />} />
+
           <Route path="/operation/order-processing/batch-route" element={<BatchRoute />} />
-          <Route path="/operation/order-processing/order-details/:id" element={<OperationOrderDetail />} />
-          <Route path="/operation/order-processing/order-details/:id/order-summary" element={<OperationOrderDetail />} />
-          <Route path="/operation/order-processing/order-details/:id/tracking-info" element={<OperationTrackingInfo />} />
-          <Route path="/operation/order-processing/order-details/:id/logs" element={<OperationOrderLogs />} />
-          
+          <Route path="/operation/order-processing/batch-route/order-details/:id" element={<BatchOrderDetail />} />
+          <Route path="/operation/order-processing/batch-route/order-details/:id/order-summary" element={<BatchOrderDetail />} />
+          <Route path="/operation/order-processing/batch-route/order-details/:id/tracking-info" element={<BatchOrderTrackingInfo />} />
+          <Route path="/operation/order-processing/batch-route/order-details/:id/logs" element={<BatchOrderLogs />} />
+
           <Route path="/operation/order-processing/domestic" element={<Domestic />} />
           <Route path="/operation/order-processing/international" element={<International />} />
 

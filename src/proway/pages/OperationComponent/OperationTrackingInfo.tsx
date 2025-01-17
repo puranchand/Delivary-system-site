@@ -29,7 +29,8 @@ const OrderProductType: OrderCardTypes = [
     { label: '2FA', value: 'No' },
 ];
 
-const OperationTrackingInfo = () => {
+const OperationTrackingInfo = (props: any) => {
+    const { parentPath = "/flash-route" } = props;
     const { id } = useParams();
     const [open, setOpen] = useState(false);
     const [drawerTitle, setDrawerTitle] = useState("");
@@ -48,12 +49,12 @@ const OperationTrackingInfo = () => {
         },
         {
             title: 'Order Processing',
-            path: '/operation/order-processing/flash-route',
+            path: `/operation/order-processing${parentPath}`,
             active: false
         },
         {
             title: 'Order Details',
-            path: `/operation/order-processing/order-details/${id}/order-summary`,
+            path: `/operation/order-processing${parentPath}/order-details/${id}/order-summary`,
             active: true
         },
     ]
@@ -61,20 +62,19 @@ const OperationTrackingInfo = () => {
     const dataItems: INavbarMenuItems = [
         {
             title: 'Order Summary',
-            path: `/operation/order-processing/order-details/${id}/order-summary`,
+            path: `/operation/order-processing${parentPath}/order-details/${id}/order-summary`,
         },
         {
             title: 'Tracking Info',
-            path: `/operation/order-processing/order-details/${id}/tracking-info`,
+            path: `/operation/order-processing${parentPath}/order-details/${id}/tracking-info`,
         },
         {
             title: 'Logs',
-            path: `/operation/order-processing/order-details/${id}/logs`,
+            path: `/operation/order-processing${parentPath}/order-details/${id}/logs`,
         },
-
     ];
 
-    const trackingInfo:any = [
+    const trackingInfo: any = [
         {
             title: 'Order Placed',
             desc: 'Your order has been placed successfully and is awaiting confirmation.',
@@ -97,14 +97,14 @@ const OperationTrackingInfo = () => {
     ]
 
     const renderBlueCart = (product: any, index: number) => {
-        const indexNum:number = index + 1
+        const indexNum: number = index + 1
         return (
             <div className={`${isEven(indexNum) ? 'right' : ''} w-full bg-white relative`}>
                 <div className="w-100-0 start-0 top-9 absolute bottom-0 rtl:-translate-x-1/2 translate-x-1/2 border-s-4 border-dashed border-s-gray-300">
                     <div className="relative top-[-36px] left-[-20px] flex items-center justify-center shrink-0 bg-grey-300 rounded-full size-9 text-gray-600">
-                        {product.taskCompleted ? 
-                        <img className="text-base w-[20px]" src={toAbsoluteUrl('/media/app/green-tick.svg')} /> : 
-                        <span className="h-[20px] w-[20px] inline-block rounded-full bg-slate-300"></span>}
+                        {product.taskCompleted ?
+                            <img className="text-base w-[20px]" src={toAbsoluteUrl('/media/app/green-tick.svg')} /> :
+                            <span className="h-[20px] w-[20px] inline-block rounded-full bg-slate-300"></span>}
                     </div>
                 </div>
                 <div className={` mt-1 w-[180px] h-[100px] text-center bg-indigo-100 px-1 py-1 rounded-lg`}>
@@ -128,7 +128,7 @@ const OperationTrackingInfo = () => {
 
     const renderContent = () => {
         return (
-            <Grid mdCol='2' lgCol='2' xlCol='2' gap = '2' lgGap="2"  className="px-0">
+            <Grid mdCol='2' lgCol='2' xlCol='2' gap='2' lgGap="2" className="px-0">
                 <div className="tracking-info-chip w-full">
                     {trackingInfo.map((product: any, index: number) => {
                         return renderBlueCart(product, index)

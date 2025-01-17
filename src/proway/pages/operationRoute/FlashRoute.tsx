@@ -55,7 +55,7 @@ const FlashRoute = () => {
             navRoutes={dataItems}
         >
             <Container>
-                <OperationTable />
+                <OperationTable gotoDetailRoutePrefix="/operation/order-processing/flash-route" />
             </Container>
         </Operation>
     )

@@ -62,7 +62,7 @@ const BatchRoute = () => {
             navRoutes={dataItems}
         >
             <Container>
-                <OperationTable />
+                <OperationTable gotoDetailRoutePrefix="/operation/order-processing/batch-route" />
             </Container>
         </Operation>
     )

@@ -41,7 +41,7 @@ interface IColumnFilterProps<TData, TValue> {
 }
 
 const OperationTable = (props: any) => {
-
+    const {gotoDetailRoutePrefix} = props
     const { isRTL } = useLanguage();
 
     const ColumnInputFilter = <TData, TValue>({ column }: IColumnFilterProps<TData, TValue>) => {
@@ -73,13 +73,13 @@ const OperationTable = (props: any) => {
             },
             {
                 accessorFn: (row: ITableData) => row,
-                id: 'row',
-                header: ({ column }) => <DataGridColumnHeader title="Action" filter={<ColumnInputFilter column={column} />} column={column} />,
+                id: 'Action',
+                header: ({ column }) => <DataGridColumnHeader title="Action" column={column} />,
                 enableSorting: false,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
                     return (
-                        <div className="flex items-center gap-1">
-                            <Link to={`/operation/order-processing/order-details/${row.original.id}/order-summary`} className="h-[23px] w-[79px] rounded btn btn-sm btn-outline btn-primary  no-hover" >
+                        <div className="flex items-center gap-0">
+                            <Link to={`${gotoDetailRoutePrefix}/order-details/${row.original.id}/order-summary`} className="h-[23px] w-[79px] rounded btn btn-sm btn-outline btn-primary  no-hover" >
                                 {/* <KeenIcon icon="eye" style={"outline"} /> */}
                                 <img src={"/media/app/opration-icon//blue-eye.svg"} className="h-[14px] w-auto inline-block mr-1" alt='view-details' />
                                 View
@@ -173,7 +173,7 @@ const OperationTable = (props: any) => {
                 enableSorting: true,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
                     return (
-                        <div className="flex items-center gap-1">
+                        <div className="flex items-center gap-0">
                             <div className="flex flex-col gap-0.5">
                                 <Link to="#" className="text-sm font-medium text-gray-900 hover:text-primary-active mb-px">
                                     {row.original.orderId}
@@ -194,7 +194,7 @@ const OperationTable = (props: any) => {
                 enableSorting: true,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
                     return (
-                        <div className="flex items-center gap-1">
+                        <div className="flex items-center gap-0">
                             <div className="flex flex-col gap-0.5">
                                 <Link to="#" className="text-sm font-medium text-gray-900 hover:text-primary-active mb-px">
                                     {row.original.orderDate}
@@ -277,7 +277,7 @@ const OperationTable = (props: any) => {
                 enableSorting: true,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
                     return (
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-0">
                             <div className="flex flex-col gap-0.5">
                                 {/* <Link to="" */}
                                 <a href={row.original.fromAddress} target='_blank' className="text-sm font-medium hover:text-primary-active mb-px whitespace-nowrap">
@@ -300,7 +300,7 @@ const OperationTable = (props: any) => {
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
                     return (
 
-                        <div className="flex items-center gap-4">
+                        <div className="flex items-center gap-0">
                             <div className="flex flex-col gap-0.5 whitespace-nowrap">
                                 {/* <Link></Link> */}
                                 <a href={row.original.toAddress} target='_blank' className="text-sm font-medium hover:text-primary-active mb-px">
@@ -438,7 +438,7 @@ const OperationTable = (props: any) => {
                 data={tableList}
                 rowSelection={true}
                 onRowSelectionChange={handleRowSelection}
-                pagination={{ size: 5 }}
+                pagination={{ size: 10 }}
                 sorting={[{ id: 'users', desc: false }]}
                 toolbar={Toolbar()}
                 layout={{ card: true, cellSpacing: 'xs' }}

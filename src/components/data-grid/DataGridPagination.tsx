@@ -94,7 +94,7 @@ const DataGridPagination = () => {
       data-pagination
     >
       <div className="flex items-center space-x-1 order-2 md:order-1 pb-2 md:pb-0">
-        <div className="text-xs text-muted-foreground">Show per page</div>
+        <div className="text-xs text-muted-foreground">Per page</div>
         <Select
           value={`${table.getState().pagination.pageSize}`}
           onValueChange={(value) => {

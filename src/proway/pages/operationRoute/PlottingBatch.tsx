@@ -2,6 +2,7 @@ import { NetworkUserTableTeamCrewPage } from "@/pages/network/user-table/team-cr
 import React from "react";
 import Operation from "../Operation";
 import { BreadcrumbTypes } from "@/components";
+import { OperationTable } from "@/pages/network/user-table/team-crew/blocks/users/OperationTable";
 
 
 interface INavbarMenuItem {
@@ -53,7 +54,7 @@ const PlottingBatch = () => {
             breadcrumbRoutes={routeConfig}
             navRoutes={dataItems}
         >
-            <NetworkUserTableTeamCrewPage />
+            <OperationTable gotoDetailRoutePrefix="/operation/order-processing/flash-route" />
         </Operation>
     )
 }

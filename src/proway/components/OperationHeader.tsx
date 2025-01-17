@@ -10,6 +10,7 @@ import { toAbsoluteUrl } from '@/utils';
 import { useNavigate } from 'react-router-dom';
 import { useResponsive } from "@/hooks";
 import { usePathname } from "@/providers";
+import { Button } from "@mui/material";
 
 interface INavbarMenuItem {
     title: string;
@@ -55,10 +56,10 @@ const OperationHeader = () => {
     const history = useNavigate();
     const desktopMode = useResponsive('up', 'sm');
     const mobileMode = useResponsive('down', 'sm');
-  
+
     const { pathname } = usePathname();
     // (pathname  !== "/" ) && (item.path.includes(pathname) || item.path.includes(pathname.split("/")[1])) ? ` active show here` : ''
-   
+
     const [activePath, setActivePath] = useState(pathname.split("/")[2])
 
 
@@ -70,7 +71,55 @@ const OperationHeader = () => {
     const handleLinkClick = (link: string): any => {
         setActivePath(link)
         history(link)
+    }
 
+    // const boundBtnData = {
+
+    // }
+
+    const onBoardingTabs = () => {
+        return (
+            <div
+                key={"1-bound-btn"}
+                className={`
+                    menu-link
+                    rounded-[9px] 
+                    border 
+                    m-w-[90px]
+                    w-[80px]
+                    h-[80px]
+                    flex flex-col 
+                    justify-center 
+                    items-center 
+                    gap-1 
+                    py-1
+                    px-1.5
+                    grow
+                    border-slate-200
+                    border-solid
+                `}
+            >
+
+                <button
+                    className="
+                        btn btn-sm 
+                        w-full
+                        rounded
+                        justify-center"
+                >
+                    Inbound
+                </button>
+                <button
+                    className="
+                        w-full
+                        justify-center
+                        rounded
+                        btn btn-sm btn-outline btn-primary"
+                >
+                    Outbound
+                </button>
+            </div>
+        )
     }
 
     const menuItem = (data: any, key: number) => {
@@ -127,7 +176,8 @@ const OperationHeader = () => {
         <>
             {desktopMode && <header className="operation-header w-full z-10 top-0 h-[120px] bg-[--tw-content-bg] fixed">
                 <Container className="flex items-center justify-center flex-wrap gap-3 py-5">
-                    <div className="flex items-center justify-between max-w-[600px] w-full">
+                    <div className="flex items-center justify-between max-w-[720px] w-full">
+                        {onBoardingTabs()}
                         {routeConfig.map((route: any, i: number) => {
                             return menuItem(route, i)
                         })}
@@ -142,6 +192,7 @@ const OperationHeader = () => {
                             <div className="grid">
                                 <div className="scrollable-x-auto">
                                     <Menu highlight={true} className="gap-2 lg:gap-7.5">
+                                        {onBoardingTabs()}
                                         {routeConfig.map((item: INavbarMenuItem, index: number) => (
                                             <MenuItem
                                                 key={index}
@@ -169,14 +220,14 @@ const OperationHeader = () => {
                                                                 menu-link-hover:text-primary
                                                                 text-gray-600
                                                             "
-                                                        >
+                                                    >
                                                         <img
                                                             src={item.icon}
                                                             className="active-svg h-[30px] w-auto"
                                                         />
                                                         {/* <KeenIcon icon={"category"} className="text-1.5xl" /> */}
                                                     </MenuIcon>
-                                                    <MenuTitle 
+                                                    <MenuTitle
                                                         className="
                                                             text-nowrap 
                                                             font-medium 

@@ -31,8 +31,8 @@ const OrderProductType: OrderCardTypes = [
     { label: '2FA', value: 'No' },
 ];
 
-const OperationOrderLogs = () => {
-
+const OperationOrderLogs = (props: any) => {
+    const { parentPath = "/flash-route" } = props;
     //   const { pathname } = useLocation();
     const { id } = useParams();
     const [open, setOpen] = useState(false);
@@ -52,12 +52,12 @@ const OperationOrderLogs = () => {
         },
         {
             title: 'Order Processing',
-            path: '/operation/order-processing/flash-route',
+            path: `/operation/order-processing${parentPath}`,
             active: false
         },
         {
             title: 'Order Details',
-            path: `/operation/order-processing/order-details/${id}/order-summary`,
+            path: `/operation/order-processing${parentPath}/order-details/${id}/order-summary`,
             active: true
         },
     ]
@@ -65,15 +65,15 @@ const OperationOrderLogs = () => {
     const dataItems: INavbarMenuItems = [
         {
             title: 'Order Summary',
-            path: `/operation/order-processing/order-details/${id}/order-summary`,
+            path: `/operation/order-processing${parentPath}/order-details/${id}/order-summary`,
         },
         {
             title: 'Tracking Info',
-            path: `/operation/order-processing/order-details/${id}/tracking-info`,
+            path: `/operation/order-processing${parentPath}/order-details/${id}/tracking-info`,
         },
         {
             title: 'Logs',
-            path: `/operation/order-processing/order-details/${id}/logs`,
+            path: `/operation/order-processing${parentPath}/order-details/${id}/logs`,
         },
 
     ];
@@ -151,7 +151,7 @@ const OperationOrderLogs = () => {
                             {"Notes"}
                         </div>
                         <div className="px-2">
-                            <Textarea className="bg-slate-200"/>
+                            <Textarea className="bg-slate-200" />
                         </div>
                     </div>
                     <div className="flex justify-between gap-2 px-0 border-b-0 mt-2 mx-2 bottom-5 absolute">
