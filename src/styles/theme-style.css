@@ -1,0 +1,9 @@
+.btn-outline.btn-primary , .btn-outline.btn-primary:hover, .btn-outline.btn-primary:focus, .btn-outline.btn-primary:active, .btn-outline.btn-primary.active{
+    color: var(--tw-primary);
+    background-color: var(--tw-primary-light);
+    border-color: var(--tw-primary-clarity);
+}
+
+.btn-outline.btn-primary i, .btn-outline.btn-primary:hover i, .btn-outline.btn-primary:focus i, .btn-outline.btn-primary:active i, .btn-outline.btn-primary.active i {
+    color: var(--tw-primary);
+}

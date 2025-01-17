@@ -1,9 +1,11 @@
 import { configureStore } from '@reduxjs/toolkit'
 import counterReducer from './counterSlice'
+import operationReducer from './operationSlice'
 
 export const store = configureStore({
   reducer: {
     counter: counterReducer,
+    operation: operationReducer,
   },
 })
 

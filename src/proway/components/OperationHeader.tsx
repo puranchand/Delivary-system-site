@@ -11,6 +11,9 @@ import { useNavigate } from 'react-router-dom';
 import { useResponsive } from "@/hooks";
 import { usePathname } from "@/providers";
 import { Button } from "@mui/material";
+import { useDispatch, useSelector } from "react-redux";
+import { RootState } from "@/redux/store";
+import { toggleBound } from "@/redux/operationSlice";
 
 interface INavbarMenuItem {
     title: string;
@@ -53,15 +56,16 @@ const routeConfig: any = [
 ]
 
 const OperationHeader = () => {
+    const { isInBound } = useSelector((state: RootState) => state.operation)
+    const dispatch = useDispatch()
+
     const history = useNavigate();
     const desktopMode = useResponsive('up', 'sm');
     const mobileMode = useResponsive('down', 'sm');
 
+
     const { pathname } = usePathname();
-    // (pathname  !== "/" ) && (item.path.includes(pathname) || item.path.includes(pathname.split("/")[1])) ? ` active show here` : ''
-
     const [activePath, setActivePath] = useState(pathname.split("/")[2])
-
 
     useEffect(() => {
         let path = pathname.split("/")[2]
@@ -73,11 +77,12 @@ const OperationHeader = () => {
         history(link)
     }
 
-    // const boundBtnData = {
-
-    // }
+    const handleBoundClick = (val: boolean) => {
+        dispatch(toggleBound(val))
+    }
 
     const onBoardingTabs = () => {
+
         return (
             <div
                 key={"1-bound-btn"}
@@ -97,24 +102,19 @@ const OperationHeader = () => {
                     grow
                     border-slate-200
                     border-solid
+                    mr-2
                 `}
             >
 
                 <button
-                    className="
-                        btn btn-sm 
-                        w-full
-                        rounded
-                        justify-center"
+                    className={`w-full justify-center btn btn-sm rounded ${isInBound ? "btn-outline btn-primary" : ""}`}
+                    onClick={() => handleBoundClick(true)}
                 >
                     Inbound
                 </button>
                 <button
-                    className="
-                        w-full
-                        justify-center
-                        rounded
-                        btn btn-sm btn-outline btn-primary"
+                    className={`w-full justify-center btn btn-sm rounded ${!isInBound ? "btn-outline btn-primary" : ""}`}
+                    onClick={() => handleBoundClick(false)}
                 >
                     Outbound
                 </button>
@@ -175,7 +175,7 @@ const OperationHeader = () => {
     return (
         <>
             {desktopMode && <header className="operation-header w-full z-10 top-0 h-[120px] bg-[--tw-content-bg] fixed">
-                <Container className="flex items-center justify-center flex-wrap gap-3 py-5">
+                <Container className="flex items-center justify-center flex-wrap gap-3 py-3 h-full">
                     <div className="flex items-center justify-between max-w-[720px] w-full">
                         {onBoardingTabs()}
                         {routeConfig.map((route: any, i: number) => {
