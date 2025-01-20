@@ -7,3 +7,7 @@
 .btn-outline.btn-primary i, .btn-outline.btn-primary:hover i, .btn-outline.btn-primary:focus i, .btn-outline.btn-primary:active i, .btn-outline.btn-primary.active i {
     color: var(--tw-primary);
 }
+
+.text-xss {
+    font-size: 10px;
+}

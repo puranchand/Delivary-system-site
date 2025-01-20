@@ -3,6 +3,7 @@ import Operation from "../Operation";
 import { OperationTable } from "@/pages/network/user-table/team-crew/blocks/users/OperationTable";
 import { Container } from "@/components/container";
 import { BreadcrumbTypes } from "@/components";
+import { PlanFlashTable } from "@/pages/network/user-table/team-crew/blocks/users/PlanFlashTable";
 
 
 interface INavbarMenuItem {
@@ -48,14 +49,14 @@ const dataItems: INavbarMenuItems = [
 const PlansFlashRoute = () => {
     
     return (
-        <Operation 
+        <Operation
             pageTitle={"Plans"} 
             totalCount={25} 
             breadcrumbRoutes={routeConfig} 
             navRoutes={dataItems}
         >
             <Container>
-                <OperationTable gotoDetailRoutePrefix="/operation/plans/flash-route" />
+                <PlanFlashTable gotoDetailRoutePrefix="/operation/plans/flash-route" />
             </Container>
         </Operation>
     )

@@ -8,6 +8,7 @@ import { toAbsoluteUrl } from '@/utils';
 import { useAuthContext } from '@/auth';
 import { useLayout } from '@/providers';
 import { Alert } from '@/components';
+// import useReCaptcha from './useReCaptcha'
 
 const loginSchema = Yup.object().shape({
   email: Yup.string()
@@ -29,6 +30,8 @@ const initialValues = {
 };
 
 const Login = () => {
+  // const { reCaptchaLoaded, generateReCaptchaToken } = useReCaptcha()
+
   const [loading, setLoading] = useState(false);
   const { login } = useAuthContext();
   const navigate = useNavigate();
@@ -42,7 +45,7 @@ const Login = () => {
     validationSchema: loginSchema,
     onSubmit: async (values, { setStatus, setSubmitting }) => {
       setLoading(true);
-
+      // await generateReCaptchaToken('login') 
       try {
         if (!login) {
           throw new Error('JWTProvider is required for this form.');
@@ -71,15 +74,15 @@ const Login = () => {
   };
 
   return (
-    <div className="card max-w-[390px] w-full">
+    <div className="card max-w-[370px] w-full max-h-[471px] h-full">
       <form
-        className="card-body flex flex-col gap-5 p-10"
+        className="card-body flex flex-col gap-5 p-10 justify-center"
         onSubmit={formik.handleSubmit}
         noValidate
       >
         <div className="text-center mb-2.5">
-          <h3 className="text-lg font-semibold text-gray-900 leading-none mb-2.5">Sign in</h3>
-          <div className="flex items-center justify-center font-medium">
+          <h3 className="text-lg font-normal text-gray-900 leading-none mb-2.5">Sign in</h3>
+          {/* <div className="flex items-center justify-center font-medium">
             <span className="text-2sm text-gray-600 me-1.5">Need an account?</span>
             <Link
               to={currentLayout?.name === 'auth-branded' ? '/auth/signup' : '/auth/classic/signup'}
@@ -87,7 +90,7 @@ const Login = () => {
             >
               Sign up
             </Link>
-          </div>
+          </div> */}
         </div>
 
         {/* <div className="grid grid-cols-2 gap-2.5">
@@ -118,10 +121,10 @@ const Login = () => {
           <span className="border-t border-gray-200 w-full"></span>
         </div> */}
 
-        <Alert variant="primary">
+        {/* <Alert variant="primary">
           Use <span className="font-semibold text-gray-900">demo@keenthemes.com</span> username and{' '}
           <span className="font-semibold text-gray-900">demo1234</span> password.
-        </Alert>
+        </Alert> */}
 
         {formik.status && <Alert variant="danger">{formik.status}</Alert>}
 
@@ -191,11 +194,13 @@ const Login = () => {
           />
           <span className="checkbox-label">Remember me</span>
         </label>
+        
 
         <button
           type="submit"
-          className="btn btn-primary flex justify-center grow"
+          className="btn btn-primary flex justify-center"
           disabled={loading || formik.isSubmitting}
+        // disabled={!reCaptchaLoaded && (loading || formik.isSubmitting)}
         >
           {loading ? 'Please wait...' : 'Sign In'}
         </button>

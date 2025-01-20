@@ -131,6 +131,11 @@
     background-color: rgb(0 0 0 / 62%) !important;
 }
 
+.form-border.rounded-e-none {
+    border-start-end-radius: 0px !important;
+    border-end-end-radius: 0px !important;
+}
+
 @media only screen and (max-width: 1180px) {
     .product-image-slider-modal {
         max-width: 980px;

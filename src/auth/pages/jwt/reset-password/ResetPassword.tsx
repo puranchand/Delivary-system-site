@@ -64,14 +64,14 @@ const ResetPassword = () => {
     }
   });
   return (
-    <div className="card max-w-[370px] w-full">
+    <div className="card max-w-[370px] w-full max-h-[471px] h-full">
       <form
-        className="card-body flex flex-col gap-5 p-10"
+        className="card-body flex flex-col gap-5 p-10 justify-center"
         noValidate
         onSubmit={formik.handleSubmit}
       >
         <div className="text-center">
-          <h3 className="text-lg font-semibold text-gray-900">Your Email</h3>
+          <h3 className="text-sm font-formal text-gray-900 ">Reset Password</h3>
           <span className="text-2sm text-gray-600 font-medium">
             Enter your email to reset password
           </span>
@@ -116,15 +116,16 @@ const ResetPassword = () => {
             disabled={loading || formik.isSubmitting}
           >
             {loading ? 'Please wait...' : 'Continue'}
+            <KeenIcon icon="black-right" />
           </button>
 
-          <Link
+          {/* <Link
             to={currentLayout?.name === 'auth-branded' ? '/auth/login' : '/auth/classic/login'}
             className="flex items-center justify-center text-sm gap-2 text-gray-700 hover:text-primary"
           >
             <KeenIcon icon="black-left" />
             Back to Login
-          </Link>
+          </Link> */}
         </div>
       </form>
     </div>

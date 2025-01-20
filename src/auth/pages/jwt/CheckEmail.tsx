@@ -4,7 +4,7 @@ import { toAbsoluteUrl } from '@/utils';
 
 const CheckEmail = () => {
   return (
-    <div className="card max-w-[440px] w-full">
+    <div className="card max-w-[370px] w-full max-h-[471px] h-full">
       <div className="card-body p-10">
         <div className="flex justify-center py-10">
           <img
@@ -21,17 +21,17 @@ const CheckEmail = () => {
 
         <h3 className="text-lg font-medium text-gray-900 text-center mb-3">Check your email</h3>
         <div className="text-2sm text-center text-gray-700 mb-7.5">
-          Please click the link sent to your email&nbsp;
+        Please click the link sent to your email <br/>
           <a href="#" className="text-2sm text-gray-900 font-medium hover:text-primary-active">
-            bob@keenthemes.com
+            bob@reui.io
           </a>
           <br />
-          to verify your account. Thank you
+          to reset your account. Thank you
         </div>
 
         <div className="flex justify-center mb-5">
           <Link to="/" className="btn btn-primary flex justify-center">
-            Back to Home
+            Skip for now
           </Link>
         </div>
 

@@ -26,7 +26,7 @@ const Layout = () => {
           <Outlet />
         </div>
 
-        <div className="lg:rounded-xl lg:border lg:border-gray-200 lg:m-0 order-1 lg:order-2 bg-top xxl:bg-center xl:bg-cover bg-no-repeat branded-bg">
+        <div className="lg:rounded-xl lg:border lg:border-gray-200 form-border rounded-e-none lg:m-0 order-1 lg:order-2 bg-top xxl:bg-center xl:bg-cover bg-no-repeat branded-bg">
           <div className="flex flex-col p-8 sm:px-20 lg:p-16 gap-4">
             <Link to="/">
               <img

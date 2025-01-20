@@ -14,28 +14,28 @@ const TwoFactorAuth = () => {
   };
 
   return (
-    <div className="card max-w-[380px] w-full">
-      <form className="card-body flex flex-col gap-5 p-10">
+    <div className="card max-w-[370px] w-full max-h-[471px] h-full">
+      <form className="card-body flex flex-col gap-5 py-10 px-8 justify-center">
         <img
-          src={toAbsoluteUrl('/media/illustrations/34.svg')}
+          src={toAbsoluteUrl('/media/illustrations/two-factor-authentication.svg')}
           className="dark:hidden h-20 mb-2"
           alt=""
         />
         <img
-          src={toAbsoluteUrl('/media/illustrations/34-dark.svg')}
+          src={toAbsoluteUrl('/media/illustrations/two-factor-authentication.svg')}
           className="light:hidden h-20 mb-2"
           alt=""
         />
 
         <div className="text-center mb-2">
-          <h3 className="text-lg font-medium text-gray-900 mb-5">Verify your phone</h3>
+          <h3 className="text-lg font-medium text-gray-900 mb-5">Two-factor authentication</h3>
           <div className="flex flex-col">
             <span className="text-2sm text-gray-700 mb-1.5">
-              Enter the verification code we sent to
+              Enter six digit verification code shown on the app
             </span>
-            <a href="#" className="text-sm font-medium text-gray-900">
+            {/* <a href="#" className="text-sm font-medium text-gray-900">
               ****** 7859
-            </a>
+            </a> */}
           </div>
         </div>
 
@@ -52,22 +52,22 @@ const TwoFactorAuth = () => {
           ))}
         </div>
 
-        <div className="flex items-center justify-center mb-2">
+        {/* <div className="flex items-center justify-center mb-2">
           <span className="text-xs text-gray-700 me-1.5">Didn’t receive a code? (37s)</span>
           <Link to="/auth/classic/login" className="text-xs link">
             Resend
           </Link>
-        </div>
+        </div> */}
 
-        <button className="btn btn-primary flex justify-center grow">Continue</button>
+        <button className="btn btn-primary flex justify-center max-w-[300px] w-full">Continue</button>
 
-        <Link
+        {/* <Link
           to="/auth/login"
           className="flex items-center justify-center text-sm gap-2 text-gray-700 hover:text-primary"
         >
           <KeenIcon icon="black-left" />
           Back to Login
-        </Link>
+        </Link> */}
       </form>
     </div>
   );
