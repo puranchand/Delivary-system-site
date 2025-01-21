@@ -16,16 +16,21 @@ import { useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import { Navbar } from "./OperationNav";
 import InnerScrollDiv from "./InnerScrollDiv";
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from '@/components/ui/select';
+// import {
+//     Select,
+//     SelectContent,
+//     SelectItem,
+//     SelectTrigger,
+//     SelectValue,
+// } from '@/components/ui/select';
 import { PlanDetailTable } from "@/pages/network/user-table/team-crew/blocks/users/PlanDetailTable";
 import DragDrop from "./DragAndDrop/DragDrop";
 import UsersData from '@/proway/data/UserSortTableData.json';
+import MenuItem from '@mui/material/MenuItem';
+import FormHelperText from '@mui/material/FormHelperText';
+import FormControl from '@mui/material/FormControl';
+import Select, { SelectChangeEvent } from '@mui/material/Select';
+import TextField from '@mui/material/TextField';
 
 const OrderProductType: OrderCardTypes = [
     { label: 'Total Weight:', value: '50 kg' },
@@ -47,6 +52,11 @@ const PlanDetails = (props: any) => {
 
     const [isOpen, setIsOpen] = useState(false)
     const [open, setOpen] = useState(false)
+    const [age, setAge] = useState('');
+
+    const handleChange = (event: SelectChangeEvent) => {
+        setAge(event.target.value);
+    };
     const { id } = useParams();
 
     const [drawerTitle, setDrawerTitle] = useState("");
@@ -55,14 +65,11 @@ const PlanDetails = (props: any) => {
         setOpen(value)
         setDrawerTitle(title)
     }
- 
 
-    // const itemInfo: OrderCardTypes = [
-    //     { label: 'Title', value: 'Large letter' },
-    //     { label: 'Dimensions', value: '10 x 13 x 12' },
-    //     { label: 'Weight', value: '750g' },
-    //     { label: 'Price​', value: '1.55$' },
-    // ]
+
+    const handleRemove = () => {
+
+    }
 
     const renderContent = () => {
         return (
@@ -73,11 +80,11 @@ const PlanDetails = (props: any) => {
                             {"Orders"}
                         </h3>
                         <div className="flex  gap-2 px-0 border-b-0  mx-2 bottom-0 relative bg-white">
-                            <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => handleCancel(false)}>Add</button>
-                            <button className="btn btn-sm btn-outline btn-danger text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => handleCancel(false)}>{"Remove"}</button>
+                            <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(true, "Include")}>Add</button>
+                            <button className="btn btn-sm btn-outline btn-danger text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => handleRemove()}>{"Remove"}</button>
                         </div>
                     </div>
-                    <DragDrop data={UsersData}/>
+                    <DragDrop data={UsersData} />
                 </div>
                 <div className='mt-1 mb-2 lg:w-[60%] h-full'>
                     <InnerScrollDiv className="mt-6 mb-4" heigth={`calc(100vh - 260px)`}>
@@ -100,16 +107,16 @@ const PlanDetails = (props: any) => {
                     </div>
                     <div className="flex flex-wrap gap-2.5 justify-center lg:justify-end items-center">
                         <div className="flex items-center">
-                            <Select defaultValue="Motorcycle">
+                            {/* <Select defaultValue="">
                                 <SelectTrigger className="w-60" size="sm">
-                                    <SelectValue placeholder="City" />
+                                    <SelectValue placeholder="Search vehicle" />
                                 </SelectTrigger>
                                 <SelectContent className="w-60">
                                     <SelectItem value="Motorcycle">Motorcycle</SelectItem>
                                     <SelectItem value="Car">Car</SelectItem>
                                     <SelectItem value="Bycycle">Car</SelectItem>
                                 </SelectContent>
-                            </Select>
+                            </Select> */}
                         </div>
                     </div>
                     <div className="flex justify-end items-center">
@@ -121,7 +128,7 @@ const PlanDetails = (props: any) => {
                             <h3 className="card-title font-medium text-2xl my-2 mx-4">
                                 {"40 liters"}
                             </h3>
-                            <button className="btn btn-sm btn-outline btn-info text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(true, "Cancel")}>Loading</button>
+                            <button className="btn btn-sm btn-outline btn-info text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base">Loading</button>
                         </div>
                         <OrderDetailCard
                             className="border-0 mx-2 px-2  rounded-lg min-w-[200px]"
@@ -131,38 +138,44 @@ const PlanDetails = (props: any) => {
                 </Grid>
                 <>
                     <div className="w-full h-full">
-                            {renderContent()}
+                        {renderContent()}
                         <div className="flex justify-end gap-2 px-0 border-b-0 mt-2 mx-2 bottom-0 relative w-full bg-white min-h-[60px]">
                             <button className="btn btn-sm btn-outline btn-secondary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => handleCancel(false)}>Cancel</button>
                             <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => handleCancel(false)}>{"Create Plan"}</button>
                         </div>
-
                     </div>
-
                 </>
             </div>
             <Drawer anchor={"right"} className="opration-details-drawer" open={open} onClose={() => toggleDrawer(false)}>
                 <div className="">
                     <div className="flex-wrap gap-2 px-0 border-b-0">
-                        <h3 className="card-title font-medium text-2xl my-2 mx-4">
+                        <h3 className="card-title font-medium text-2xl my-2 px-4">
                             {drawerTitle}
                         </h3>
                     </div>
-                    <OrderDetailCard
-                        className="border-0 mx-2 px-2 custom-b-shadow rounded-lg"
-                        detailList={OrderProductType}
-                    />
-                    <div className="flex-wrap gap-2 px-0 border-b-0 mt-2 mx-2">
-                        <div className="text-sm text-gray-600 pb-2 px-2 pe-1">
-                            {"Notes"}
-                        </div>
-                        <div className="px-2">
-                            <Textarea className="bg-slate-200" />
+                    <div className="flex-wrap gap-2 border-b-0 mt-2 px-4">
+                        <div className="flex items-center w-full relative material-autosearch">
+                            <FormControl sx={{ minWidth: "100%", margin:0 }}>
+                                <Select
+                                    value={age}
+                                    onChange={handleChange}
+                                    displayEmpty
+                                    inputProps={{ 'aria-label': 'Without label' }}
+                                >
+                                    <TextField className="w-full mb-2 h-[32px]"  sx={{margin: '0 0 10px 0', padding: '4.5px 14px', height: 32}}/>
+                                    <MenuItem value="" className="mt-2">
+                                        <em>None</em>
+                                    </MenuItem>
+                                    <MenuItem value={10}>Ten</MenuItem>
+                                    <MenuItem value={20}>Twenty</MenuItem>
+                                    <MenuItem value={30}>Thirty</MenuItem>
+                                </Select>
+                            </FormControl>
                         </div>
                     </div>
-                    <div className="flex justify-between gap-2 px-0 border-b-0 mt-2 mx-2 bottom-5 absolute">
+                    <div className="flex justify-between gap-2 px-0 border-b-0 mt-2 px-2 bottom-5 absolute w-full">
                         <button className="btn btn-sm btn-outline btn-secondary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(false)}>Cancel</button>
-                        <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(false)}>{drawerTitle}</button>
+                        <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(false)}>{"Submit"}</button>
                     </div>
                 </div>
             </Drawer>

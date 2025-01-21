@@ -136,6 +136,26 @@
     border-end-end-radius: 0px !important;
 }
 
+.opration-details-drawer .MuiPaper-root.MuiPaper-elevation.MuiPaper-elevation16.MuiDrawer-paper {
+    max-width: 411px;
+    width: 100%;
+}
+/* .material-autosearch  */
+.MuiInputBase-root.MuiOutlinedInput-root {
+    font-size: 15px;
+    font-style: normal;
+}
+
+.MuiInputBase-root.MuiOutlinedInput-root .MuiInputBase-input {
+    padding: 4.5px 14px !important;
+    margin-bottom: 18px !important;
+    background-color: #fff;
+}
+
+.MuiList-root.MuiMenu-list {
+    background-color: #F3F3F3 !important;
+}
+
 @media only screen and (max-width: 1180px) {
     .product-image-slider-modal {
         max-width: 980px;
@@ -184,6 +204,11 @@
     .oparation-table .\[\&\>\[data-pagination\]\]\:py-3>[data-pagination] {
         padding-bottom: 0.5rem !important;
         padding-top: 0.5rem !important;
+    }
+
+    .opration-details-drawer .MuiPaper-root.MuiPaper-elevation.MuiPaper-elevation16.MuiDrawer-paper {
+        max-width: 400px;
+        width: 100%;
     }
 }
 

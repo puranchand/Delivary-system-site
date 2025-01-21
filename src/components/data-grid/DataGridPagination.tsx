@@ -94,14 +94,14 @@ const DataGridPagination = () => {
       data-pagination
     >
       <div className="flex items-center space-x-1 order-2 md:order-1 pb-2 md:pb-0">
-        <div className="text-xs text-muted-foreground">Per page</div>
+        <div className="text-xs text-muted-foreground">Show</div>
         <Select
           value={`${table.getState().pagination.pageSize}`}
           onValueChange={(value) => {
             table.setPageSize(Number(value));
           }}
         >
-          <SelectTrigger className="w-[70px]" size="sm">
+          <SelectTrigger className="w-[55px]" size="sm">
             <SelectValue placeholder={table.getState().pagination.pageSize} />
           </SelectTrigger>
           <SelectContent side="top">
@@ -112,6 +112,7 @@ const DataGridPagination = () => {
             ))}
           </SelectContent>
         </Select>
+        <div className="text-xs text-muted-foreground">Per page</div>
       </div>
       <div className="flex items-center gap-2 order-1 md:order-2 pt-2 md:pt-0">
         <div className="text-xs text-muted-foreground">{paginationInfo}</div>

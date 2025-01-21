@@ -154,7 +154,7 @@ const OperationOrderLogs = (props: any) => {
                             <Textarea className="bg-slate-200" />
                         </div>
                     </div>
-                    <div className="flex justify-between gap-2 px-0 border-b-0 mt-2 mx-2 bottom-5 absolute">
+                    <div className="flex justify-between gap-2 px-0 border-b-0 mt-2 px-2 w-full bottom-5 absolute">
                         <button className="btn btn-sm btn-outline btn-secondary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(false)}>Cancel</button>
                         <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(false)}>{drawerTitle}</button>
                     </div>

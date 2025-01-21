@@ -16,7 +16,7 @@ const DataGridInner = () => {
         [&>[data-container]>[data-table]>thead>tr>th:first-child]:px-5
         [&>[data-container]>[data-table]>tbody>tr>td:first-child]:px-5  
         [&>[data-toolbar]]:p-5
-        [&>[data-pagination]]:px-5
+        [&>[data-pagination]]:px-3
         [&>[data-pagination]]:py-3
       `,
         props.layout?.classes?.root
