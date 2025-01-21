@@ -154,7 +154,7 @@ const PlanDetails = (props: any) => {
                         </h3>
                     </div>
                     <div className="flex-wrap gap-2 border-b-0 mt-2 px-4">
-                        <div className="flex items-center w-full relative material-autosearch">
+                        <div className="flex items-center w-full relative ">
                             <FormControl sx={{ minWidth: "100%", margin:0 }}>
                                 <Select
                                     value={age}
@@ -162,7 +162,7 @@ const PlanDetails = (props: any) => {
                                     displayEmpty
                                     inputProps={{ 'aria-label': 'Without label' }}
                                 >
-                                    <TextField className="w-full mb-2 h-[32px]"  sx={{margin: '0 0 10px 0', padding: '4.5px 14px', height: 32}}/>
+                                    <TextField className="w-full mb-2 h-[64px]"  sx={{margin: '0 0 10px 0', padding: '4.5px 14px', height: 32}}/>
                                     <MenuItem value="" className="mt-2">
                                         <em>None</em>
                                     </MenuItem>

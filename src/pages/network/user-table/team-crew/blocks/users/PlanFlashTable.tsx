@@ -32,8 +32,8 @@ interface ITableData {
     noOfItems?: string;
     weight?: string;
     courierZone?: string;
-    from?: string;
-    to?: string;
+    startPoint?: string;
+    endPoint?: string;
     status?: string;
 }
 
@@ -274,9 +274,9 @@ const PlanFlashTable = (props: any) => {
                 }
             },
             {
-                accessorFn: (row) => row.from,
-                id: 'from',
-                header: ({ column }) => <DataGridColumnHeader title="From" column={column} />,
+                accessorFn: (row) => row.endPoint,
+                id: 'startPoint',
+                header: ({ column }) => <DataGridColumnHeader title="Start Point" column={column} />,
                 enableSorting: true,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
                     return (
@@ -284,7 +284,7 @@ const PlanFlashTable = (props: any) => {
                             <div className="flex flex-col gap-0.5">
                                 {/* <Link to="" */}
                                 <a href={row.original.fromAddress} target='_blank' className="text-sm font-medium hover:text-primary-active mb-px whitespace-nowrap">
-                                    <span className='min-w-12 inline-block'>{row.original.from}</span>
+                                    <span className='min-w-12 inline-block'>{row.original.startPoint}</span>
                                     <img src={toAbsoluteUrl('/media/app/link-icon.svg')} className='w-auto h-17 inline-block mx-2' alt="link-icon" />
                                 </a>
                             </div>
@@ -297,8 +297,8 @@ const PlanFlashTable = (props: any) => {
                 }
             },
             {
-                id: 'to',
-                header: ({ column }) => <DataGridColumnHeader title="To" column={column} />,
+                id: 'endPoint',
+                header: ({ column }) => <DataGridColumnHeader title="End Point" column={column} />,
                 enableSorting: false,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
                     return (
@@ -307,7 +307,7 @@ const PlanFlashTable = (props: any) => {
                             <div className="flex flex-col gap-0.5 whitespace-nowrap">
                                 {/* <Link></Link> */}
                                 <a href={row.original.toAddress} target='_blank' className="text-sm font-medium hover:text-primary-active mb-px">
-                                    <span className='min-w-12 inline-block'>{row.original.to}</span>
+                                    <span className='min-w-12 inline-block'>{row.original.endPoint}</span>
                                     <img src={toAbsoluteUrl('/media/app/link-icon.svg')} className='w-auto h-17 inline-block mx-2' alt="link-icon" />
                                 </a>
                             </div>

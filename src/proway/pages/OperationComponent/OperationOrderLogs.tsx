@@ -135,7 +135,7 @@ const OperationOrderLogs = (props: any) => {
             rightSideTab={renderRightSideButton}
         >
             {renderContent()}
-            <Drawer anchor={"right"} open={open} onClose={() => toggleDrawer(false)}>
+            <Drawer anchor={"right"} className="opration-details-drawer" open={open} onClose={() => toggleDrawer(false)}>
                 <div className="">
                     <div className="flex-wrap gap-2 px-0 border-b-0">
                         <h3 className="card-title font-medium text-2xl my-2 mx-4">

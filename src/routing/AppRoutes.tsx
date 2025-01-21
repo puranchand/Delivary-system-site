@@ -46,6 +46,7 @@ import ShipmentsInternational from '@/proway/pages/operationRoute/ShipmentsInter
 import BatchOrderDetail from '@/proway/pages/OperationComponent/BatchOrderDetail';
 import BatchOrderTrackingInfo from '@/proway/pages/OperationComponent/BatchOrderTrackingInfo';
 import BatchOrderLogs from '@/proway/pages/OperationComponent/BatchOrderLogs';
+import MappedoutSummary from '@/proway/pages/OperationComponent/MappedoutSummary';
 
 const AppRoutes = (): ReactElement => {
   return (
@@ -91,6 +92,11 @@ const AppRoutes = (): ReactElement => {
 
           <Route path="/operation/mapped-out" element={<OperationMappedOut />} />
           <Route path="/operation/mapped-out/flash-route" element={<MappedOutFlash />} />
+
+          <Route path="/operation/mapped-out/flash-route/order-details/:id/mapped-out-summary" element={<MappedoutSummary />} />
+          <Route path="/operation/mapped-out/flash-route/order-details/:id/mapped-out-map" element={<MappedOutFlash />} />
+          <Route path="/operation/mapped-out/flash-route/order-details/:id/logs" element={<MappedOutFlash />} />
+          flash-route/order-details/1/order-summary
           <Route path="/operation/mapped-out/batch-route" element={<MappedOutBatch />} />
           <Route path="/operation/mapped-out/domestic" element={<MappedOutDomestic />} />
           <Route path="/operation/mapped-out/international" element={<MappedOutInternatinal />} />

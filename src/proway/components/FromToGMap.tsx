@@ -21,8 +21,8 @@ function FromToGMap(props: any) {
   }
 
   const center = {
-    lat: lat? lat : 59.955413,
-    lng: lng ? lng : 30.337844,
+    lat: lat? lat : 24.788958,
+    lng: lng ? lng : 121.026597,
   }
 
   const [map, setMap] = React.useState(null)

@@ -1,11 +1,9 @@
 import React, { useState } from "react";
 import Operation from "../Operation";
-import { OperationTable } from "@/pages/network/user-table/team-crew/blocks/users/OperationTable";
 import { Container } from "@/components/container";
 import { BreadcrumbTypes } from "@/components";
-import { NewOrderTable } from "@/pages/network/user-table/team-crew/blocks/users/NewOrderTable";
-import UsersData from '@/proway/data/UserTableData.json';
-import UserSortTableData from '@/proway/data/UserSortTableData.json';
+import UserTableData from '@/proway/data/UserMappedOutFlashData.json';
+import { MappedOutFlashTable } from "@/pages/network/user-table/team-crew/blocks/users/MappedOutFlashTable";
 
 interface INavbarMenuItem {
     title: string;
@@ -48,9 +46,7 @@ const dataItems: INavbarMenuItems = [
 ];
 
 const MappedOutFlash = () => {
-    const tableData = UsersData
-    const [table1List, setTable1List] = useState([...UsersData]);
-    const [table2List, setTable2List] = useState([...UserSortTableData]);
+    const tableData = UserTableData
     
     return (
         <Operation 
@@ -60,7 +56,7 @@ const MappedOutFlash = () => {
             navRoutes={dataItems}
         >
             <Container>
-                <OperationTable gotoDetailRoutePrefix="/operation/order-processing/flash-route" />
+                <MappedOutFlashTable UsersData={tableData} gotoDetailRoutePrefix="/operation/mapped-out/flash-route" />
             </Container>
         </Operation>
     )

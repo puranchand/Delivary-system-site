@@ -1,5 +1,5 @@
-const RECAPTCHA_KEY = `${import.meta.env.VITE_APP_NAME}`;
-const RECAPTCHA_TOKEN = `${import.meta.env.VITE_APP_NAME}`;
+const RECAPTCHA_KEY = `6Le7wb4qAAAAALEp3IUIhmHoRqJ6YaxCVUn1KUnq`;
+const RECAPTCHA_TOKEN = `6Le7wb4qAAAAAEYl8F0ODLzzP_C_GQE8cX_I29tm`;
 
 import { useEffect, useState } from 'react'
 
@@ -58,6 +58,7 @@ const useReCaptcha = (): { reCaptchaLoaded: boolean; generateReCaptchaToken: (ac
       }
       win.grecaptcha.ready(() => {
         win.grecaptcha.execute(RECAPTCHA_KEY, { action }).then((token: string) => {
+          console.log(token, "token---->")
           localStorage.setItem(RECAPTCHA_TOKEN, token)
           resolve(token)
         })

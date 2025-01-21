@@ -9,6 +9,10 @@ import { useAuthContext } from '@/auth';
 import { useLayout } from '@/providers';
 import { Alert } from '@/components';
 // import useReCaptcha from './useReCaptcha'
+import {
+  GoogleReCaptchaProvider,
+  GoogleReCaptcha
+} from 'react-google-recaptcha-v3';
 
 const loginSchema = Yup.object().shape({
   email: Yup.string()
@@ -31,6 +35,8 @@ const initialValues = {
 
 const Login = () => {
   // const { reCaptchaLoaded, generateReCaptchaToken } = useReCaptcha()
+  const [token, setToken] = useState();
+
 
   const [loading, setLoading] = useState(false);
   const { login } = useAuthContext();
@@ -194,8 +200,10 @@ const Login = () => {
           />
           <span className="checkbox-label">Remember me</span>
         </label>
-        
 
+        <GoogleReCaptchaProvider reCaptchaKey="[Your recaptcha key]">
+          <GoogleReCaptcha onVerify={(token: any) => setToken(token)} />
+        </GoogleReCaptchaProvider>
         <button
           type="submit"
           className="btn btn-primary flex justify-center"

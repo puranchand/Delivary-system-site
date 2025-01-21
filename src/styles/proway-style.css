@@ -141,7 +141,7 @@
     width: 100%;
 }
 /* .material-autosearch  */
-.MuiInputBase-root.MuiOutlinedInput-root {
+/* .MuiInputBase-root.MuiOutlinedInput-root {
     font-size: 15px;
     font-style: normal;
 }
@@ -150,10 +150,15 @@
     padding: 4.5px 14px !important;
     margin-bottom: 18px !important;
     background-color: #fff;
-}
+} */
 
 .MuiList-root.MuiMenu-list {
     background-color: #F3F3F3 !important;
+}
+
+.toolbar-list .menu-link.px-0.me-0.ms-0 {
+    margin-inline-start: 0 !important;
+    margin-inline-end: 0 !important;
 }
 
 @media only screen and (max-width: 1180px) {
