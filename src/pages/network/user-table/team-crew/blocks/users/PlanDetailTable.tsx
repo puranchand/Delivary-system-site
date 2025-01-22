@@ -170,7 +170,8 @@ const PlanDetailTable = (props: any) => {
                         </label>
                     </div>
 
-                    {selectedData && selectedData.length ? <div className="flex flex-wrap gap-2.5">
+                    {selectedData && selectedData.length ? 
+                    <div className="flex flex-wrap gap-2.5">
                         <Select defaultValue="">
                             <SelectTrigger className="w-40" size="sm">
                                 <SelectValue placeholder="Select Action" />

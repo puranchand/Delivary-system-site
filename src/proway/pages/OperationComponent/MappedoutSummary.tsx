@@ -9,6 +9,8 @@ import SmallCard from "@/proway/components/SmallCard";
 import { toAbsoluteUrl, isEven } from "@/utils";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
 
 
 interface INavbarMenuItem {
@@ -76,14 +78,18 @@ const MappedoutSummary = (props: any) => {
 
     const trackingInfo: any = [
         {
-            title: 'Order Placed',
-            desc: 'Your order has been placed successfully and is awaiting confirmation.',
+            title: 'Journey Ready',
+            desc: 'Lorem Ipsum is simply dummy text of the printing',
             dateTime: '22-11-2024 08:15',
             status: 'placed',
             taskCompleted: true,
         },
         {
-            taskCompleted: false,
+            title: 'Mapped Out',
+            desc: 'Lorem Ipsum is simply dummy text of the printing',
+            dateTime: '23-11-2024 08:30',
+            status: 'placed',
+            taskCompleted: true,
         },
         {
             taskCompleted: false,
@@ -158,7 +164,7 @@ const MappedoutSummary = (props: any) => {
 
     const renderContent = () => {
         return (
-            <Grid mdCol='2' lgCol='2' xlCol='2' gap='2' lgGap="2" className="px-0">
+            <Grid mdCol='2' lgCol='2' xlCol='2' gap='2' lgGap="2" className="px-0 overflow-x-hidden">
                 <div className='mt-1 mb-2 mx-2'>
                     <div className="flex-wrap gap-2 px-0 border-b-0">
                         <h3 className="card-title font-medium text-2xl">
@@ -169,13 +175,6 @@ const MappedoutSummary = (props: any) => {
                         className="border-0"
                         detailList={orderInfo}
                     />
-                    {/* <SmallCard className="custom-b-shadow" /> */}
-                    {/* <OrderDetailCard
-                        className="border-0 custom-b-shadow h-28 mb-2"
-                        withIcon={true}
-                        iconSrc={toAbsoluteUrl('/media/app/opration-icon/delivary-Box.svg')}
-                        detailList={itemInfo}
-                    /> */}
                     <div className="flex-wrap gap-2 px-2 rounded-md border-b-0 custom-b-shadow">
                         <h3 className="card-title font-medium text-2xl">
                             {"Driver Details​​"}
@@ -200,7 +199,7 @@ const MappedoutSummary = (props: any) => {
                         {"Lorem Ipsum is simply dummy text of the printing and typesetting industry"}
                     </div> */}
                 </div>
-                <div className="tracking-info-chip w-full">
+                <div className="tracking-info-chip ">
                     {trackingInfo.map((product: any, index: number) => {
                         return renderBlueCart(product, index)
                     })}
@@ -212,9 +211,38 @@ const MappedoutSummary = (props: any) => {
     const renderRightSideButton = () => {
         return (
             <div className="btn-right-tabs">
-                <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(true, "Accept")}>Accept</button>
-                <button className="btn btn-sm btn-outline btn-warning text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(true, "Put On Hold")}>Put On Hold</button>
-                <button className="btn btn-sm btn-outline btn-danger text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(true, "Cancel")}>Cancel</button>
+                <div className="flex flex-wrap gap-1 mt-1">
+                    <Select defaultValue="">
+                        <SelectTrigger className="w-40" size="sm">
+                            <SelectValue placeholder="Select Action" />
+                        </SelectTrigger>
+                        <SelectContent className="w-40">
+                            <SelectItem value="Complete Plan" className='text-left m-0'>
+                                Journey Assigned
+                            </SelectItem>
+                            <SelectItem value="Unassign">
+                                Journey Started
+                            </SelectItem>
+                            <SelectItem value="Change Driver">
+                                Journey Ended
+                            </SelectItem>
+                            <SelectItem value="Cancel Mapped out">
+                                Journey Canceled
+                            </SelectItem>
+                            <SelectItem value="Cancel Mapped out">
+                                {/* <img
+                                        src={"/media/app/grey-cross.svg"}
+                                        className='h-[18] w-auto inline-block mr-2'
+                                        alt="check-mark"
+                                    /> */}
+                                Journey Awaiting Resolution
+                            </SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
+                <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" >Submit</button>
+                <button className="btn btn-sm btn-outline btn-warning text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(true, "Unassign")}>Unassign</button>
+                <button className="btn btn-sm btn-outline btn-danger text-center mx-2 mt-1 min-w-[140px] items-center justify-center text-base" onClick={() => toggleDrawer(true, "Change Driver ")}>Change Driver </button>
             </div>
         )
     }

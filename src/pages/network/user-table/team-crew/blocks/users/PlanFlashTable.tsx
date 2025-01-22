@@ -80,7 +80,7 @@ const PlanFlashTable = (props: any) => {
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
                     return (
                         <div className="flex items-center gap-0">
-                            <Link to={`${gotoDetailRoutePrefix}/order-details/${row.original.id}/order-summary`} className="h-[23px] w-[79px] rounded btn btn-sm btn-outline btn-primary  no-hover" >
+                            <Link to={`${gotoDetailRoutePrefix}/order-details/${row.original.id}/Plans-summary`} className="h-[23px] w-[79px] rounded btn btn-sm btn-outline btn-primary  no-hover" >
                                 {/* <KeenIcon icon="eye" style={"outline"} /> */}
                                 <img src={"/media/app/opration-icon//blue-eye.svg"} className="h-[14px] w-auto inline-block mr-1" alt='view-details' />
                                 View

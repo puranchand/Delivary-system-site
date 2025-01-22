@@ -337,7 +337,7 @@ const MappedOutFlashTable = (props: any) => {
                 }
             },
             {
-                accessorFn: (row) => row.endPoint,
+                accessorFn: (row) => row.startPoint,
                 id: 'startPoint',
                 header: ({ column }) => <DataGridColumnHeader title="Start Point" column={column} />,
                 enableSorting: true,
@@ -435,7 +435,8 @@ const MappedOutFlashTable = (props: any) => {
                         </label>
                     </div>
 
-                    {selectedData && selectedData.length ? <div className="flex flex-wrap gap-1">
+                    {selectedData && selectedData.length ? 
+                    <div className="flex flex-wrap gap-1">
                         <Select defaultValue="">
                             <SelectTrigger className="w-44" size="sm">
                                 <SelectValue placeholder="Select Action" />
