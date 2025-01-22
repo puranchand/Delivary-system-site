@@ -56,7 +56,7 @@ const PlanSummary = (props: any) => {
             },
             {
                 title: 'Info',
-                path: `/operation/plans${parentPath}/order-details/${id}/mapped-out-summary`,
+                path: `/operation/plans${parentPath}/order-details/${id}/plans-summary`,
                 active: true
             },
         ]
