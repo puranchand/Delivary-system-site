@@ -51,12 +51,12 @@ const MappedOutMap = (props: any) => {
 
         },
         {
-            title: 'Order Processing',
-            path: `/operation/order-processing${parentPath}`,
+            title: 'Mapped Out',
+            path: `/operation/mapped-out${parentPath}`,
             active: false
         },
         {
-            title: 'Order Details',
+            title: 'Info',
             path: `/operation/mapped-out${parentPath}/order-details/${id}/mapped-out-summary`,
             active: true
         },
@@ -64,11 +64,11 @@ const MappedOutMap = (props: any) => {
 
     const dataItems: INavbarMenuItems = [
         {
-            title: 'Order Summary',
+            title: 'Mapped Out Summary',
             path: `/operation/mapped-out${parentPath}/order-details/${id}/mapped-out-summary`,
         },
         {
-            title: 'Tracking Info',
+            title: 'Mapped Out Map',
             path: `/operation/mapped-out${parentPath}/order-details/${id}/mapped-out-map`,
         },
         {
@@ -116,7 +116,7 @@ const MappedOutMap = (props: any) => {
         return (
             <Grid mdCol='2' lgCol='2' xlCol='2' gap='2' lgGap="2" className="px-0">
                 <div className='mt-1 mb-2 mx-2'>
-                    <MappedOutMapTable dataList={UserData} />
+                    <MappedOutMapTable dataList={UserData}  />
                 </div>
                 <div className="mt-1 mb-2 mx-2">
                     <FromToGMap />

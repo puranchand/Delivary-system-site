@@ -8,6 +8,7 @@ import UserSortTableData from '@/proway/data/UserSortTableData.json';
 import { Grid } from "@/proway/components/Grid";
 import InnerScrollDiv from "@/proway/components/InnerScrollDiv";
 import { OperationBatchTable } from "@/pages/network/user-table/team-crew/blocks/users/OperationBatchTable";
+import { PlanFlashTable } from "@/pages/network/user-table/team-crew/blocks/users/PlanFlashTable";
 
 
 
@@ -27,7 +28,7 @@ const routeConfig: BreadcrumbTypes = [
     },
     {
         title: 'Plans',
-        path: '/operation/plans/flash-route',
+        path: '/operation/plans/batch-route',
         active: true
     },
 ]
@@ -64,19 +65,16 @@ const PlansBatchRoute = () => {
             navRoutes={dataItems}
         >
             <Container>
-                <Grid gap='2' lgGap='2' lgCol='2' xlCol='2'>
+                <PlanFlashTable gotoDetailRoutePrefix="/operation/plans/batch-route" />
+                {/* <Grid gap='2' lgGap='2' lgCol='2' xlCol='2'>
                     <div className="">
-                        {/* <InnerScrollDiv heigth='calc(100vh - 305px)'> */}
                             <OperationBatchTable dataList={table1List} btnTitle="Add" />
-                        {/* </InnerScrollDiv> */}
 
                     </div>
                     <div className="">
-                        {/* <InnerScrollDiv heigth='calc(100vh - 305px)'> */}
                             <OperationBatchTable dataList={table2List} btnTitle="Accept"/>
-                        {/* </InnerScrollDiv> */}
                     </div>
-                </Grid>
+                </Grid> */}
 
             </Container>
         </Operation>

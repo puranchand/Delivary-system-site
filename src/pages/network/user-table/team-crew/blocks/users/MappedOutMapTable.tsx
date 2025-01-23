@@ -10,7 +10,8 @@ import {
     MenuLink,
     MenuSeparator,
     MenuSub,
-    MenuTitle
+    MenuTitle,
+    Drawer
 } from '@/components';
 import { ColumnDef, Column, RowSelectionState } from '@tanstack/react-table';
 import { toast } from 'sonner';
@@ -18,6 +19,9 @@ import { Input } from '@/components/ui/input';
 import UsersData from '@/proway/data/UserSortTableData.json';
 import { useLanguage } from '@/i18n';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { OrderCardTypes, OrderDetailCard } from '@/proway/components/OrderDetailCard';
+import { Textarea } from '@/components/ui/textarea';
+import InnerScrollDiv from '@/proway/components/InnerScrollDiv';
 
 interface ITableData {
     fromAddress: string | undefined;
@@ -40,6 +44,17 @@ interface IColumnFilterProps<TData, TValue> {
     column: Column<TData, TValue>;
 }
 
+const OrderProductType: OrderCardTypes = [
+    { label: 'Operation ID', value: '27-1973-05' },
+    { label: 'Order ID', value: '545-866-888' },
+    { label: 'Collection Required', value: 'Yes' },
+    { label: 'Order Status', value: 'Placed' },
+    { label: 'Courier Zone', value: 'In-City' },
+    { label: 'Date', value: '24-10-2024 14:15:00' },
+    { label: 'Signature Required:', value: 'Yes' },
+    { label: '2FA', value: 'No' },
+];
+
 const MappedOutMapTable = (props: any) => {
     const { dataList } = props
     const { isRTL } = useLanguage();
@@ -56,6 +71,13 @@ const MappedOutMapTable = (props: any) => {
     };
 
     const statusButtonByType: any = (btnName: string) => {
+        if(btnName.toLowerCase() === "in-transit"){
+            return (
+                <button className="btn btn-xs text-sm yellow-btn-tab btn-outline rounded-2xl w-[90px] justify-center">
+                    {btnName}
+                </button>
+            )
+        }
         if (btnName.toLowerCase() === "on the way") {
             return (
                 <button className="btn btn-xs btn-warning btn-outline rounded-2xl w-[90px] justify-center">
@@ -92,9 +114,15 @@ const MappedOutMapTable = (props: any) => {
                     return (
                         <div className="flex items-center gap-0">
                             <div className="flex flex-col gap-0.5">
-                                <Link to="#" className="text-sm font-medium text-gray-900 hover:text-primary-active mb-px">
-                                    {row.original.orderId}
-                                </Link>
+                                <div className="text-sm font-medium mb-px whitespace-nowrap">
+                                    <span className='min-w-12 inline-block'>{row.original.orderId}</span>
+                                    <img
+                                        src={toAbsoluteUrl('/media/app/info-icon.svg')}
+                                        className='w-auto h-3.5 inline-block mx-2 cursor-pointer'
+                                        alt="info-icon"
+                                        onClick={() => toggleDrawer(true, 'Notes')}
+                                    />
+                                </div>
                             </div>
                         </div>
                     );
@@ -192,6 +220,8 @@ const MappedOutMapTable = (props: any) => {
     const [tableList, setTableList] = useState(data);
     const [searchInput, setSearchInput] = useState('');
     const [selectedData, setSelectedData] = useState([]);
+    const [drawerTitle, setDrawerTitle] = useState("");
+    const [open, setOpen] = useState(false);
 
     const handleRowSelection = (state: RowSelectionState) => {
         console.log(state, "state")
@@ -219,6 +249,11 @@ const MappedOutMapTable = (props: any) => {
             val?.orderId?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase())
         ));
         setTableList(updatedlist)
+    }
+
+    const toggleDrawer = (value: boolean, title: string) => {
+        setDrawerTitle(title)
+        setOpen(value)
     }
 
 
@@ -296,6 +331,40 @@ const MappedOutMapTable = (props: any) => {
                 // toolbar={Toolbar()}
                 layout={{ card: true, cellSpacing: 'xs' }}
             />
+            <Drawer anchor={"right"} className="opration-details-drawer" open={open} onClose={() => toggleDrawer(false, '')}>
+                <div className="">
+                    <div className="flex-wrap gap-2 px-0 border-b-0">
+                        <h3 className="card-title font-medium text-2xl my-2 mx-4">
+                            {drawerTitle}
+                        </h3>
+                    </div>
+                    <InnerScrollDiv heigth='calc(100vh - 240px)'>
+                        <div className='mt-4'>
+                            {[1, 2, 3, 4].map((item: any, i: number) => {
+                                return (
+                                    <div key={i} className='border-0 mx-2 px-0 custom-b-shadow rounded-lg mb-3 pt-2 border border-solid'>
+                                        <div className="text-sm text-gray-600 pb-2 px-2 pe-1 w-full">
+                                            {"Lorem Ipsum is simply dummy text of the printing  and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."}
+                                    </div>
+                                        </div>
+                                )
+                            })}
+                        </div>
+                    </InnerScrollDiv>
+                    <div className="flex-wrap gap-2 px-0 border-b-0 mt-2 mx-2 absolute bottom-16 w-full">
+                        <div className="text-sm text-gray-600 pb-2 px-2 pe-1">
+                            {"Message"}
+                        </div>
+                        <div className="px-2">
+                            <Textarea className="bg-slate-200" />
+                        </div>
+                    </div>
+                    <div className="flex justify-between gap-2 px-0 border-b-0 mt-2 px-2 w-full bottom-5 absolute">
+                        <button className="btn btn-sm btn-outline btn-secondary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(false, "")}>Cancel</button>
+                        <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(false, "")}>{drawerTitle}</button>
+                    </div>
+                </div>
+            </Drawer>
         </div>
     );
 };

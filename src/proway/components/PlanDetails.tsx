@@ -73,31 +73,31 @@ const PlanDetails = (props: any) => {
 
     const renderContent = () => {
         return (
-            <div className="flex relative w-full mb-2">
-                <div className='mt-1 mb-2 lg:w-[40%] h-full'>
-                    <div className="flex flex-wrap justify-between gap-2 px-0 border-b-0 mt-2 mb-4 items-center">
-                        <h3 className="card-title font-medium text-2xl">
-                            {"Orders"}
-                        </h3>
-                        <div className="flex  gap-2 px-0 border-b-0  mx-2 bottom-0 relative bg-white">
-                            <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(true, "Include")}>Add</button>
-                            <button className="btn btn-sm btn-outline btn-danger text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => handleRemove()}>{"Remove"}</button>
+            <InnerScrollDiv className="mt-6 mb-4" heigth={`calc(100vh - 220px)`}>
+                <div className="flex relative w-full mb-2">
+                    <div className='mt-1 mb-2 lg:w-[40%] h-full'>
+                        <div className="flex flex-wrap justify-between gap-2 px-0 border-b-0 mt-2 mb-4 items-center">
+                            <h3 className="card-title font-medium text-2xl">
+                                {"Orders"}
+                            </h3>
+                            <div className="flex  gap-2 px-0 border-b-0  mx-2 bottom-0 relative bg-white">
+                                <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(true, "Include")}>Add</button>
+                                <button className="btn btn-sm btn-outline btn-danger text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => handleRemove()}>{"Remove"}</button>
+                            </div>
                         </div>
+                        <DragDrop data={UsersData} />
                     </div>
-                    <DragDrop data={UsersData} />
+                    <div className='mt-1 mb-2 lg:w-[60%] h-full'>
+                        {/* <img src={toAbsoluteUrl('/media/app/map-img.png')} alt="map" className="w-full" /> */}
+                        <FromToGMap height="400px"/>
+                    </div>
                 </div>
-                <div className='mt-1 mb-2 lg:w-[60%] h-full'>
-                    <InnerScrollDiv className="mt-6 mb-4" heigth={`calc(100vh - 260px)`}>
-                        <img src={toAbsoluteUrl('/media/app/map-img.png')} alt="map" className="w-full" />
-                        {/* <FromToGMap /> */}
-                    </InnerScrollDiv>
-                </div>
-            </div>
+            </InnerScrollDiv>
         )
     }
 
     return (
-        <div className="px-4">
+        <div className="px-4 overflow-hidden">
             <div className=''>
                 <Grid className="w-full py-2" xlCol="3" lgCol="3" mdCol="3">
                     <div className="plan-detail-top d-inline-block border-b-0 flex justify-start items-center">
@@ -155,14 +155,14 @@ const PlanDetails = (props: any) => {
                     </div>
                     <div className="flex-wrap gap-2 border-b-0 mt-2 px-4">
                         <div className="flex items-center w-full relative ">
-                            <FormControl sx={{ minWidth: "100%", margin:0 }}>
+                            <FormControl sx={{ minWidth: "100%", margin: 0 }}>
                                 <Select
                                     value={age}
                                     onChange={handleChange}
                                     displayEmpty
                                     inputProps={{ 'aria-label': 'Without label' }}
                                 >
-                                    <TextField className="w-full mb-2 h-[64px]"  sx={{margin: '0 0 10px 0', padding: '4.5px 14px', height: 32}}/>
+                                    <TextField className="w-full mb-2 h-[64px]" sx={{ margin: '0 0 10px 0', padding: '4.5px 14px' }} />
                                     <MenuItem value="" className="mt-2">
                                         <em>None</em>
                                     </MenuItem>

@@ -51,12 +51,12 @@ const MappedOutLogs = (props: any) => {
 
         },
         {
-            title: 'Order Processing',
-            path: `/operation/order-processing${parentPath}`,
+            title: 'Mapped Out',
+            path: `/operation/mapped-out${parentPath}`,
             active: false
         },
         {
-            title: 'Order Details',
+            title: 'Info',
             path: `/operation/mapped-out${parentPath}/order-details/${id}/mapped-out-summary`,
             active: true
         },
@@ -64,11 +64,11 @@ const MappedOutLogs = (props: any) => {
 
     const dataItems: INavbarMenuItems = [
         {
-            title: 'Order Summary',
+            title: 'Mapped Out Summary',
             path: `/operation/mapped-out${parentPath}/order-details/${id}/mapped-out-summary`,
         },
         {
-            title: 'Tracking Info',
+            title: 'Mapped Out Map',
             path: `/operation/mapped-out${parentPath}/order-details/${id}/mapped-out-map`,
         },
         {

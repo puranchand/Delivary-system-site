@@ -43,38 +43,38 @@ const PlanSummary = (props: any) => {
     }
 
     const routeConfig: BreadcrumbTypes = [
-            {
-                title: 'Operation',
-                path: '/operation/order-processing/flash-route',
-                active: false,
-    
-            },
-            {
-                title: 'Plans',
-                path: `/operation/plans${parentPath}`,
-                active: false
-            },
-            {
-                title: 'Info',
-                path: `/operation/plans${parentPath}/order-details/${id}/plans-summary`,
-                active: true
-            },
-        ]
-    
-        const dataItems: INavbarMenuItems = [
-            {
-                title: 'Plan Summary',
-                path: `/operation/plans${parentPath}/order-details/${id}/plans-summary`,
-            },
-            {
-                title: 'Plan Map',
-                path: `/operation/plans${parentPath}/order-details/${id}/plans-map`,
-            },
-            {
-                title: 'Logs',
-                path: `/operation/plans${parentPath}/order-details/${id}/logs`,
-            },
-        ];
+        {
+            title: 'Operation',
+            path: '/operation/order-processing/flash-route',
+            active: false,
+
+        },
+        {
+            title: 'Plans',
+            path: `/operation/plans${parentPath}`,
+            active: false
+        },
+        {
+            title: 'Info',
+            path: `/operation/plans${parentPath}/order-details/${id}/plans-summary`,
+            active: true
+        },
+    ]
+
+    const dataItems: INavbarMenuItems = [
+        {
+            title: 'Plan Summary',
+            path: `/operation/plans${parentPath}/order-details/${id}/plans-summary`,
+        },
+        {
+            title: 'Plan Map',
+            path: `/operation/plans${parentPath}/order-details/${id}/plans-map`,
+        },
+        {
+            title: 'Logs',
+            path: `/operation/plans${parentPath}/order-details/${id}/logs`,
+        },
+    ];
 
     const trackingInfo: any = [
         {
@@ -164,7 +164,7 @@ const PlanSummary = (props: any) => {
                 <div className='mt-1 mb-2 mx-2'>
                     <div className="flex-wrap gap-2 px-0 border-b-0">
                         <h3 className="card-title font-medium text-2xl">
-                            {"Mapped Out Info"}
+                            {"Plan Out"}
                         </h3>
                     </div>
                     <OrderDetailCard
@@ -180,7 +180,7 @@ const PlanSummary = (props: any) => {
                             detailList={senderInfo}
                         />
                     </div> */}
-                    
+
                     {/* <div className="flex-wrap gap-2 px-0 border-b-0">
                         <h3 className="card-title font-medium text-2xl">
                             {"Commodities​"}
@@ -215,7 +215,7 @@ const PlanSummary = (props: any) => {
 
     return (
         <OrderDetailWrapper
-            // pageTitle={"Order Info"}
+            // pageTitle={"Plan Info"}
             // scoundTitle={"Customer Details​"}
             totalCount={25}
             breadcrumbRoutes={routeConfig}

@@ -21,7 +21,7 @@ const routeConfig: BreadcrumbTypes = [
     },
     {
         title: 'shipments',
-        path: '/operation/shipments/flash-route',
+        path: '/operation/shipments/domestic',
         active: true
     },
 ]

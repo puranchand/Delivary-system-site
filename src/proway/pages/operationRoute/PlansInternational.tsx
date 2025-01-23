@@ -1,7 +1,9 @@
-import { BreadcrumbTypes, Container } from "@/components";
+import { NetworkUserTableTeamCrewPage } from "@/pages/network/user-table/team-crew";
+import React from "react";
 import Operation from "../Operation";
-import { NetworkUserTableTeamCrewPage } from "@/pages/network";
+import { BreadcrumbTypes, Container } from "@/components";
 import { OperationTable } from "@/pages/network/user-table/team-crew/blocks/users/OperationTable";
+import { PlanFlashTable } from "@/pages/network/user-table/team-crew/blocks/users/PlanFlashTable";
 
 
 interface INavbarMenuItem {
@@ -20,7 +22,7 @@ const routeConfig: BreadcrumbTypes = [
     },
     {
         title: 'Plans',
-        path: '/operation/plans/flash-route',
+        path: '/operation/plans/international',
         active: true
     },
 ]
@@ -47,13 +49,13 @@ const dataItems: INavbarMenuItems = [
 const PlansInternational = () => {
     return (
         <Operation
-            pageTitle={"Plans"}
-            totalCount={25}
-            breadcrumbRoutes={routeConfig}
+            pageTitle={"Plans"} 
+            totalCount={25} 
+            breadcrumbRoutes={routeConfig} 
             navRoutes={dataItems}
         >
-             <Container>
-                <OperationTable gotoDetailRoutePrefix="/operation/plans/flash-route" />
+            <Container>
+                <PlanFlashTable gotoDetailRoutePrefix="/operation/plans/international" />
             </Container>
         </Operation>
     )

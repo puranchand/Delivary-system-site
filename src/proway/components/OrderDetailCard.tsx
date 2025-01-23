@@ -21,10 +21,7 @@ const OrderDetailCard = (props: any) => {
     return (
       <tr key={index}>
         <td className="text-sm text-gray-600 pb-1 pe-1">{table.label}</td>
-        <td
-          className="text-sm text-gray-900 pb-1 text-right"
-          dangerouslySetInnerHTML={{ __html: table.value }}
-        />
+        <td className="text-sm text-gray-600 pb-1 text-right">{table.value}</td>
       </tr>
     );
   };

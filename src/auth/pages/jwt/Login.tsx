@@ -33,7 +33,7 @@ const initialValues = {
 
 const Login = () => {
   const [token, setToken] = useState();
-  const [reCaptchaLoaded, setReCaptchaLoaded] = useState(true);
+  const [isVerified, setIsVerified] = useState(false);
 
   const [loading, setLoading] = useState(false);
   const { login } = useAuthContext();
@@ -72,7 +72,9 @@ const Login = () => {
     console.log(value, "909009")
     if(value){
       setToken(value)
-      setReCaptchaLoaded(true)
+      setIsVerified(true); // Captcha solved successfully
+    }else{
+      setIsVerified(false); // Captcha failed or reset
     }
   }
 
@@ -242,7 +244,7 @@ const Login = () => {
             type="submit"
             className="btn btn-primary flex justify-center"
             // disabled={true}
-            disabled={(loading || formik.isSubmitting)}
+            disabled={!isVerified || loading || formik.isSubmitting}
             // onClick={handleSubmit}
           >
             {loading ? 'Please wait...' : 'Sign In'}

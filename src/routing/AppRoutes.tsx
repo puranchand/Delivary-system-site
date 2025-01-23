@@ -38,7 +38,6 @@ import MappedOutInternatinal from '@/proway/pages/operationRoute/MappedOutIntern
 import PlansFlashRoute from '@/proway/pages/operationRoute/PlansFlashRoute';
 import PlansBatchRoute from '@/proway/pages/operationRoute/PlansBatchRoute';
 import PlansDomestic from '@/proway/pages/operationRoute/PlansDomestic';
-import PlansInternational from '@/proway/pages/operationRoute/PlansInternational';
 import ShipmentsFlash from '@/proway/pages/operationRoute/ShipmentsFlash';
 import ShipmentsBatch from '@/proway/pages/operationRoute/ShipmentsBatch';
 import ShipmentsDomestic from '@/proway/pages/operationRoute/ShipmentsDomestic';
@@ -52,6 +51,31 @@ import MappedOutLogs from '@/proway/pages/OperationComponent/MappedOutLogs';
 import PlanSummary from '@/proway/pages/OperationComponent/PlanSummary';
 import PlanMap from '@/proway/pages/OperationComponent/PlanMap';
 import PlanLogs from '@/proway/pages/OperationComponent/PlanLogs';
+import PlanBatchSummary from '@/proway/pages/OperationComponent/PlanBatchSummary';
+import PlanBatchMap from '@/proway/pages/OperationComponent/PlanBatchMap';
+import PlanBatchLogs from '@/proway/pages/OperationComponent/PlanBatchLogs';
+import MappedoutBatchSummary from '@/proway/pages/OperationComponent/MappedoutBatchSummary';
+import MappedOutBatchMap from '@/proway/pages/OperationComponent/MappedOutBatchMap';
+import MappedOutBatchLogs from '@/proway/pages/OperationComponent/MappedOutBatchLogs';
+import DomesticOrderDetail from '@/proway/pages/OperationComponent/DomesticOrderDetail';
+import DomesticTrackingInfo from '@/proway/pages/OperationComponent/DomesticTrackingInfo';
+import DomesticOrderLogs from '@/proway/pages/OperationComponent/DomesticOrderLogs';
+import PlanDomesticSummary from '@/proway/pages/OperationComponent/PlanDomesticSummary';
+import PlanDomesticMap from '@/proway/pages/OperationComponent/PlanDomesticMap';
+import PlanDomesticLogs from '@/proway/pages/OperationComponent/PlanDomesticLogs';
+import MappedoutDomesticSummary from '@/proway/pages/OperationComponent/MappedoutDomesticSummary';
+import MappedOutDomesticMap from '@/proway/pages/OperationComponent/MappedOutDomesticMap';
+import MappedOutDomesticLogs from '@/proway/pages/OperationComponent/MappedOutDomesticLogs';
+import InternationalOrderDetail from '@/proway/pages/OperationComponent/InternationalOrderDetail';
+import InternationalTrackingInfo from '@/proway/pages/OperationComponent/InternationalTrackingInfo';
+import InternationalOrderLogs from '@/proway/pages/OperationComponent/InternationalOrderLogs';
+import PlanInternationalSummary from '@/proway/pages/OperationComponent/PlanInternationalSummary';
+import PlanInternationalMap from '@/proway/pages/OperationComponent/PlanInternationalMap';
+import PlanInternationalLogs from '@/proway/pages/OperationComponent/PlanInternationalLogs';
+import PlansInternational from '@/proway/pages/operationRoute/PlansInternational';
+import MappedOutInternationalSummary from '@/proway/pages/OperationComponent/MappedOutInternationalSummary';
+import MappedOutInternationalMap from '@/proway/pages/OperationComponent/MappedOutInternationalMap';
+import MappedOutInternationalLogs from '@/proway/pages/OperationComponent/MappedOutInternationalLogs';
 
 const AppRoutes = (): ReactElement => {
   return (
@@ -77,38 +101,63 @@ const AppRoutes = (): ReactElement => {
           <Route path="/operation/order-processing/batch-route/order-details/:id/logs" element={<BatchOrderLogs />} />
 
           <Route path="/operation/order-processing/domestic" element={<Domestic />} />
+          <Route path="/operation/order-processing/domestic/order-details/:id/order-summary" element={<DomesticOrderDetail />} />
+          <Route path="/operation/order-processing/domestic/order-details/:id/tracking-info" element={<DomesticTrackingInfo />} />
+          <Route path="/operation/order-processing/domestic/order-details/:id/logs" element={<DomesticOrderLogs />} />
+
           <Route path="/operation/order-processing/international" element={<International />} />
+          <Route path="/operation/order-processing/international/order-details/:id/order-summary" element={<InternationalOrderDetail />} />
+          <Route path="/operation/order-processing/international/order-details/:id/tracking-info" element={<InternationalTrackingInfo />} />
+          <Route path="/operation/order-processing/international/order-details/:id/logs" element={<InternationalOrderLogs />} />
 
           <Route path="/operation/plotting" element={<OperationPlotting />} />
           <Route path="/operation/plotting/flash-route" element={<OperationPlotting />} />
-          {/* <Route path="/operation/plotting/order-details/:id" element={<OperationOrderDetail />} />
-          <Route path="/operation/plotting/order-details/:id/order-summary" element={<OperationOrderDetail />} />
-          <Route path="/operation/plotting/order-details/:id/tracking-info" element={<OperationTrackingInfo />} />
-          <Route path="/operation/plotting/order-details/:id/logs" element={<OperationOrderLogs />} /> */}
           <Route path="/operation/plotting/batch-route" element={<PlottingBatch />} />
           <Route path="/operation/plotting/domestic" element={<PlottingDomestic />} />
           <Route path="/operation/plotting/international" element={<PlottingInternational />} />
 
           <Route path="/operation/plans" element={<OperationPlans />} />
           <Route path="/operation/plans/flash-route" element={<PlansFlashRoute />} />
-
           <Route path="/operation/plans/flash-route/order-details/:id/plans-summary" element={<PlanSummary />} />
           <Route path="/operation/plans/flash-route/order-details/:id/plans-map" element={<PlanMap />} />
           <Route path="/operation/plans/flash-route/order-details/:id/logs" element={<PlanLogs />} />
 
           <Route path="/operation/plans/batch-route" element={<PlansBatchRoute />} />
+          <Route path="/operation/plans/batch-route/order-details/:id/plans-summary" element={<PlanBatchSummary />} />
+          <Route path="/operation/plans/batch-route/order-details/:id/plans-map" element={<PlanBatchMap />} />
+          <Route path="/operation/plans/batch-route/order-details/:id/logs" element={<PlanBatchLogs />} />
+
           <Route path="/operation/plans/domestic" element={<PlansDomestic />} />
+          <Route path="/operation/plans/domestic/order-details/:id/plans-summary" element={<PlanDomesticSummary />} />
+          <Route path="/operation/plans/domestic/order-details/:id/plans-map" element={<PlanDomesticMap />} />
+          <Route path="/operation/plans/domestic/order-details/:id/logs" element={<PlanDomesticLogs />} />
+
           <Route path="/operation/plans/international" element={<PlansInternational />} />
+          <Route path="/operation/plans/international/order-details/:id/plans-summary" element={<PlanInternationalSummary />} />
+          <Route path="/operation/plans/international/order-details/:id/plans-map" element={<PlanInternationalMap />} />
+          <Route path="/operation/plans/international/order-details/:id/logs" element={<PlanInternationalLogs />} />
 
           <Route path="/operation/mapped-out" element={<OperationMappedOut />} />
           <Route path="/operation/mapped-out/flash-route" element={<MappedOutFlash />} />
-
           <Route path="/operation/mapped-out/flash-route/order-details/:id/mapped-out-summary" element={<MappedoutSummary />} />
           <Route path="/operation/mapped-out/flash-route/order-details/:id/mapped-out-map" element={<MappedOutMap />} />
           <Route path="/operation/mapped-out/flash-route/order-details/:id/logs" element={<MappedOutLogs />} />
+
           <Route path="/operation/mapped-out/batch-route" element={<MappedOutBatch />} />
+          <Route path="/operation/mapped-out/batch-route/order-details/:id/mapped-out-summary" element={<MappedoutBatchSummary />} />
+          <Route path="/operation/mapped-out/batch-route/order-details/:id/mapped-out-map" element={<MappedOutBatchMap />} />
+          <Route path="/operation/mapped-out/batch-route/order-details/:id/logs" element={<MappedOutBatchLogs />} />
+
           <Route path="/operation/mapped-out/domestic" element={<MappedOutDomestic />} />
+          <Route path="/operation/mapped-out/domestic/order-details/:id/mapped-out-summary" element={<MappedoutDomesticSummary />} />
+          <Route path="/operation/mapped-out/domestic/order-details/:id/mapped-out-map" element={<MappedOutDomesticMap />} />
+          <Route path="/operation/mapped-out/domestic/order-details/:id/logs" element={<MappedOutDomesticLogs />} />
+
           <Route path="/operation/mapped-out/international" element={<MappedOutInternatinal />} />
+          <Route path="/operation/mapped-out/international/order-details/:id/mapped-out-summary" element={<MappedOutInternationalSummary />} />
+          <Route path="/operation/mapped-out/international/order-details/:id/mapped-out-map" element={<MappedOutInternationalMap />} />
+          <Route path="/operation/mapped-out/international/order-details/:id/logs" element={<MappedOutInternationalLogs />} />
+          {/* pending mapped-out/international */}
 
           <Route path="/operation/shipments" element={<OperationShipments />} />
           <Route path="/operation/shipments/flash-route" element={<ShipmentsFlash />} />
@@ -116,7 +165,6 @@ const AppRoutes = (): ReactElement => {
           <Route path="/operation/shipments/domestic" element={<ShipmentsDomestic />} />
           <Route path="/operation/shipments/international" element={<ShipmentsInternational />} />
 
-          
           <Route path="/drivers" element={<Dashboard />} />
           <Route path="/vehicles" element={<Dashboard />} />
           <Route path="/customers" element={<Dashboard />} />

@@ -50,12 +50,12 @@ const MappedoutSummary = (props: any) => {
 
         },
         {
-            title: 'Order Processing',
-            path: `/operation/order-processing${parentPath}`,
+            title: 'Mapped Out',
+            path: `/operation/mapped-out${parentPath}`,
             active: false
         },
         {
-            title: 'Order Details',
+            title: 'Info',
             path: `/operation/mapped-out${parentPath}/order-details/${id}/mapped-out-summary`,
             active: true
         },
@@ -63,11 +63,11 @@ const MappedoutSummary = (props: any) => {
 
     const dataItems: INavbarMenuItems = [
         {
-            title: 'Order Summary',
+            title: 'Mapped Out Summary',
             path: `/operation/mapped-out${parentPath}/order-details/${id}/mapped-out-summary`,
         },
         {
-            title: 'Tracking Info',
+            title: 'Mapped Out Map',
             path: `/operation/mapped-out${parentPath}/order-details/${id}/mapped-out-map`,
         },
         {
@@ -184,7 +184,7 @@ const MappedoutSummary = (props: any) => {
                             detailList={senderInfo}
                         />
                     </div>
-                    
+
                     {/* <div className="flex-wrap gap-2 px-0 border-b-0">
                         <h3 className="card-title font-medium text-2xl">
                             {"Commodities​"}
@@ -213,10 +213,10 @@ const MappedoutSummary = (props: any) => {
             <div className="btn-right-tabs">
                 <div className="flex flex-wrap gap-1 mt-1">
                     <Select defaultValue="">
-                        <SelectTrigger className="w-40" size="sm">
+                        <SelectTrigger className="w-44" size="sm">
                             <SelectValue placeholder="Select Action" />
                         </SelectTrigger>
-                        <SelectContent className="w-40">
+                        <SelectContent className="w-44">
                             <SelectItem value="Complete Plan" className='text-left m-0'>
                                 Journey Assigned
                             </SelectItem>

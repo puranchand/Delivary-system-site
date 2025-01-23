@@ -162,6 +162,11 @@
 }
 
 @media only screen and (max-width: 1180px) {
+    
+    .container-fixed {
+        max-width: 100% !important;
+    }
+
     .product-image-slider-modal {
         max-width: 980px;
         width: 100%;

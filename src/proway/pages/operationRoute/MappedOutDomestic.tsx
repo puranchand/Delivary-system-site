@@ -1,10 +1,11 @@
-import { NetworkUserTableTeamCrewPage } from "@/pages/network/user-table/team-crew";
 import React, { useState } from "react";
 import Operation from "../Operation";
-import { NetworkSaasUsersPage } from "@/pages/network";
+import { Container } from "@/components/container";
 import { BreadcrumbTypes } from "@/components";
-import UsersData from '@/proway/data/UserTableData.json';
-import UserSortTableData from '@/proway/data/UserSortTableData.json';
+import UserTableData from '@/proway/data/UserMappedOutFlashData.json';
+import { MappedOutFlashTable } from "@/pages/network/user-table/team-crew/blocks/users/MappedOutFlashTable";
+
+
 
 interface INavbarMenuItem {
     title: string;
@@ -45,10 +46,9 @@ const dataItems: INavbarMenuItems = [
         path: '/operation/mapped-out/international',
     },
 ];
+
 const MappedOutDomestic = () => {
-    const tableData = UsersData
-    const [table1List, setTable1List] = useState([...UsersData]);
-    const [table2List, setTable2List] = useState([...UserSortTableData]);
+    const tableData = UserTableData
 
     return (
         <Operation
@@ -57,7 +57,9 @@ const MappedOutDomestic = () => {
             breadcrumbRoutes={routeConfig}
             navRoutes={dataItems}
         >
-            <NetworkSaasUsersPage />
+            <Container>
+                <MappedOutFlashTable UsersData={tableData} gotoDetailRoutePrefix="/operation/mapped-out/domestic" />
+            </Container>
         </Operation>
     )
 }

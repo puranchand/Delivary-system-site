@@ -3,6 +3,7 @@ import React from "react";
 import Operation from "../Operation";
 import { BreadcrumbTypes, Container } from "@/components";
 import { OperationTable } from "@/pages/network/user-table/team-crew/blocks/users/OperationTable";
+import { PlanFlashTable } from "@/pages/network/user-table/team-crew/blocks/users/PlanFlashTable";
 
 
 interface INavbarMenuItem {
@@ -21,7 +22,7 @@ const routeConfig: BreadcrumbTypes = [
     },
     {
         title: 'Plans',
-        path: '/operation/plans/flash-route',
+        path: '/operation/plans/domestic',
         active: true
     },
 ]
@@ -54,7 +55,7 @@ const PlansDomestic = () => {
             navRoutes={dataItems}
         >
             <Container>
-                <OperationTable gotoDetailRoutePrefix="/operation/plans/flash-route" />
+                <PlanFlashTable gotoDetailRoutePrefix="/operation/plans/domestic" />
             </Container>
         </Operation>
     )

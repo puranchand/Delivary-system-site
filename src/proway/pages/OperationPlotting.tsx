@@ -10,6 +10,7 @@ import { OperationBatchTable } from "@/pages/network/user-table/team-crew/blocks
 import { OrderCardTypes, OrderDetailCard } from "../components/OrderDetailCard";
 import { Textarea } from "@/components/ui/textarea";
 import PlanDetails from "../components/PlanDetails";
+import { toAbsoluteUrl } from "@/utils";
 
 
 interface INavbarMenuItem {
@@ -91,9 +92,21 @@ const OperationPlotting = () => {
             breadcrumbRoutes={routeConfig}
             navRoutes={dataItems}
             navRoutesRightButtons={
-                <div>
+                <div className="flex justify-center items-center" style={{position: "relative", bottom: '6px'}}>
+                     <button
+                        className={`btn btn-sm btn-light btn-primary justify-center mr-2 min-h-[50px] inline-block opacity-50 `}
+                        // onClick={() => handPlanData(true)}
+                    >
+                        <img src={toAbsoluteUrl("/media/colored-icon/scooter.svg")} />
+                    </button>
                     <button
-                        className={`btn btn-sm btn-outline btn-primary justify-center min-w-[100px]`}
+                        className={`btn btn-sm btn-light btn-primary justify-center min-h-[50px] inline-block	mr-2`}
+                        // onClick={() => handPlanData(true)}
+                    >
+                        <img src={toAbsoluteUrl("/media/colored-icon/suv-car.svg")} />
+                    </button>
+                    <button
+                        className={`btn btn-sm btn-outline btn-primary justify-center min-w-[100px] inline-block `}
                         onClick={() => handPlanData(true)}
                     >
                         {"Plan"}
@@ -106,10 +119,7 @@ const OperationPlotting = () => {
             <Container>
                 <Grid gap='2' lgGap='2' lgCol='2' xlCol='2'>
                     <div className="">
-                        {/* <InnerScrollDiv heigth='calc(100vh - 305px)'> */}
                         <OperationBatchTable dataList={table1List} btnTitle="Add" />
-                        {/* </InnerScrollDiv> */}
-
                     </div>
                     <div className="">
                         {/* <InnerScrollDiv heigth='calc(100vh - 305px)'> */}

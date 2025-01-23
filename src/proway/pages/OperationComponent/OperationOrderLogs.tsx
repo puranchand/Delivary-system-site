@@ -56,7 +56,7 @@ const OperationOrderLogs = (props: any) => {
             active: false
         },
         {
-            title: 'Order Details',
+            title: 'Order Detail',
             path: `/operation/order-processing${parentPath}/order-details/${id}/order-summary`,
             active: true
         },
