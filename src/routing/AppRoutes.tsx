@@ -54,7 +54,7 @@ import PlanLogs from '@/proway/pages/OperationComponent/PlanLogs';
 import PlanBatchSummary from '@/proway/pages/OperationComponent/PlanBatchSummary';
 import PlanBatchMap from '@/proway/pages/OperationComponent/PlanBatchMap';
 import PlanBatchLogs from '@/proway/pages/OperationComponent/PlanBatchLogs';
-import MappedoutBatchSummary from '@/proway/pages/OperationComponent/MappedoutBatchSummary';
+import MappedOutBatchSummary from '@/proway/pages/OperationComponent/MappedOutBatchSummary';
 import MappedOutBatchMap from '@/proway/pages/OperationComponent/MappedOutBatchMap';
 import MappedOutBatchLogs from '@/proway/pages/OperationComponent/MappedOutBatchLogs';
 import DomesticOrderDetail from '@/proway/pages/OperationComponent/DomesticOrderDetail';
@@ -144,7 +144,7 @@ const AppRoutes = (): ReactElement => {
           <Route path="/operation/mapped-out/flash-route/order-details/:id/logs" element={<MappedOutLogs />} />
 
           <Route path="/operation/mapped-out/batch-route" element={<MappedOutBatch />} />
-          <Route path="/operation/mapped-out/batch-route/order-details/:id/mapped-out-summary" element={<MappedoutBatchSummary />} />
+          <Route path="/operation/mapped-out/batch-route/order-details/:id/mapped-out-summary" element={<MappedOutBatchSummary />} />
           <Route path="/operation/mapped-out/batch-route/order-details/:id/mapped-out-map" element={<MappedOutBatchMap />} />
           <Route path="/operation/mapped-out/batch-route/order-details/:id/logs" element={<MappedOutBatchLogs />} />
 
