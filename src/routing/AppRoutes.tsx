@@ -76,6 +76,29 @@ import PlansInternational from '@/proway/pages/operationRoute/PlansInternational
 import MappedOutInternationalSummary from '@/proway/pages/OperationComponent/MappedOutInternationalSummary';
 import MappedOutInternationalMap from '@/proway/pages/OperationComponent/MappedOutInternationalMap';
 import MappedOutInternationalLogs from '@/proway/pages/OperationComponent/MappedOutInternationalLogs';
+import ShipmentsPreShipment from '@/proway/pages/ShipmentsPreShipment';
+import ShipmentsInTransit from '@/proway/pages/ShipmentsInTransit';
+import ShipmentsDelivery from '@/proway/pages/ShipmentsDelivery';
+import ShipmentsPostDelivery from '@/proway/pages/ShipmentsPostDelivery';
+import ShipmentsRecords from '@/proway/pages/ShipmentsRecords';
+import PreShipmentOrderHistory from '@/proway/pages/ShipmentComponent/PreShipmentOrderHistory';
+import PreShipmentLogs from '@/proway/pages/ShipmentComponent/PreShipmentLogs';
+import PreShipmentOrderSummary from '@/proway/pages/ShipmentComponent/PreShipmentOrderSummary';
+import ShipmentInTransitOrderSummary from '@/proway/pages/ShipmentComponent/ShipmentInTransitOrderSummary';
+import ShipmentInTransitOrderHistory from '@/proway/pages/ShipmentComponent/ShipmentInTransitOrderHistory';
+import ShipmentInTransitLogs from '@/proway/pages/ShipmentComponent/ShipmentInTransitLogs';
+import ShipmentDeliveryOrderSummary from '@/proway/pages/ShipmentComponent/ShipmentDeliveryOrderSummary';
+import ShipmentDeliveryOrderHistory from '@/proway/pages/ShipmentComponent/ShipmentDeliveryOrderHistory';
+import ShipmentDeliveryLogs from '@/proway/pages/ShipmentComponent/ShipmentDeliveryLogs';
+import ShipmentPostDeliveryOrderSummary from '@/proway/pages/ShipmentComponent/ShipmentPostDeliveryOrderSummary';
+import ShipmentPostDeliveryOrderHistory from '@/proway/pages/ShipmentComponent/ShipmentPostDeliveryOrderHistory';
+import ShipmentPostDeliveryLogs from '@/proway/pages/ShipmentComponent/ShipmentPostDeliveryLogs';
+import ShipmentRecordsOrderSummary from '@/proway/pages/ShipmentComponent/ShipmentRecordsOrderSummary';
+import ShipmentRecordsHistory from '@/proway/pages/ShipmentComponent/ShipmentRecordsHistory';
+import ShipmentRecordsLogs from '@/proway/pages/ShipmentComponent/ShipmentRecordsLogs';
+import Vehicles from '@/proway/pages/Vehicles';
+import Customers from '@/proway/pages/Customers';
+import CustomerList from '@/proway/pages/CustomerList';
 
 const AppRoutes = (): ReactElement => {
   return (
@@ -165,9 +188,37 @@ const AppRoutes = (): ReactElement => {
           <Route path="/operation/shipments/domestic" element={<ShipmentsDomestic />} />
           <Route path="/operation/shipments/international" element={<ShipmentsInternational />} />
 
+          {/* <Route path="/shipments" element={<OperationShipments />} /> */}
+          <Route path="/shipments/pre-shipment" element={<ShipmentsPreShipment />} />
+          <Route path="/shipments/pre-shipment/order-details/:id/order-summary" element={<PreShipmentOrderSummary />} />
+          <Route path="/shipments/pre-shipment/order-details/:id/order-history" element={<PreShipmentOrderHistory />} />
+          <Route path="/shipments/pre-shipment/order-details/:id/logs" element={<PreShipmentLogs />} />
+
+          <Route path="/shipments/in-transit" element={<ShipmentsInTransit />} />
+          <Route path="/shipments/in-transit/order-details/:id/order-summary" element={<ShipmentInTransitOrderSummary />} />
+          <Route path="/shipments/in-transit/order-details/:id/order-history" element={<ShipmentInTransitOrderHistory />} />
+          <Route path="/shipments/in-transit/order-details/:id/logs" element={<ShipmentInTransitLogs />} />
+
+          <Route path="/shipments/delivery" element={<ShipmentsDelivery />} />
+          <Route path="/shipments/delivery/order-details/:id/order-summary" element={<ShipmentDeliveryOrderSummary />} />
+          <Route path="/shipments/delivery/order-details/:id/order-history" element={<ShipmentDeliveryOrderHistory />} />
+          <Route path="/shipments/delivery/order-details/:id/logs" element={<ShipmentDeliveryLogs />} />
+
+          <Route path="/shipments/post-delivery" element={<ShipmentsPostDelivery />} />
+          <Route path="/shipments/post-delivery/order-details/:id/order-summary" element={<ShipmentPostDeliveryOrderSummary />} />
+          <Route path="/shipments/post-delivery/order-details/:id/order-history" element={<ShipmentPostDeliveryOrderHistory />} />
+          <Route path="/shipments/post-delivery/order-details/:id/logs" element={<ShipmentPostDeliveryLogs />} />
+
+          <Route path="/shipments/records" element={<ShipmentsRecords />} />
+          <Route path="/shipments/records/order-details/:id/order-summary" element={<ShipmentRecordsOrderSummary />} />
+          <Route path="/shipments/records/order-details/:id/order-history" element={<ShipmentRecordsHistory />} />
+          <Route path="/shipments/records/order-details/:id/logs" element={<ShipmentRecordsLogs />} />
+
           <Route path="/drivers" element={<Dashboard />} />
-          <Route path="/vehicles" element={<Dashboard />} />
-          <Route path="/customers" element={<Dashboard />} />
+          <Route path="/vehicles" element={<Vehicles />} />
+          <Route path="/customers" element={<Customers />} />
+          {/* <Route path="/customers/customer-list" element={<CustomerList />} /> */}
+
           <Route path="/shipment" element={<Dashboard />} />
           <Route path="/settings" element={<Demo1DarkSidebarPage />} />
           <Route path="/" element={<ProfileDefaultPage />} />

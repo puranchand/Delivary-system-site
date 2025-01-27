@@ -1,0 +1,154 @@
+/* eslint-disable prettier/prettier */
+import React, { Fragment, useEffect, useState } from 'react'
+// import OperationHeader from '../components/OperationHeader';
+// import { NetworkUserTableTeamCrewPage } from '@/pages/network/user-table/team-crew/NetworkUserTableTeamCrewPage';
+// import clsx from 'clsx';
+import {
+    // Outlet, Route, Routes, useLocation, 
+    useNavigate
+} from 'react-router';
+
+import { Container, KeenIcon } from '@/components';
+import { BreadcrumbTypes } from '@/components/menu';
+// import { useMenus } from '@/providers';
+// import { NavbarMenu } from '@/layouts/demo5';
+import { Navbar } from '../components/OperationNav';
+import OperationWrapper from '../components/OperationWrapper';
+import CustomBreadCrumbs from '../components/CustomBreadCrumbs';
+// import { PageMenu, ProfileTeamsPage } from '@/pages/public-profile';
+// import { NavbarActions, NavbarDropdown } from '@/partials/navbar';
+// import OperationPlans from './OperationPlans';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select';
+import { useResponsive } from '@/hooks';
+import CustomersWrapper from '../components/CustomersWrapper';
+
+interface INavbarMenuItem {
+    title: string;
+    path: string;
+}
+
+interface INavbarMenuItems extends Array<INavbarMenuItem> { }
+
+const routeConfig: BreadcrumbTypes = [
+    {
+        title: 'Customers',
+        path: '/customers/customer-list',
+        active: false,
+    },
+    {
+        title: 'Customer List',
+        path: '/customers/customer-list',
+        active: true
+    },
+]
+
+const dataItems: INavbarMenuItems = [
+    {
+        title: 'Flash Route',
+        path: '/operation/order-processing/flash-route',
+    },
+    {
+        title: 'Batch Route',
+        path: '/operation/order-processing/batch-route',
+    },
+    {
+        title: 'Domestic',
+        path: '/operation/order-processing/domestic',
+    },
+    {
+        title: 'International',
+        path: '/operation/order-processing/international',
+    },
+];
+
+
+const Customers = (props: any) => {
+    const { pageTitle = "Customer List", totalCount = 0, breadcrumbRoutes = [...routeConfig], navRoutes, navRoutesRightButtons } = props;
+    // const navigate = useNavigate();
+
+    const [showFilter, setShowFilter] = useState(false);
+
+    const toggleDisplayFilters = () => {
+        setShowFilter(!showFilter)
+    }
+
+    const renderfilterTab = () => {
+        return (
+            <div className='card card-header gap-2 border-b-0 px-5 items-start custom-b-shadow'>
+                <div className={"flex flex-wrap gap-2 lg:gap-5 opder-processing-opt"}>
+                    <div className="flex flex-wrap gap-2.5">
+                        <Select defaultValue="">
+                            <SelectTrigger className="w-60" size="sm">
+                                <SelectValue placeholder="City" />
+                            </SelectTrigger>
+                            <SelectContent className="w-60">
+                                <SelectItem value="CHD">CHD</SelectItem>
+                                <SelectItem value="disabled">MOHALI</SelectItem>
+                            </SelectContent>
+                        </Select>
+
+                        <Select defaultValue="">
+                            <SelectTrigger className="w-60" size="sm">
+                                <SelectValue placeholder="Area" />
+                            </SelectTrigger>
+                            <SelectContent className="w-60">
+                                <SelectItem value="CHD">CHD</SelectItem>
+                                <SelectItem value="DELHI">DELHI</SelectItem>
+                            </SelectContent>
+                        </Select>
+
+                        <Select defaultValue="Collection Required">
+                            <SelectTrigger className="w-60" size="sm">
+                                <SelectValue placeholder="Select Collection Type" />
+                            </SelectTrigger>
+                            <SelectContent className="w-60">
+                                <SelectItem value="Collection Required">Collection Required</SelectItem>
+                                <SelectItem value="Collection Not Required">Collection Not Required</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
+                </div>
+                <div className="flex flex-wrap gap-2.5 mt-4 w-full justify-end">
+                    <button className="btn btn-sm btn-outline btn-light" onClick={toggleDisplayFilters}>
+                        Clear
+                    </button>
+                    <button className="btn btn-sm btn-outline btn-primary" onClick={toggleDisplayFilters}>
+                        Search
+                    </button>
+                </div>
+            </div>
+        )
+    }
+
+    return (
+        <CustomersWrapper>
+            <div className='px-0'>
+                <Container>
+                    <div className='px-0'>
+                        <CustomBreadCrumbs data={breadcrumbRoutes} />
+                    </div>
+                    <div className='mt-4 mb-2'>
+                        <div className="card-header pt-0 flex-wrap gap-2 px-0 border-b-0">
+                            <h3 className="card-title font-medium text-2xl leading-4">
+                                {pageTitle}
+                                <p className='text-sm'>Total: {totalCount}</p>
+                            </h3>
+                        </div>
+                    </div>
+                   
+                </Container>
+                <>
+                    {props.children}
+                </>
+            </div>
+        </CustomersWrapper>
+    )
+}
+
+export default Customers;

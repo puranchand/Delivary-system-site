@@ -6,15 +6,15 @@ import 'react-slideshow-image/dist/styles.css'
 
 const fadeImages = [
   {
-    url: 'https://images.unsplash.com/photo-1509721434272-b79147e0e708?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1500&q=80',
+    url: 'https://m.media-amazon.com/images/I/61OVom47r7L.jpg',
     caption: 'First Slide'
   },
   {
-    url: 'https://images.unsplash.com/photo-1506710507565-203b9f24669b?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1536&q=80',
+    url: 'https://www.pacfo.com/wp-content/uploads/2021/03/Amazon-Branded-Corrugated-Box-NC31-A-3.webp',
     caption: 'Second Slide'
   },
   {
-    url: 'https://images.unsplash.com/photo-1536987333706-fc9adfb10d91?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1500&q=80',
+    url: 'https://5.imimg.com/data5/SELLER/Default/2023/9/346210278/FY/FE/NY/182596027/61pcp-wqnul-ac-uf1000-1000-ql80.jpg',
     caption: 'Third Slide'
   },
   {

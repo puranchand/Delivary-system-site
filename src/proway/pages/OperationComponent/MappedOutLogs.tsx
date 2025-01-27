@@ -114,8 +114,8 @@ const MappedOutLogs = (props: any) => {
 
     const renderRightSideButton = () => {
         return (
-            <div className="btn-right-tabs">
-                <div className="flex flex-wrap gap-1 mt-1">
+            <div className="btn-right-tabs long-div">
+                <div className="inline-block gap-1 mt-1 mr-2">
                     <Select defaultValue="">
                         <SelectTrigger className="w-40" size="sm">
                             <SelectValue placeholder="Select Action" />

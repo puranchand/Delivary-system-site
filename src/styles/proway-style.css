@@ -51,11 +51,16 @@
 
 .yellow-btn-tab {
     border: 1px solid #ED7B07;
+    background-color: #ed7b071f;
     color: #ED7B07;
 }
 
 .yellow-btn-tab i {
     color: #ED7B07;
+}
+
+.primary-text {
+    color: var(--tw-primary);
 }
 
 .custom-b-shadow {
@@ -140,6 +145,19 @@
     max-width: 411px;
     width: 100%;
 }
+
+.custom-marker-label {
+    padding: 2px 4px;
+    width: auto;
+    min-width: 40px;
+    display: inline-block;
+    background-color: #1B84FF;
+    color: #fff;
+    border-radius: 8px;
+    position: absolute;
+    margin-top: -35px;
+    margin-left: -20px;
+}
 /* .material-autosearch  */
 /* .MuiInputBase-root.MuiOutlinedInput-root {
     font-size: 15px;
@@ -161,11 +179,28 @@
     margin-inline-end: 0 !important;
 }
 
-@media only screen and (max-width: 1180px) {
-    
+@media only screen and (min-width: 1280px) {
     .container-fixed {
         max-width: 100% !important;
     }
+    
+}
+
+@media only screen and (min-width: 1180px) {
+    .btn-right-tabs.long-div {
+        display: block !important;
+        white-space: nowrap !important;
+        overflow-x: auto !important;
+    }
+}
+
+@media only screen and (max-width: 1180px) {
+
+    .container-fixed {
+        max-width: 100% !important;
+    }
+
+   
 
     .product-image-slider-modal {
         max-width: 980px;

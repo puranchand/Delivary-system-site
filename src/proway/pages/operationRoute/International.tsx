@@ -68,7 +68,7 @@ const International = () => {
         >
             <Container>
                 {isInBound ?
-                    <Grid gap='2' lgGap='2' lgCol='2' xlCol='2'>
+                    <Grid gap='2' lgGap='2' mdCol='1' lgCol='2' xlCol='2'>
                         <div className="">
                             <OperationBatchTable dataList={table1List} btnTitle="Add" />
                         </div>

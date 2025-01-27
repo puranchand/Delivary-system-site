@@ -164,7 +164,7 @@ const MappedoutSummary = (props: any) => {
 
     const renderContent = () => {
         return (
-            <Grid mdCol='2' lgCol='2' xlCol='2' gap='2' lgGap="2" className="px-0 overflow-x-hidden">
+            <Grid mdCol='1' lgCol='2' xlCol='2' gap='2' lgGap="2" className="px-0 overflow-x-hidden">
                 <div className='mt-1 mb-2 mx-2'>
                     <div className="flex-wrap gap-2 px-0 border-b-0">
                         <h3 className="card-title font-medium text-2xl">
@@ -184,20 +184,6 @@ const MappedoutSummary = (props: any) => {
                             detailList={senderInfo}
                         />
                     </div>
-
-                    {/* <div className="flex-wrap gap-2 px-0 border-b-0">
-                        <h3 className="card-title font-medium text-2xl">
-                            {"Commodities​"}
-                        </h3>
-                    </div>
-                    <div className="mt-1">
-                        <div className="text-sm text-gray-600 pb-1 pe-1">
-                            {"Includes Lithium Battery"}
-                        </div>
-                    </div>
-                    <div className="text-sm text-gray-600 pb-1 pe-1">
-                        {"Lorem Ipsum is simply dummy text of the printing and typesetting industry"}
-                    </div> */}
                 </div>
                 <div className="tracking-info-chip ">
                     {trackingInfo.map((product: any, index: number) => {
@@ -210,8 +196,8 @@ const MappedoutSummary = (props: any) => {
 
     const renderRightSideButton = () => {
         return (
-            <div className="btn-right-tabs">
-                <div className="flex flex-wrap gap-1 mt-1">
+            <div className="btn-right-tabs long-div">
+                <div className="inline-block gap-1 mt-1 mr-2">
                     <Select defaultValue="">
                         <SelectTrigger className="w-44" size="sm">
                             <SelectValue placeholder="Select Action" />
@@ -254,6 +240,7 @@ const MappedoutSummary = (props: any) => {
             totalCount={25}
             breadcrumbRoutes={routeConfig}
             navRoutes={dataItems}
+            navXlCol={1}
             rightSideTab={renderRightSideButton}
         >
             {renderContent()}

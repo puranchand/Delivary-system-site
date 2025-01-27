@@ -1,7 +1,7 @@
 import { BreadcrumbTypes, Drawer } from "@/components";
 import { Textarea } from "@/components/ui/textarea";
 import { MappedOutMapTable } from "@/pages/network/user-table/team-crew/blocks/users/MappedOutMapTable";
-import FromToGMap from "@/proway/components/FromToGMap";
+import FromToGMap, { MapCenterLocationType, MapLocationType } from "@/proway/components/FromToGMap";
 // import { ProfileActivityContent } from "@/pages/public-profile/activity";
 import { Grid } from "@/proway/components/Grid";
 import { OrderCardTypes, OrderDetailCard } from "@/proway/components/OrderDetailCard";
@@ -77,28 +77,43 @@ const PlanMap = (props: any) => {
         },
     ];
 
-    const trackingInfo: any = [
-        {
-            title: 'Order Placed',
-            desc: 'Your order has been placed successfully and is awaiting confirmation.',
-            dateTime: '22-11-2024 08:15',
-            status: 'placed',
-            taskCompleted: true,
-        },
-        {
-            taskCompleted: false,
-        },
-        {
-            taskCompleted: false,
-        },
-        {
-            taskCompleted: false,
-        },
-        {
-            taskCompleted: false,
-        }
-    ]
+    // Central location (Iraq) prop varibale mapCenter
+    const center: MapCenterLocationType = {
+        lat: 34.584579887040746,
+        lng: 44.947266377998695,
+    };
 
+    // Central location (Iraq) "locationList"
+    const locations: MapLocationType[] = [
+        {
+            id: 1,
+            lat: 35.566864,
+            lng: 45.416107,
+            name: 'HC48+4QG, Sulaymaniyah, Sulaymaniyah Governorate, Iraq',
+            label: 'HC48+4QG',
+        },
+        {
+            id: 2,
+            lat: 34.89086495733493,
+            lng: 44.61263974329558,
+            name: 'Tuz Khurma, Saladin Governorate, Iraq',
+            label: 'Tuz Khurma',
+        },
+        {
+            id: 3,
+            lat: 34.24457013861052,
+            lng: 44.36677530321266,
+            name: 'Al-Daur, Saladin Governorate, Iraq',
+            label: 'Al-Daur',
+        },
+        {
+            id: 4,
+            lat: 33.312805,
+            lng: 44.361488,
+            name: '888P+WJM, Baghdad, Baghdad Governorate, Iraq',
+            label: '888P+WJM',
+        },
+    ];
 
     const orderInfo: OrderCardTypes = [
         { label: 'Mapped Out ID', value: '545-866-888' },
@@ -119,7 +134,10 @@ const PlanMap = (props: any) => {
                     <MappedOutMapTable dataList={UserData} />
                 </div>
                 <div className="mt-1 mb-2 mx-2">
-                    <FromToGMap />
+                    <FromToGMap
+                        mapCenter={center}
+                        locationList={locations}
+                    />
                     <div className="flex-wrap gap-2 px-2 rounded-md border-b-0 custom-b-shadow mt-3">
                         <h3 className="card-title font-medium text-2xl">
                             {"Summary"}

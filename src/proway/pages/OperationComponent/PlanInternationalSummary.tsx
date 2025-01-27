@@ -160,7 +160,7 @@ const PlanInternationalSummary = (props: any) => {
 
     const renderContent = () => {
         return (
-            <Grid mdCol='2' lgCol='2' xlCol='2' gap='2' lgGap="2" className="px-0 overflow-x-hidden">
+            <Grid mdCol='1' lgCol='2' xlCol='2' gap='2' lgGap="2" className="px-0 overflow-x-hidden">
                 <div className='mt-1 mb-2 mx-2'>
                     <div className="flex-wrap gap-2 px-0 border-b-0">
                         <h3 className="card-title font-medium text-2xl">
@@ -171,29 +171,6 @@ const PlanInternationalSummary = (props: any) => {
                         className="border-0"
                         detailList={orderInfo}
                     />
-                    {/* <div className="flex-wrap gap-2 px-2 rounded-md border-b-0 custom-b-shadow">
-                        <h3 className="card-title font-medium text-2xl">
-                            {"Driver Details​​"}
-                        </h3>
-                        <OrderDetailCard
-                            className="border-0"
-                            detailList={senderInfo}
-                        />
-                    </div> */}
-
-                    {/* <div className="flex-wrap gap-2 px-0 border-b-0">
-                        <h3 className="card-title font-medium text-2xl">
-                            {"Commodities​"}
-                        </h3>
-                    </div>
-                    <div className="mt-1">
-                        <div className="text-sm text-gray-600 pb-1 pe-1">
-                            {"Includes Lithium Battery"}
-                        </div>
-                    </div>
-                    <div className="text-sm text-gray-600 pb-1 pe-1">
-                        {"Lorem Ipsum is simply dummy text of the printing and typesetting industry"}
-                    </div> */}
                 </div>
                 <div className="tracking-info-chip ">
                     {trackingInfo.map((product: any, index: number) => {

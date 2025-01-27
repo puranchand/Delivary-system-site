@@ -4,7 +4,7 @@ import { BreadcrumbTypes, Drawer } from "@/components";
 import { Textarea } from "@/components/ui/textarea";
 import { useResponsive } from "@/hooks";
 import { About } from "@/pages/public-profile/profiles/default";
-import FromToGMap from "@/proway/components/FromToGMap";
+import FromToGMap, { MapCenterLocationType, MapLocationType } from "@/proway/components/FromToGMap";
 import { Grid } from "@/proway/components/Grid";
 import ImageSlider from "@/proway/components/ImageSlider";
 import { ModalComponent } from "@/proway/components/ModalComponent";
@@ -66,6 +66,44 @@ const PlanDetails = (props: any) => {
         setDrawerTitle(title)
     }
 
+    // Central location (Iraq) prop varibale mapCenter
+    const center: MapCenterLocationType = {
+        lat: 34.584579887040746,
+        lng: 44.947266377998695,
+    };
+
+    // Central location (Iraq) "locationList"
+    const locations: MapLocationType[] = [
+        {
+            id: 1,
+            lat: 35.566864,
+            lng: 45.416107,
+            name: 'HC48+4QG, Sulaymaniyah, Sulaymaniyah Governorate, Iraq',
+            label: 'HC48+4QG',
+        },
+        {
+            id: 2,
+            lat: 34.89086495733493,
+            lng: 44.61263974329558,
+            name: 'Tuz Khurma, Saladin Governorate, Iraq',
+            label: 'Tuz Khurma',
+        },
+        {
+            id: 3,
+            lat: 34.24457013861052,
+            lng: 44.36677530321266,
+            name: 'Al-Daur, Saladin Governorate, Iraq',
+            label: 'Al-Daur',
+        },
+        {
+            id: 4,
+            lat: 33.312805,
+            lng: 44.361488,
+            name: '888P+WJM, Baghdad, Baghdad Governorate, Iraq',
+            label: '888P+WJM',
+        },
+    ];
+
 
     const handleRemove = () => {
 
@@ -89,7 +127,11 @@ const PlanDetails = (props: any) => {
                     </div>
                     <div className='mt-1 mb-2 lg:w-[60%] h-full'>
                         {/* <img src={toAbsoluteUrl('/media/app/map-img.png')} alt="map" className="w-full" /> */}
-                        <FromToGMap height="400px"/>
+                        <FromToGMap
+                            height="400px"
+                            mapCenter={center}
+                            locationList={locations}
+                        />
                     </div>
                 </div>
             </InnerScrollDiv>
@@ -163,12 +205,10 @@ const PlanDetails = (props: any) => {
                                     inputProps={{ 'aria-label': 'Without label' }}
                                 >
                                     <TextField className="w-full mb-2 h-[64px]" sx={{ margin: '0 0 10px 0', padding: '4.5px 14px' }} />
-                                    <MenuItem value="" className="mt-2">
-                                        <em>None</em>
-                                    </MenuItem>
-                                    <MenuItem value={10}>Ten</MenuItem>
-                                    <MenuItem value={20}>Twenty</MenuItem>
-                                    <MenuItem value={30}>Thirty</MenuItem>
+
+                                    {UsersData.map((val: any) => {
+                                        return <MenuItem value={val.orderId}>{val.orderId}</MenuItem>
+                                    })}
                                 </Select>
                             </FormControl>
                         </div>

@@ -1,16 +1,9 @@
 /* eslint-disable prettier/prettier */
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { toAbsoluteUrl } from '@/utils';
+// import { toAbsoluteUrl } from '@/utils';
 import {
-    DataGrid, DataGridColumnHeader, KeenIcon, useDataGrid, DataGridRowSelectAll, DataGridRowSelect, Menu, MenuToggle,
-    MenuArrow,
-    MenuIcon,
-    MenuItem,
-    MenuLink,
-    MenuSeparator,
-    MenuSub,
-    MenuTitle
+    DataGrid, DataGridColumnHeader, KeenIcon, DataGridRowSelectAll, DataGridRowSelect
 } from '@/components';
 import { ColumnDef, Column, RowSelectionState } from '@tanstack/react-table';
 import { toast } from 'sonner';
@@ -73,15 +66,7 @@ const PlanDetailTable = (props: any) => {
                 header: ({ column }) => <DataGridColumnHeader title="Order ID" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: true,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
-                    return (
-                        <div className="flex items-center gap-0">
-                            <div className="flex flex-col gap-0.5">
-                                <Link to="#" className="text-sm font-medium text-gray-900 hover:text-primary-active mb-px">
-                                    {row.original.orderId}
-                                </Link>
-                            </div>
-                        </div>
-                    );
+                    return row.original.orderId
                 },
                 meta: {
                     className: 'min-w-[100px]',
@@ -98,6 +83,7 @@ const PlanDetailTable = (props: any) => {
                 },
                 meta: {
                     headerClassName: 'min-w-[80px]',
+                    cellClassName: 'text-gray-800 font-normal',
                 }
             },
             {
@@ -109,7 +95,8 @@ const PlanDetailTable = (props: any) => {
                     return info.row.original.weight;
                 },
                 meta: {
-                    headerClassName: 'min-w-[80px]'
+                    headerClassName: 'min-w-[80px]',
+                    cellClassName: 'text-gray-800 font-normal',
                 }
             }
         ],
@@ -123,21 +110,8 @@ const PlanDetailTable = (props: any) => {
     const [selectedData, setSelectedData] = useState([]);
 
     const handleRowSelection = (state: RowSelectionState) => {
-        console.log(state, "state")
         const selectedRowIds: any = Object.keys(state);
         setSelectedData(selectedRowIds)
-        // if (selectedRowIds.length > 0) {
-        //     toast(`Total ${selectedRowIds.length} are selected.`, {
-        //         description: `Selected row IDs: ${selectedRowIds}`,
-        //         action: {
-        //             label: 'Undo',
-        //             onClick: () => {
-        //                 setSelectedData([])
-        //                 handleRowSelection({})
-        //             }
-        //         }
-        //     });
-        // }
     };
 
     const handleSearchTable = (e: any) => {
@@ -149,70 +123,6 @@ const PlanDetailTable = (props: any) => {
         ));
         setTableList(updatedlist)
     }
-
-
-    const Toolbar = () => {
-
-        return (
-            <div className="card-header flex-wrap gap-2 border-b-0 px-5">
-                {/* <h3 className="card-title font-medium text-sm">Showing 20 of 68 users</h3> */}
-
-                <div className="flex flex-wrap gap-2 lg:gap-5 justify-between w-full">
-                    <div className="flex">
-                        <label className="input input-sm">
-                            <KeenIcon icon="magnifier" />
-                            <input
-                                type="text"
-                                placeholder="Search"
-                                value={searchInput}
-                                onChange={(e) => handleSearchTable(e)}
-                            />
-                        </label>
-                    </div>
-
-                    {selectedData && selectedData.length ? 
-                    <div className="flex flex-wrap gap-2.5">
-                        <Select defaultValue="">
-                            <SelectTrigger className="w-40" size="sm">
-                                <SelectValue placeholder="Select Action" />
-                            </SelectTrigger>
-                            <SelectContent className="w-40">
-                                <SelectItem value="Accept" className='text-left'>
-                                    <img
-                                        src={"/media/app/opration-icon/check-mark-action.svg"}
-                                        className='h-[18] w-auto inline-block mr-2'
-                                        alt="check-mark"
-                                    />
-                                    Accept
-                                </SelectItem>
-                                <SelectItem value="older">
-                                    <img
-                                        src={"/media/app/opration-icon/pause-action.svg"}
-                                        className='h-[18] w-auto inline-block mr-2'
-                                        alt="check-mark"
-                                    />
-                                    Put On Hold
-                                </SelectItem>
-                                <SelectItem value="oldest">
-                                    <img
-                                        src={"/media/app/opration-icon/close-action.svg"}
-                                        className='h-[18] w-auto inline-block mr-2'
-                                        alt="check-mark"
-                                    />
-                                    Cancel
-                                </SelectItem>
-                            </SelectContent>
-                        </Select>
-
-                        <button className="btn btn-sm btn-outline btn-primary">
-                            {/* <KeenIcon icon="setting-4" /> */}
-                            Submit
-                        </button>
-                    </div> : ""}
-                </div>
-            </div>
-        );
-    };
 
     return (
         <div className='oparation-table mb-2'>

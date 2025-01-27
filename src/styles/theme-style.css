@@ -1,7 +1,7 @@
 .btn-outline.btn-primary , .btn-outline.btn-primary:hover, .btn-outline.btn-primary:focus, .btn-outline.btn-primary:active, .btn-outline.btn-primary.active{
     color: var(--tw-primary);
     background-color: var(--tw-primary-light);
-    border-color: var(--tw-primary-clarity);
+    border-color: var(--tw-primary);
 }
 
 .btn-outline.btn-primary i, .btn-outline.btn-primary:hover i, .btn-outline.btn-primary:focus i, .btn-outline.btn-primary:active i, .btn-outline.btn-primary.active i {
@@ -10,4 +10,44 @@
 
 .text-xss {
     font-size: 10px;
+}
+
+.btn-outline.btn-danger {
+   border-color: #F8285A;
+}
+
+.btn-outline.btn-success {
+    border-color: #17C653;
+}
+
+.btn-outline.btn-success-dark {
+    border-color: #17C653;
+}
+
+.btn-outline.btn-warning {
+    border-color: #F6B100;
+}
+
+.btn-outline.btn-success-dark , .btn-outline.btn-success-dark:hover, .btn-outline.btn-success-dark:focus, .btn-outline.btn-success-dark:active, .btn-outline.btn-success-dark.active{
+    color: #27AE60;
+    background-color: #27ae5f51;
+    border-color: #27AE60;
+}
+
+.btn-outline.btn-refund-dark , .btn-outline.btn-refund-dark:hover, .btn-outline.btn-refund-dark:focus, .btn-outline.btn-refund-dark:active, .btn-outline.btn-refund-dark.active{
+    color: #01277B;
+    background-color: #01277b33;
+    border: 1px solid #01277B;
+}
+
+button.absolute.ring-offset-background {
+    z-index: 999999999;
+}
+
+.btn-secondary {
+    border-color: #78829D;
+}
+
+.btn-secondary i {
+    color: #344054;
 }

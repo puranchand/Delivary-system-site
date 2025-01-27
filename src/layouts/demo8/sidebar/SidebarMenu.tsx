@@ -66,7 +66,7 @@ const SidebarMenu = () => {
       title: 'Shipments',
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/distribution-icon.svg'),
-      path: '/shipments',
+      path: '/shipments/pre-shipment',
     },
     {
       title: 'Settings',

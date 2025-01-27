@@ -190,15 +190,7 @@ const MappedOutFlashTable = (props: any) => {
                 header: ({ column }) => <DataGridColumnHeader title="Mapped Out ID" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: true,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
-                    return (
-                        <div className="flex items-center gap-0">
-                            <div className="flex flex-col gap-0.5">
-                                <Link to="#" className="text-sm font-medium text-gray-900 hover:text-primary-active mb-px">
-                                    {row.original.mappedOutId}
-                                </Link>
-                            </div>
-                        </div>
-                    );
+                    return row.original.mappedOutId;
                 },
                 meta: {
                     className: 'min-w-[100px]',
@@ -211,15 +203,7 @@ const MappedOutFlashTable = (props: any) => {
                 header: ({ column }) => <DataGridColumnHeader title="Plan ID" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: true,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
-                    return (
-                        <div className="flex items-center gap-0">
-                            <div className="flex flex-col gap-0.5">
-                                <Link to="#" className="text-sm font-medium text-gray-900 hover:text-primary-active mb-px">
-                                    {row.original.planId}
-                                </Link>
-                            </div>
-                        </div>
-                    );
+                    return row.original.planId;
                 },
                 meta: {
                     className: 'min-w-[100px]',
@@ -231,8 +215,8 @@ const MappedOutFlashTable = (props: any) => {
                 id: 'operationID',
                 header: ({ column }) => <DataGridColumnHeader title="Operation ID" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: true,
-                cell: (info) => {
-                    return info.row.original.operationID;
+                cell: ({row}) => {
+                    return row.original.operationID;
                 },
                 meta: {
                     className: 'min-w-[100px]',
@@ -246,15 +230,7 @@ const MappedOutFlashTable = (props: any) => {
                 header: ({ column }) => <DataGridColumnHeader title="No. of Items" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: true,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
-                    return (
-                        <div className="flex items-center gap-0">
-                            <div className="flex flex-col gap-0.5">
-                                <Link to="#" className="text-sm font-medium text-gray-900 hover:text-primary-active mb-px">
-                                    {row.original.noOfItems}
-                                </Link>
-                            </div>
-                        </div>
-                    );
+                    return row.original.noOfItems;
                 },
                 meta: {
                     className: 'min-w-[100px]',

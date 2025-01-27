@@ -129,7 +129,7 @@ const MappedOutMapTable = (props: any) => {
                 },
                 meta: {
                     className: 'min-w-[100px]',
-                    cellClassName: 'text-gray-800 font-normal',
+                    cellClassName: 'font-normal',
                 }
             },
             {
@@ -176,7 +176,7 @@ const MappedOutMapTable = (props: any) => {
                 },
                 meta: {
                     headerClassName: 'min-w-[80px]',
-                    cellClassName: 'text-gray-800 font-normal',
+                    cellClassName: 'font-normal',
                 }
             },
             {
@@ -344,7 +344,7 @@ const MappedOutMapTable = (props: any) => {
                                 return (
                                     <div key={i} className='border-0 mx-2 px-0 custom-b-shadow rounded-lg mb-3 pt-2 border border-solid'>
                                         <div className="text-sm text-gray-600 pb-2 px-2 pe-1 w-full">
-                                            {"Lorem Ipsum is simply dummy text of the printing  and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."}
+                                            {"Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."}
                                     </div>
                                         </div>
                                 )

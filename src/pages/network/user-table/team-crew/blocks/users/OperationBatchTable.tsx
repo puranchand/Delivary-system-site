@@ -78,7 +78,7 @@ const OperationBatchTable = (props: any) => {
                 },
                 meta: {
                     className: 'min-w-[100px]',
-                    cellClassName: 'text-gray-800 font-normal',
+                    cellClassName: 'font-normal',
                 }
             },
             {
@@ -87,19 +87,11 @@ const OperationBatchTable = (props: any) => {
                 header: ({ column }) => <DataGridColumnHeader title="Order ID" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: true,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
-                    return (
-                        <div className="flex items-center gap-1">
-                            <div className="flex flex-col gap-0.5">
-                                <Link to="#" className="text-sm font-medium text-gray-900 hover:text-primary-active mb-px">
-                                    {row.original.orderId}
-                                </Link>
-                            </div>
-                        </div>
-                    );
+                    return row.original.orderId;
                 },
                 meta: {
                     className: 'min-w-[100px]',
-                    cellClassName: 'text-gray-800 font-normal',
+                    cellClassName: 'font-normal',
                 }
             },
             {
@@ -158,7 +150,7 @@ const OperationBatchTable = (props: any) => {
                 },
                 meta: {
                     headerClassName: 'min-w-[80px]',
-                    cellClassName: 'text-gray-800 font-normal',
+                    cellClassName: 'font-normal',
                 }
             },
             {

@@ -31,7 +31,7 @@ const NavbarMenu = (props:any) => {
   return (
     <div className="grid">
       <div className="scrollable-x-auto">
-        <Menu highlight={true} className="gap-5 lg:gap-7.5">
+        <Menu highlight={true} className="gap-3 lg:gap-5">
           {items.map((item, index) => (
             <MenuItem
               key={index}

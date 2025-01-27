@@ -1,0 +1,76 @@
+export const ButtonByType: any = (btnName: string, onClick: any) => {
+    if (btnName.toLowerCase() === "in-transit" || btnName.toLowerCase() === "on hold" || btnName.toLowerCase() === "out for delivery") {
+        return (
+            <button
+                onClick={onClick}
+                className="btn btn-xs text-sm yellow-btn-tab btn-outline rounded-2xl min-w-[90px] justify-center whitespace-nowrap"
+            >
+                {btnName}
+            </button>
+        )
+    }
+    if (btnName.toLowerCase() === "delivered") {
+        return (
+            <button
+                onClick={onClick}
+                className="btn btn-xs text-sm btn-success btn-outline rounded-2xl min-w-[90px] justify-center whitespace-nowrap"
+            >
+                {btnName}
+            </button>
+        )
+    }
+    if (btnName.toLowerCase() === "cancelled") {
+        return (
+            <button
+                onClick={onClick}
+                className="btn btn-xs text-sm btn-danger btn-outline rounded-2xl min-w-[90px] justify-center whitespace-nowrap"
+            >
+                {btnName}
+            </button>
+        )
+    }
+
+    if (btnName.toLowerCase() === "refund") {
+        return (
+            <button
+                onClick={onClick}
+                className="btn btn-xs text-sm btn-outline btn-success-dark rounded-2xl min-w-[90px] justify-center whitespace-nowrap"
+            >
+                {btnName}
+            </button>
+        )
+    }
+
+    if (btnName.toLowerCase() === "refunded") {
+        return (
+            <button
+                onClick={onClick}
+                className="btn btn-xs text-sm btn-outline btn-refund-dark rounded-2xl min-w-[90px] justify-center whitespace-nowrap"
+            >
+                {btnName}
+            </button>
+        )
+    }
+
+    
+
+    if (btnName.toLowerCase() === "on the way" || btnName.toLowerCase() === "returned") {
+        return (
+            <button
+                onClick={onClick}
+                className="btn btn-xs text-sm btn-warning btn-outline rounded-2xl min-w-[90px] justify-center whitespace-nowrap"
+            >
+                {btnName}
+            </button>
+        )
+    } else {
+        return (
+            <button
+                onClick={onClick}
+                className="btn btn-xs text-sm btn-primary btn-outline rounded-2xl min-w-[80px] justify-center whitespace-nowrap"
+            >
+                {btnName}
+            </button>
+        )
+    }
+}

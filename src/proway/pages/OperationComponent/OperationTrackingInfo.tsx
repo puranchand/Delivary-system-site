@@ -128,7 +128,7 @@ const OperationTrackingInfo = (props: any) => {
 
     const renderContent = () => {
         return (
-            <Grid mdCol='2' lgCol='2' xlCol='2' gap='2' lgGap="2" className="px-0">
+            <Grid mdCol='1' lgCol='2' xlCol='2' gap='2' lgGap="2" className="px-0">
                 <div className="tracking-info-chip w-full">
                     {trackingInfo.map((product: any, index: number) => {
                         return renderBlueCart(product, index)

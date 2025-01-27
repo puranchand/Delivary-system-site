@@ -52,14 +52,15 @@ const TaskList: FC<ITaskList> = (props) => {
     );
   };
 
-  console.log(props?.title, "props?.title")
+  // console.log(props?.title, "props?.title")
 
   return (
-    <div className=' mb-2' key={`${props.index}-${props?.title}`}>
-      <div className="column relative w-full border rounded-md">
+    <div className=' mb-2 w-full overflow-x-hidden' key={`${props.index}-${props?.title}`}>
+      <div className="column relative w-full border rounded-md ">
         {Toolbar(props?.title)}
-        <table className="w-full align-middle text-left rtl:text-right caption-bottom text-sm min-height-[200px]" data-table="true" ref={setNodeRef} >
-          <thead className="[&_tr]:border-b">
+        <div className="overflow-x-auto">
+        <table className="w-full align-middle text-left rtl:text-right caption-bottom text-sm min-height-[200px] overflow-x-auto" data-table="true" ref={setNodeRef} >
+          <thead className="[&_tr]:border-b overflow-x-auto">
             <tr className="border-b bg-muted/30 data-[state=selected]:bg-muted [&_>:last-child]:border-e-0">
               <th colSpan={1} className="px-2.5 border-e h-12 text-left rtl:text-right align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pe-0 w-0">
                 {/* <button type="button" role="checkbox" aria-checked="false" data-state="unchecked" value="on" className="peer size-5 bg-light-light shrink-0 rounded-md border border-input ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=checked]:text-primary-foreground align-[inherit]" aria-label="Select all" /> */}
@@ -119,6 +120,7 @@ const TaskList: FC<ITaskList> = (props) => {
             </tbody>
           </SortableContext>
         </table>
+        </div>
       </div>
     </div>
 

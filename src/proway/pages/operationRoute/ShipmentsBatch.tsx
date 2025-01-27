@@ -64,7 +64,7 @@ const ShipmentsBatch = () => {
             navRoutes={dataItems}
         >
             <Container>
-                <Grid gap='2' lgGap='2' lgCol='2' xlCol='2'>
+                <Grid gap='2' lgGap='2' mdCol='1' lgCol='2' xlCol='2'>
                     <div className="">
                         {/* <InnerScrollDiv heigth='calc(100vh - 305px)'> */}
                             <OperationBatchTable dataList={table1List} btnTitle="Add" />

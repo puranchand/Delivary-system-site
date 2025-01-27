@@ -288,7 +288,7 @@ const MultiDragDrop = () => {
     // Attach the dragEnd and dragOver event listeners
     <Container>
       <DndContext onDragEnd={dragEndHandler} onDragOver={dragOverHandler}>
-        <Grid gap='2' lgGap='2' lgCol='2' xlCol='2'>
+        <Grid gap='2' lgGap='2' mdCol='1' lgCol='2' xlCol='2' className="overflow-x-auto">
           {Object.keys(taskList).map((keyVal: any, i: number) => {
             return (
               <TaskList index={i} title={keyVal} tasks={taskList[keyVal]} />

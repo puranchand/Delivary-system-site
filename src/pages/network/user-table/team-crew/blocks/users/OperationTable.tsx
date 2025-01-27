@@ -172,15 +172,7 @@ const OperationTable = (props: any) => {
                 header: ({ column }) => <DataGridColumnHeader title="Order ID" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: true,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
-                    return (
-                        <div className="flex items-center gap-0">
-                            <div className="flex flex-col gap-0.5">
-                                <Link to="#" className="text-sm font-medium text-gray-900 hover:text-primary-active mb-px">
-                                    {row.original.orderId}
-                                </Link>
-                            </div>
-                        </div>
-                    );
+                    return row.original.orderId
                 },
                 meta: {
                     className: 'min-w-[100px]',
@@ -193,15 +185,7 @@ const OperationTable = (props: any) => {
                 header: ({ column }) => <DataGridColumnHeader title="Order Date" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: true,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
-                    return (
-                        <div className="flex items-center gap-0">
-                            <div className="flex flex-col gap-0.5">
-                                <Link to="#" className="text-sm font-medium text-gray-900 hover:text-primary-active mb-px">
-                                    {row.original.orderDate}
-                                </Link>
-                            </div>
-                        </div>
-                    );
+                    return row.original.orderDate
                 },
                 meta: {
                     className: 'min-w-[100px]',
@@ -244,6 +228,7 @@ const OperationTable = (props: any) => {
                 },
                 meta: {
                     headerClassName: 'min-w-[80px]',
+                    cellClassName: 'text-gray-800 font-normal',
                 }
             },
             {
@@ -255,7 +240,8 @@ const OperationTable = (props: any) => {
                     return info.row.original.weight;
                 },
                 meta: {
-                    headerClassName: 'min-w-[80px]'
+                    headerClassName: 'min-w-[80px]',
+                    cellClassName: 'text-gray-800 font-normal',
                 }
             },
             {
@@ -267,7 +253,8 @@ const OperationTable = (props: any) => {
                     return info.row.original.courierZone;
                 },
                 meta: {
-                    headerClassName: 'min-w-[80px]'
+                    headerClassName: 'min-w-[80px]',
+                    cellClassName: 'text-gray-800 font-normal',
                 }
             },
             {
@@ -312,7 +299,8 @@ const OperationTable = (props: any) => {
                     );
                 },
                 meta: {
-                    headerClassName: 'w-[90px]'
+                    headerClassName: 'w-[90px]',
+                    cellClassName: 'text-gray-800 font-normal',
                 }
             },
             {
@@ -327,7 +315,8 @@ const OperationTable = (props: any) => {
                     );
                 },
                 meta: {
-                    headerClassName: 'w-[60px]'
+                    headerClassName: 'w-[60px]',
+                    cellClassName: 'text-gray-800 font-normal',
                 }
             }
         ],
@@ -341,7 +330,6 @@ const OperationTable = (props: any) => {
     const [selectedData, setSelectedData] = useState([]);
 
     const handleRowSelection = (state: RowSelectionState) => {
-        console.log(state, "state")
         const selectedRowIds: any = Object.keys(state);
         setSelectedData(selectedRowIds)
         // if (selectedRowIds.length > 0) {
@@ -422,7 +410,6 @@ const OperationTable = (props: any) => {
                         </Select>
 
                         <button className="btn btn-sm btn-outline btn-primary">
-                            {/* <KeenIcon icon="setting-4" /> */}
                             Submit
                         </button>
                     </div> : ""}

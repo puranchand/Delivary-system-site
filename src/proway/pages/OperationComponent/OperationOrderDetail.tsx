@@ -4,7 +4,7 @@ import { BreadcrumbTypes, Drawer } from "@/components";
 import { Textarea } from "@/components/ui/textarea";
 import { useResponsive } from "@/hooks";
 import { About } from "@/pages/public-profile/profiles/default";
-import FromToGMap from "@/proway/components/FromToGMap";
+import FromToGMap, { MapCenterLocationType, MapLocationType } from "@/proway/components/FromToGMap";
 import { Grid } from "@/proway/components/Grid";
 import ImageSlider from "@/proway/components/ImageSlider";
 import { ModalComponent } from "@/proway/components/ModalComponent";
@@ -118,6 +118,30 @@ const OperationOrderDetail = (props: any) => {
         { label: 'Price​', value: '1.55$' },
     ]
 
+    // Central location (Iraq) prop varibale mapCenter
+    const center:MapCenterLocationType = {
+        lat: 34.584579887040746, 
+        lng: 44.947266377998695,
+      };
+    
+      // Central location (Iraq) "locationList"
+      const locations:MapLocationType[] = [
+        {
+          id: 1,
+          lat: 35.566864,
+          lng: 45.416107,
+          name: 'HC48+4QG, Sulaymaniyah, Sulaymaniyah Governorate, Iraq',
+          label: 'From',
+        },
+        {
+          id: 2,
+          lat: 33.312805,
+          lng: 44.361488,
+          name: '888P+WJM, Baghdad, Baghdad Governorate, Iraq',
+          label: 'To',
+        },
+      ];
+
     const renderContent = () => {
         return (
             <Grid mdCol='2' lgCol='2' xlCol='2' className="px-2">
@@ -165,7 +189,10 @@ const OperationOrderDetail = (props: any) => {
                 <div className='mt-1 mb-2'>
                     <div className="mt-6 mb-4">
                         {/* <img src={toAbsoluteUrl('/media/app/map-img.png')} alt="map" className="w-full" /> */}
-                        <FromToGMap />
+                        <FromToGMap  
+                            mapCenter={center}
+                            locationList={locations}
+                        />
                     </div>
                     <SmallCard
                         className="custom-b-shadow mb-4 h-24"
