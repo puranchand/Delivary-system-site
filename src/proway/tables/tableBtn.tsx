@@ -9,7 +9,7 @@ export const ButtonByType: any = (btnName: string, onClick: any) => {
             </button>
         )
     }
-    if (btnName.toLowerCase() === "delivered") {
+    if (btnName.toLowerCase() === "delivered" || btnName.toLowerCase() === "active") {
         return (
             <button
                 onClick={onClick}
@@ -19,7 +19,7 @@ export const ButtonByType: any = (btnName: string, onClick: any) => {
             </button>
         )
     }
-    if (btnName.toLowerCase() === "cancelled") {
+    if (btnName.toLowerCase() === "cancelled" || btnName.toLowerCase() === "deactive") {
         return (
             <button
                 onClick={onClick}
@@ -51,8 +51,6 @@ export const ButtonByType: any = (btnName: string, onClick: any) => {
             </button>
         )
     }
-
-    
 
     if (btnName.toLowerCase() === "on the way" || btnName.toLowerCase() === "returned") {
         return (

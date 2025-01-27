@@ -99,6 +99,9 @@ import ShipmentRecordsLogs from '@/proway/pages/ShipmentComponent/ShipmentRecord
 import Vehicles from '@/proway/pages/Vehicles';
 import Customers from '@/proway/pages/Customers';
 import CustomerList from '@/proway/pages/CustomerList';
+import CustomerOtpList from '@/proway/pages/CustomerOtpList';
+import CustomerViewDetails from '@/proway/pages/CustomerViewDetails';
+import Drivers from '@/proway/pages/Drivers';
 
 const AppRoutes = (): ReactElement => {
   return (
@@ -214,11 +217,12 @@ const AppRoutes = (): ReactElement => {
           <Route path="/shipments/records/order-details/:id/order-history" element={<ShipmentRecordsHistory />} />
           <Route path="/shipments/records/order-details/:id/logs" element={<ShipmentRecordsLogs />} />
 
-          <Route path="/drivers" element={<Dashboard />} />
+          <Route path="/drivers" element={<Drivers />} />
           <Route path="/vehicles" element={<Vehicles />} />
           <Route path="/customers" element={<Customers />} />
-          {/* <Route path="/customers/customer-list" element={<CustomerList />} /> */}
-
+          <Route path="/customers/customer-list" element={<CustomerList />} />
+          <Route path="/customers/:id/customer-details" element={<CustomerViewDetails />} />
+          <Route path="/customers/otp-list" element={<CustomerOtpList />} />
           <Route path="/shipment" element={<Dashboard />} />
           <Route path="/settings" element={<Demo1DarkSidebarPage />} />
           <Route path="/" element={<ProfileDefaultPage />} />

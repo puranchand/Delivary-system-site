@@ -19,15 +19,27 @@ import {
 import { ColumnDef, Column, RowSelectionState } from '@tanstack/react-table';
 // import { toast } from 'sonner';
 import { Input } from '@/components/ui/input';
-import UsersData from '../data/ShipmentsData.json';
+import CustomersData from '../data/CustomersData.json';
 import { useLanguage } from '@/i18n';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { userDataByTitle } from '@/lib/utils';
+// import { userDataByTitle } from '@/lib/utils';
 import { ButtonByType } from './tableBtn';
 
-const defaultTableData = userDataByTitle(UsersData, "pre shipment")
+const defaultTableData = CustomersData.customerList
+
 
 interface ITableData {
+    firstName?: string;
+    lastName?: string;
+    userName?: string;
+    email?: string;
+    phoneNumber?: string;
+    walletBalance?: string;
+    totalOrders?: string;
+    country?: string;
+    governorate?: string;
+    city?: string;
+    otp?: string;
     fromAddress: string | undefined;
     toAddress: string | undefined;
     id: any;
@@ -67,7 +79,7 @@ const CustomersTable = (props: any) => {
     const handleActionWithType = (type: string, data: any) => {
         console.log(type, data, "=====>")
     }
-    
+
 
     const columns = useMemo<ColumnDef<ITableData>[]>(
         () => [
@@ -89,7 +101,7 @@ const CustomersTable = (props: any) => {
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
                     return (
                         <div className="flex items-center gap-0">
-                            <Link to={`${gotoDetailRoutePrefix}/order-details/${row.original.id}/order-summary`} className="h-[23px] w-[79px] rounded btn btn-sm btn-outline btn-primary  no-hover" >
+                            <Link to={`${gotoDetailRoutePrefix}/${row.original.id}/customer-details`} className="h-[23px] w-[79px] rounded btn btn-sm btn-outline btn-primary  no-hover" >
                                 <img src={"/media/app/opration-icon/blue-eye.svg"} className="h-[14px] w-auto inline-block mr-1" alt='view-details' />
                                 View
                             </Link>
@@ -103,11 +115,11 @@ const CustomersTable = (props: any) => {
             },
             {
                 accessorFn: (row: ITableData) => row,
-                id: 'operationID',
-                header: ({ column }) => <DataGridColumnHeader title="Operation ID" filter={<ColumnInputFilter column={column} />} column={column} />,
+                id: 'firstName',
+                header: ({ column }) => <DataGridColumnHeader title="First Name" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: true,
                 cell: (info) => {
-                    return info.row.original.operationID;
+                    return info.row.original.firstName;
                 },
                 meta: {
                     className: 'min-w-[100px]',
@@ -116,11 +128,11 @@ const CustomersTable = (props: any) => {
             },
             {
                 accessorFn: (row: ITableData) => row,
-                id: 'mappedOutId',
-                header: ({ column }) => <DataGridColumnHeader className='whitespace-break-spaces' title="Mapped Out ID" filter={<ColumnInputFilter column={column} />} column={column} />,
+                id: 'lastName',
+                header: ({ column }) => <DataGridColumnHeader title="Last Name" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: true,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
-                    return row.original.mappedOutId
+                    return row.original.lastName
                 },
                 meta: {
                     className: 'min-w-[100px]',
@@ -129,11 +141,11 @@ const CustomersTable = (props: any) => {
             },
             {
                 accessorFn: (row: ITableData) => row,
-                id: 'orderId',
-                header: ({ column }) => <DataGridColumnHeader title="Order ID" filter={<ColumnInputFilter column={column} />} column={column} />,
+                id: 'userName',
+                header: ({ column }) => <DataGridColumnHeader title="User Name" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: true,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
-                    return row.original.orderId
+                    return row.original.userName
                 },
                 meta: {
                     className: 'min-w-[100px]',
@@ -142,24 +154,24 @@ const CustomersTable = (props: any) => {
             },
             {
                 accessorFn: (row: ITableData) => row,
-                id: 'orderDate',
-                header: ({ column }) => <DataGridColumnHeader title="Order Date" filter={<ColumnInputFilter column={column} />} column={column} />,
+                id: 'email',
+                header: ({ column }) => <DataGridColumnHeader className='justify-center' title="Email" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: true,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
-                    return row.original.orderDate
+                    return row.original.email
                 },
                 meta: {
-                    className: 'min-w-[100px]',
-                    cellClassName: 'font-normal',
+                    className: 'min-w-[100px] text-center',
+                    cellClassName: 'font-normal text-center',
                 }
             },
             {
                 accessorFn: (row: ITableData) => row,
-                id: 'collectionRequired',
-                header: ({ column }) => <DataGridColumnHeader className='whitespace-break-spaces' title="Collection Required" column={column} />,
+                id: 'phoneNumber',
+                header: ({ column }) => <DataGridColumnHeader  title="Phone number" column={column} />,
                 enableSorting: false,
-                cell: ({row}) => {
-                    return row.original.collectionRequired ? row.original.collectionRequired : "N/A";
+                cell: ({ row }) => {
+                    return row.original.phoneNumber ? row.original.phoneNumber : "N/A";
                 },
                 meta: {
                     className: 'min-w-[100px]',
@@ -168,11 +180,11 @@ const CustomersTable = (props: any) => {
             },
             {
                 accessorFn: (row: ITableData) => row,
-                id: 'collectionID',
-                header: ({ column }) => <DataGridColumnHeader title="Collection ID" filter={<ColumnInputFilter column={column} />} column={column} />,
+                id: 'walletBalance',
+                header: ({ column }) => <DataGridColumnHeader title="Wallet Balance" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: true,
                 cell: (info) => {
-                    return info.row.original.collectionID ? info.row.original.collectionID : "N/A";
+                    return info.row.original.walletBalance ? info.row.original.walletBalance : "N/A";
                 },
                 meta: {
                     className: 'min-w-[100px]',
@@ -180,12 +192,12 @@ const CustomersTable = (props: any) => {
                 }
             },
             {
-                accessorFn: (row) => row.dimensions,
-                id: 'dimensions',
-                header: ({ column }) => <DataGridColumnHeader title="Dimensions" column={column} />,
+                accessorFn: (row) => row.totalOrders,
+                id: 'totalOrders',
+                header: ({ column }) => <DataGridColumnHeader title="Total Orders" column={column} />,
                 enableSorting: true,
                 cell: (info) => {
-                    return info.row.original.dimensions;
+                    return info.row.original.totalOrders;
                 },
                 meta: {
                     headerClassName: 'min-w-[80px]',
@@ -194,11 +206,11 @@ const CustomersTable = (props: any) => {
             },
             {
                 accessorFn: (row) => row.status,
-                id: 'Weight',
-                header: ({ column }) => <DataGridColumnHeader title="Weight" column={column} />,
+                id: 'country',
+                header: ({ column }) => <DataGridColumnHeader className='justify-center' title="Country" column={column} />,
                 enableSorting: true,
                 cell: (info) => {
-                    return info.row.original.weight;
+                    return info.row.original.country;
                 },
                 meta: {
                     headerClassName: 'min-w-[80px]',
@@ -206,12 +218,12 @@ const CustomersTable = (props: any) => {
                 }
             },
             {
-                accessorFn: (row) => row.courierZone,
-                id: 'courierZone',
-                header: ({ column }) => <DataGridColumnHeader title="Courier Zone" column={column} />,
+                accessorFn: (row) => row.governorate,
+                id: 'governorate',
+                header: ({ column }) => <DataGridColumnHeader title="Governorate" column={column} />,
                 enableSorting: true,
                 cell: (info) => {
-                    return info.row.original.courierZone;
+                    return info.row.original.governorate;
                 },
                 meta: {
                     headerClassName: 'min-w-[80px]',
@@ -219,54 +231,21 @@ const CustomersTable = (props: any) => {
                 }
             },
             {
-                accessorFn: (row) => row.from,
-                id: 'from',
-                header: ({ column }) => <DataGridColumnHeader title="From" column={column} />,
+                accessorFn: (row) => row.city,
+                id: 'city',
+                header: ({ column }) => <DataGridColumnHeader className='justify-center' title="City" column={column} />,
                 enableSorting: true,
-                cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
-                    return (
-                        <div className="flex items-center gap-0">
-                            <div className="flex flex-col gap-0.5">
-                                {/* <Link to="" */}
-                                <a href={row.original.fromAddress} target='_blank' className="text-sm font-medium hover:text-primary-active mb-px whitespace-nowrap">
-                                    <span className='min-w-12 inline-block'>{row.original.from}</span>
-                                    <img src={toAbsoluteUrl('/media/app/link-icon.svg')} className='w-auto h-17 inline-block mx-2' alt="link-icon" />
-                                </a>
-                            </div>
-                        </div>
-                    );
+                cell: (info) => {
+                    return info.row.original.city;
                 },
                 meta: {
                     headerClassName: 'min-w-[80px]',
-                    cellClassName: 'font-normal',
-                }
-            },
-            {
-                id: 'to',
-                header: ({ column }) => <DataGridColumnHeader title="To" column={column} />,
-                enableSorting: false,
-                cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
-                    return (
-
-                        <div className="flex items-center gap-0">
-                            <div className="flex flex-col gap-0.5 whitespace-nowrap">
-                                {/* <Link></Link> */}
-                                <a href={row.original.toAddress} target='_blank' className="text-sm font-medium hover:text-primary-active mb-px">
-                                    <span className='min-w-12 inline-block'>{row.original.to}</span>
-                                    <img src={toAbsoluteUrl('/media/app/link-icon.svg')} className='w-auto h-17 inline-block mx-2' alt="link-icon" />
-                                </a>
-                            </div>
-                        </div>
-                    );
-                },
-                meta: {
-                    headerClassName: 'w-[90px]',
                     cellClassName: 'font-normal',
                 }
             },
             {
                 id: 'status',
-                header: ({ column }) => <DataGridColumnHeader title="Status" column={column} />,
+                header: ({ column }) => <DataGridColumnHeader className='justify-center' title="Status" column={column} />,
                 enableSorting: false,
                 cell: (info) => {
                     return (ButtonByType(info.row.original.status));
@@ -279,7 +258,7 @@ const CustomersTable = (props: any) => {
         []
     );
 
-    const data: ITableData[] = useMemo(() => props?.dataList?.length ? props.dataList : defaultTableData.data, []);
+    const data: ITableData[] = useMemo(() => props?.dataList?.length ? props.dataList : defaultTableData, []);
     console.log(data, "data--->")
     const [tableList, setTableList] = useState(data);
     const [searchInput, setSearchInput] = useState('');
@@ -316,7 +295,7 @@ const CustomersTable = (props: any) => {
     const Toolbar = () => {
 
         return (
-            <div className="card-header flex-wrap gap-2 border-b-0 px-5">
+            <div className="card-header flex-wrap gap-2 border-b-0 px-3">
                 {/* <h3 className="card-title font-medium text-sm">Showing 20 of 68 users</h3> */}
 
                 <div className="flex flex-wrap gap-2 lg:gap-5 justify-between w-full">

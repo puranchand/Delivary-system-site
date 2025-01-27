@@ -14,13 +14,13 @@ const CustomerDataList:any = CustomersData.customerList
 
 const routeConfig: BreadcrumbTypes = [
     {
-        title: 'Shipments',
-        path: '/shipments/pre-shipment',
-        active: false,
+        title: 'Customer',
+        path: '/customers/customer-list',
+        active: true,
     },
     {
-        title: 'Pre Shipment',
-        path: '/shipments/pre-shipment',
+        title: 'Customer List',
+        path: '/customers/customer-list',
         active: true
     },
 ]
@@ -35,7 +35,7 @@ const CustomerList = () => {
             navRoutes={[]}
         >
             <Container>
-                <CustomersTable gotoDetailRoutePrefix="/customers/customer-list" dataList={CustomerDataList} />
+                <CustomersTable gotoDetailRoutePrefix="/customers" dataList={CustomerDataList} />
             </Container>
         </Customers>
     )

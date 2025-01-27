@@ -170,6 +170,19 @@
     background-color: #fff;
 } */
 
+.white-round-div {
+    height: 16px;
+    width: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100%;
+    box-shadow: 1px 3px 7px -2px;
+    position: absolute;
+    background-color: #ffffff;
+    right: 0;
+}
+
 .MuiList-root.MuiMenu-list {
     background-color: #F3F3F3 !important;
 }
@@ -302,6 +315,15 @@
     .opder-processing-opt>div,
     .opder-processing-opt button {
         width: 100%;
+    }
+
+    .tracking-info-chip .right {
+        display: flex;
+        justify-content: flex-start;
+    }
+
+    .translate-x-1\/2 {
+        --tw-translate-x: 80%;
     }
 }
 

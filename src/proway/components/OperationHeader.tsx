@@ -164,6 +164,7 @@ const OperationHeader = () => {
                         font-medium
                         text-xs
                         text-gray-600
+                        whitespace-nowrap
                     "
                 >
                     {data.title}
@@ -200,7 +201,7 @@ const OperationHeader = () => {
                                             >
                                                 <MenuLink
                                                     path={item.path}
-                                                    className="
+                                                    className={`
                                                     gap-1
                                                     rounded-[9px] 
                                                     border 
@@ -211,7 +212,8 @@ const OperationHeader = () => {
                                                     justify-center 
                                                     items-center 
                                                     gap-1 px-2 
-                                                "
+                                                    ${item.path.includes(activePath) ? ' active-opration' : ''}
+                                                `}
                                                 >
                                                     <MenuIcon
                                                         className="
@@ -236,6 +238,7 @@ const OperationHeader = () => {
                                                             menu-item-here:text-primary
                                                             menu-item-active:text-primary
                                                             menu-link-hover:text-primary
+                                                            whitespace-nowrap
                                                         "
                                                     >
                                                         {item.title}

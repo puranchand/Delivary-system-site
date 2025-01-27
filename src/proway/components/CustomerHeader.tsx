@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { Container } from "@/components";
-// import { KeenIcon } from '@/components/keenicons';
 import {
     MenuIcon,
     MenuTitle,
@@ -10,7 +9,6 @@ import { toAbsoluteUrl } from '@/utils';
 import { useNavigate } from 'react-router-dom';
 import { useResponsive } from "@/hooks";
 import { usePathname } from "@/providers";
-import { Button } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { toggleBound } from "@/redux/operationSlice";
@@ -33,26 +31,8 @@ const routeConfig: any = [
         title: 'OTP',
         type: 'img',
         icon: toAbsoluteUrl('/media/app/Otp-icon.svg'),
-        path: '/customers/otp'
-    },
-    // {
-    //     title: 'Delivery',
-    //     type: 'img',
-    //     icon: toAbsoluteUrl('/media/app/shipment-icon/delivery.svg'),
-    //     path: '/shipments/delivery'
-    // },
-    // {
-    //     title: 'Post Delivery',
-    //     type: 'img',
-    //     icon: toAbsoluteUrl('/media/app/shipment-icon/post-delivery.svg'),
-    //     path: '/shipments/post-delivery'
-    // },
-    // {
-    //     title: 'Records',
-    //     type: 'img',
-    //     icon: toAbsoluteUrl('/media/app/shipment-icon/records.svg'),
-    //     path: '/shipments/records'
-    // },
+        path: '/customers/otp-list'
+    }
 ]
 
 const CustomerHeader = () => {
@@ -167,11 +147,11 @@ const CustomerHeader = () => {
                     "
                 >
                     {data.title}
-                    <img
+                    {/* <img
                         src={toAbsoluteUrl('/media/app/shipment-icon/arrow-doen-icon.svg')}
                         alt={"shipment"}
                         className="active-svg text-1.5xl ml-2"
-                    />
+                    /> */}
                 </MenuTitle>
             </div>
         )
@@ -181,7 +161,7 @@ const CustomerHeader = () => {
         <>
             {desktopMode && <header className="operation-header w-full z-10 top-0 h-[120px] bg-[--tw-content-bg] fixed">
                 <Container className="flex items-center justify-center flex-wrap gap-3 py-3 h-full">
-                    <div className="flex items-center justify-between max-w-[600px] w-full">
+                    <div className="flex items-center justify-between max-w-[180px] w-full">
                         {/* {onBoardingTabs()} */}
                         {routeConfig.map((route: any, i: number) => {
                             return menuItem(route, i)
@@ -205,7 +185,7 @@ const CustomerHeader = () => {
                                             >
                                                 <MenuLink
                                                     path={item.path}
-                                                    className="
+                                                    className={`
                                                     gap-1
                                                     rounded-[9px] 
                                                     border 
@@ -216,7 +196,8 @@ const CustomerHeader = () => {
                                                     justify-center 
                                                     items-center 
                                                     gap-1 px-2 
-                                                "
+                                                    ${item.path.includes(activePath) ? ' active-opration' : ''}
+                                                `}
                                                 >
                                                     <MenuIcon
                                                         className="

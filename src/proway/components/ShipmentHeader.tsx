@@ -197,7 +197,7 @@ const OperationHeader = () => {
                             <div className="grid">
                                 <div className="scrollable-x-auto">
                                     <Menu highlight={true} className="gap-2 lg:gap-7.5">
-                                        {onBoardingTabs()}
+                                        {/* {onBoardingTabs()} */}
                                         {routeConfig.map((item: INavbarMenuItem, index: number) => (
                                             <MenuItem
                                                 key={index}
@@ -205,7 +205,7 @@ const OperationHeader = () => {
                                             >
                                                 <MenuLink
                                                     path={item.path}
-                                                    className="
+                                                    className={`
                                                     gap-1
                                                     rounded-[9px] 
                                                     border 
@@ -216,7 +216,8 @@ const OperationHeader = () => {
                                                     justify-center 
                                                     items-center 
                                                     gap-1 px-2 
-                                                "
+                                                    ${item.path.includes(activePath) ? ' active-opration' : ''}
+                                                `}
                                                 >
                                                     <MenuIcon
                                                         className="

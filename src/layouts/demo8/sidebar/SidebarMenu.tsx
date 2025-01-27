@@ -60,7 +60,7 @@ const SidebarMenu = () => {
       title: 'Customers',
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/customer-icon.svg'),
-      path: '/customers',
+      path: '/customers/customer-list',
     },
     {
       title: 'Shipments',

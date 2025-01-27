@@ -56,7 +56,7 @@ const Sidebar = () => {
   const renderContent = () => {
     return (
       <div className="grow sm:grow-0 sm:fixed top-0 bottom-0 z-20 flex flex-col items-stretch shrink-0 bg-[--tw-content-bg] dark:bg-[--tw-page-bg-dark] px-2 proway-sideBar">
-        {desktopMode && (
+        {desktopMode ? (
           <div
             ref={headerRef}
             className="hidden sm:flex items-center justify-center shrink-0 pt-6 pb-6"
@@ -68,7 +68,21 @@ const Sidebar = () => {
               />
             </Link>
           </div>
-        )}
+        )
+          :
+          <div
+            ref={headerRef}
+            className="flex items-center justify-center shrink-0 pt-5 pb-1"
+          >
+            <Link to="/">
+              <img
+                src={toAbsoluteUrl('/media/app/proway-logo.svg')}
+                className="w-16 h-auto"
+              />
+            </Link>
+          </div>
+
+        }
 
         <div
           className="scrollable-y-hover grow gap-2.5 shrink-0 flex items-center pt-5 sm:pt-0 flex-col"
