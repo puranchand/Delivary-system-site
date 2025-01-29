@@ -259,7 +259,7 @@ const CustomersTable = (props: any) => {
     );
 
     const data: ITableData[] = useMemo(() => props?.dataList?.length ? props.dataList : defaultTableData, []);
-    console.log(data, "data--->")
+    // console.log(data, "data--->")
     const [tableList, setTableList] = useState(data);
     const [searchInput, setSearchInput] = useState('');
     const [selectedData, setSelectedData] = useState([]);

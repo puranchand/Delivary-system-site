@@ -2,11 +2,12 @@ import { toAbsoluteUrl } from '@/utils';
 
 import { CommonAvatars, IAvatarsItems } from '@/partials/common';
 
-interface ICompanyProfileItem {
+export interface ICompanyProfileItem {
   total: string;
   description: string;
+  icon?: string;
 }
-interface ICompanyProfileItems extends Array<ICompanyProfileItem> {}
+export interface ICompanyProfileItems extends Array<ICompanyProfileItem> {}
 
 const CompanyProfile = () => {
   const statistics: ICompanyProfileItems = [

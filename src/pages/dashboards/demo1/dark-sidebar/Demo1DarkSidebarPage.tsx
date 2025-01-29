@@ -18,7 +18,7 @@ const Demo1DarkSidebarPage = () => {
 
   return (
     <Fragment>
-      <Container>
+      <Container className='mt-36'>
         <Toolbar>
           <ToolbarHeading title="Dashboard" description="Central Hub for Personal Customization" />
           <ToolbarActions>

@@ -7,6 +7,7 @@ interface IAboutTable {
 export interface OrderCardTypes extends Array<IAboutTable> { }
 
 const OrderDetailCard = (props: any) => {
+  const { rightTextAlign } = props;
 
   const tables: OrderCardTypes = [
     { label: 'Order ID', value: '545-866-888' },
@@ -21,7 +22,7 @@ const OrderDetailCard = (props: any) => {
     return (
       <tr key={index}>
         <td className="text-sm text-gray-600 pb-1 pe-1">{table.label}</td>
-        <td className="text-sm text-gray-600 pb-1 text-right">{table.value}</td>
+        <td className={`text-sm text-gray-600 pb-1 ${rightTextAlign ? rightTextAlign : 'text-right'}`}>{table.value}</td>
       </tr>
     );
   };
@@ -32,7 +33,7 @@ const OrderDetailCard = (props: any) => {
     return (
       <div className={`card shadow-none flex items-center justify-between flex-row gap-1.5 p-2 rounded-lg bg-light-active ${props.className}`}>
         <div className="flex items-center gap-2.5 w-full">
-          {props.icon ? props.icon : <img src={props.iconSrc ? props.iconSrc : toAbsoluteUrl('/media/file-types/word.svg')} className={`${props.iconClass ? props.iconClass :  'h-12'}`} alt="" />}
+          {props.icon ? props.icon : <img src={props.iconSrc ? props.iconSrc : toAbsoluteUrl('/media/file-types/word.svg')} className={`${props.iconClass ? props.iconClass : 'h-12'}`} alt="" />}
           <div className="flex flex-col gap-0.5 w-full">
             <div className="card-body pt-1 pb-1 px-0">
               <table className="table-auto w-full">

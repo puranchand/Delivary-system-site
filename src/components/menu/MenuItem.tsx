@@ -357,6 +357,7 @@ const MenuItemComponent = forwardRef<IMenuItemRef | null, IMenuItemProps>(
           onHide();
         }
       }
+
     }, [show]);
 
     useEffect(() => {

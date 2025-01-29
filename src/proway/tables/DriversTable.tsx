@@ -1,5 +1,5 @@
 /* eslint-disable prettier/prettier */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toAbsoluteUrl } from '@/utils';
 import {
@@ -103,9 +103,9 @@ const DriversTable = (props: any) => {
                     return (
                         
                         <div className="flex items-center gap-0">
-                            <Link to={`${gotoDetailRoutePrefix}`} className="h-[23px] w-[79px] rounded btn btn-sm btn-outline btn-primary  no-hover" >
-                                <img src={"/media/app/blue-pencil.svg"} className="h-[14px] w-auto inline-block mr-1" alt='view-details' />
-                                Edit
+                            <Link to={`${gotoDetailRoutePrefix}/${row.original.id}/profile-details`} className="h-[23px] w-[79px] rounded btn btn-sm btn-outline btn-primary  no-hover" >
+                                <img src={"/media/app/opration-icon/blue-eye.svg"} className="h-[14px] w-auto inline-block mr-1" alt='view-details' />
+                                View
                             </Link>
                             <button className="btn-clear h-[23px] w-[23px] rounded btn btn-sm btn-outline">
                                 <Menu>
@@ -132,27 +132,27 @@ const DriversTable = (props: any) => {
                                                 <MenuLink className='px-0' >
                                                     <MenuIcon>
                                                         <img
-                                                            src={"/media/app/shipment-icon/recept-icon.svg"}
+                                                            src={"/media/app/redirect-grey-icon.svg"}
                                                             className='h-[18px] w-auto inline-block mr-2'
                                                             alt="recept-icon"
                                                         />
                                                     </MenuIcon>
-                                                    <MenuTitle>Receipt</MenuTitle>
+                                                    <MenuTitle className='whitespace-nowrap'>View Location</MenuTitle>
                                                 </MenuLink>
                                             </MenuItem>
                                             <MenuItem onClick={() => handleActionWithType("Accept", row.original)}>
                                                 <MenuLink className='px-0' >
                                                     <MenuIcon>
                                                         <img
-                                                            src={"/media/app/shipment-icon/create-label.svg"}
+                                                            src={"/media/app/delete-grey-icon.svg"}
                                                             className='h-[18px] w-auto inline-block mr-2'
                                                             alt="create-label"
                                                         />
                                                     </MenuIcon>
-                                                    <MenuTitle>Create Label</MenuTitle>
+                                                    <MenuTitle>Delete</MenuTitle>
                                                 </MenuLink>
                                             </MenuItem>
-                                            <MenuItem onClick={() => handleActionWithType("Hold", row.original)}>
+                                            {/* <MenuItem onClick={() => handleActionWithType("Hold", row.original)}>
                                                 <MenuLink className='px-0'>
                                                     <MenuIcon>
                                                         <img
@@ -175,7 +175,7 @@ const DriversTable = (props: any) => {
                                                     </MenuIcon>
                                                     <MenuTitle>Cancel</MenuTitle>
                                                 </MenuLink>
-                                            </MenuItem>
+                                            </MenuItem> */}
                                         </MenuSub>
                                     </MenuItem>
                                 </Menu>
@@ -362,7 +362,7 @@ const DriversTable = (props: any) => {
     );
 
     const data: ITableData[] = useMemo(() => props?.dataList?.length ? props.dataList : defaultTableData, []);
-    console.log(data, "data--->")
+   
     const [tableList, setTableList] = useState(data);
     const [searchInput, setSearchInput] = useState('');
     const [selectedData, setSelectedData] = useState([]);

@@ -1,11 +1,11 @@
 import { Menu, MenuItem, MenuLink, MenuTitle } from '@/components';
 
-interface INavbarMenuItem {
+export interface INavbarMenuItem {
   title: string;
   path: string;
   partial?: string | false;
 }
-interface INavbarMenuItems extends Array<INavbarMenuItem> {}
+export interface INavbarMenuItems extends Array<INavbarMenuItem> {}
 
 const NavbarMenu = () => {
   const items: INavbarMenuItems = [

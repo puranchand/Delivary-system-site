@@ -102,6 +102,9 @@ import CustomerList from '@/proway/pages/CustomerList';
 import CustomerOtpList from '@/proway/pages/CustomerOtpList';
 import CustomerViewDetails from '@/proway/pages/CustomerViewDetails';
 import Drivers from '@/proway/pages/Drivers';
+import DriverProfileDetails from '@/proway/pages/DriverComponent/DriverProfileDetails';
+import DriverDomestic from '@/proway/pages/DriverComponent/DriverDomestic';
+import DriverFlashRoute from '@/proway/pages/DriverComponent/DriverFlashRoute';
 
 const AppRoutes = (): ReactElement => {
   return (
@@ -218,12 +221,22 @@ const AppRoutes = (): ReactElement => {
           <Route path="/shipments/records/order-details/:id/logs" element={<ShipmentRecordsLogs />} />
 
           <Route path="/drivers" element={<Drivers />} />
+          <Route path="/drivers/:id/profile-details" element={<DriverProfileDetails />} />
+          <Route path="/drivers/:id/vehicle" element={<DriverProfileDetails />} />
+          <Route path="/drivers/:id/reviews" element={<DriverProfileDetails />} />
+          <Route path="/drivers/:id/kyc" element={<DriverProfileDetails />} />
+          <Route path="/drivers/:id/earning" element={<DriverProfileDetails />} />
+          <Route path="/drivers/:id/location" element={<DriverProfileDetails />} />
+          <Route path="/drivers/:id/flash-route" element={<DriverFlashRoute />} />
+          <Route path="/drivers/:id/batch-route" element={<DriverDomestic />} />
+          <Route path="/drivers/:id/domestic" element={<DriverDomestic />} />
+
           <Route path="/vehicles" element={<Vehicles />} />
           <Route path="/customers" element={<Customers />} />
           <Route path="/customers/customer-list" element={<CustomerList />} />
           <Route path="/customers/:id/customer-details" element={<CustomerViewDetails />} />
           <Route path="/customers/otp-list" element={<CustomerOtpList />} />
-          <Route path="/shipment" element={<Dashboard />} />
+          {/* <Route path="/shipment" element={<Dashboard />} /> */}
           <Route path="/settings" element={<Demo1DarkSidebarPage />} />
           <Route path="/" element={<ProfileDefaultPage />} />
           <Route path="/test" element={<AccountGetStartedPage />} />

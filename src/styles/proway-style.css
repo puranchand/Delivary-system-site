@@ -191,12 +191,14 @@
     margin-inline-start: 0 !important;
     margin-inline-end: 0 !important;
 }
+img.active-rating {
+    filter: brightness(0) saturate(100%) invert(72%) sepia(93%) saturate(1281%) hue-rotate(347deg) brightness(100%) contrast(98%);
+}
 
 @media only screen and (min-width: 1280px) {
     .container-fixed {
         max-width: 100% !important;
     }
-    
 }
 
 @media only screen and (min-width: 1180px) {

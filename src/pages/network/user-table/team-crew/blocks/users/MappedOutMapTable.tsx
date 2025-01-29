@@ -290,7 +290,7 @@ const MappedOutMapTable = (props: any) => {
                                     />
                                     Accept
                                 </SelectItem>
-                                <SelectItem value="older">
+                                <SelectItem value="older" className='whitespace-nowrap'>
                                     <img
                                         src={"/media/app/opration-icon/pause-action.svg"}
                                         className='h-[18] w-auto inline-block mr-2'

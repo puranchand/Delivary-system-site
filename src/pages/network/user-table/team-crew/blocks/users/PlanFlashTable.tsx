@@ -82,7 +82,7 @@ const PlanFlashTable = (props: any) => {
                         <div className="flex items-center gap-0">
                             <Link to={`${gotoDetailRoutePrefix}/order-details/${row.original.id}/Plans-summary`} className="h-[23px] w-[79px] rounded btn btn-sm btn-outline btn-primary  no-hover" >
                                 {/* <KeenIcon icon="eye" style={"outline"} /> */}
-                                <img src={"/media/app/opration-icon//blue-eye.svg"} className="h-[14px] w-auto inline-block mr-1" alt='view-details' />
+                                <img src={"/media/app/opration-icon/blue-eye.svg"} className="h-[14px] w-auto inline-block mr-1" alt='view-details' />
                                 View
                             </Link>
                             <button className="btn-clear h-[23px] w-[23px] rounded btn btn-sm btn-outline">
