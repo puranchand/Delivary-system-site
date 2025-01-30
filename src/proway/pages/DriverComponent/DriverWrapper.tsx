@@ -8,7 +8,7 @@ import CustomBreadCrumbs from '@/proway/components/CustomBreadCrumbs';
 import InnerScrollDiv from '@/proway/components/InnerScrollDiv';
 import { Grid } from '@/proway/components/Grid';
 import { IAvatarsItems } from '@/partials/common';
-import { ICompanyProfileItem, ICompanyProfileItems } from '@/pages/account/billing/enterprise/blocks/CompanyProfile';
+import { ICompanyProfileItem } from '@/pages/account/billing/enterprise/blocks/CompanyProfile';
 import { Navbar } from '@/proway/components/OperationNav';
 import { INavbarMenuItems } from '@/layouts/demo5';
 import { useParams } from 'react-router';
@@ -37,7 +37,7 @@ const DriverWrapper = (props: propsType) => {
         },
         {
             title: 'Vehicle',
-            path: `/drivers/${id}/vehicle`,
+            path: `/drivers/${id}/vehicle/info`,
         },
         {
             title: 'Reviews',
@@ -70,7 +70,7 @@ const DriverWrapper = (props: propsType) => {
         }
     ];
 
-    const statistics: ICompanyProfileItems = [
+    const statistics: any = [
         {
             total: '2500$',
             description: 'Earning',

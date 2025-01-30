@@ -105,6 +105,13 @@ import Drivers from '@/proway/pages/Drivers';
 import DriverProfileDetails from '@/proway/pages/DriverComponent/DriverProfileDetails';
 import DriverDomestic from '@/proway/pages/DriverComponent/DriverDomestic';
 import DriverFlashRoute from '@/proway/pages/DriverComponent/DriverFlashRoute';
+import DriverBatchRoute from '@/proway/pages/DriverComponent/DriverBatchRoute';
+import DriverVehicleInfo from '@/proway/pages/DriverComponent/DriverVehicle/DriverVehicleInfo';
+import DriverVehicleNotes from '@/proway/pages/DriverComponent/DriverVehicle/DriverVehicleNotes';
+import DriverLocation from '@/proway/pages/DriverComponent/DriverLocation';
+import DriverEarning from '@/proway/pages/DriverComponent/DriverEarning';
+import DriverReview from '@/proway/pages/DriverComponent/DriverReview';
+import DriverKYC from '@/proway/pages/DriverComponent/DriverKYC';
 
 const AppRoutes = (): ReactElement => {
   return (
@@ -222,13 +229,14 @@ const AppRoutes = (): ReactElement => {
 
           <Route path="/drivers" element={<Drivers />} />
           <Route path="/drivers/:id/profile-details" element={<DriverProfileDetails />} />
-          <Route path="/drivers/:id/vehicle" element={<DriverProfileDetails />} />
-          <Route path="/drivers/:id/reviews" element={<DriverProfileDetails />} />
-          <Route path="/drivers/:id/kyc" element={<DriverProfileDetails />} />
-          <Route path="/drivers/:id/earning" element={<DriverProfileDetails />} />
-          <Route path="/drivers/:id/location" element={<DriverProfileDetails />} />
+          <Route path="/drivers/:id/vehicle/info" element={<DriverVehicleInfo />} />
+          <Route path="/drivers/:id/vehicle/notes" element={<DriverVehicleNotes />} />
+          <Route path="/drivers/:id/reviews" element={<DriverReview />} />
+          <Route path="/drivers/:id/kyc" element={<DriverKYC />} />
+          <Route path="/drivers/:id/earning" element={<DriverEarning />} />
+          <Route path="/drivers/:id/location" element={<DriverLocation />} />
           <Route path="/drivers/:id/flash-route" element={<DriverFlashRoute />} />
-          <Route path="/drivers/:id/batch-route" element={<DriverDomestic />} />
+          <Route path="/drivers/:id/batch-route" element={<DriverBatchRoute />} />
           <Route path="/drivers/:id/domestic" element={<DriverDomestic />} />
 
           <Route path="/vehicles" element={<Vehicles />} />

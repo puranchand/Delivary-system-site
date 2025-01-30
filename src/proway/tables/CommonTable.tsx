@@ -1,20 +1,12 @@
 /* eslint-disable prettier/prettier */
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { toAbsoluteUrl } from '@/utils';
 import {
     DataGrid,
     DataGridColumnHeader,
     KeenIcon,
     DataGridRowSelectAll,
     DataGridRowSelect,
-    Menu,
-    MenuToggle,
-    MenuIcon,
-    MenuItem,
-    MenuLink,
-    MenuSub,
-    MenuTitle
 } from '@/components';
 import { ColumnDef, Column, RowSelectionState } from '@tanstack/react-table';
 // import { toast } from 'sonner';
@@ -28,17 +20,19 @@ import { ButtonByType } from './tableBtn';
 const defaultTableData = CustomersData.customerList
 
 
-interface ITableData {
-    firstName?: string;
-    lastName?: string;
-    userName?: string;
+export interface ITableData {
+    EstimatedDistance: string;
+    ETA: string;
+    shipmentID?: string;
+    orderDate?: string;
+    driver?: string;
     email?: string;
     phoneNumber?: string;
     walletBalance?: string;
     totalOrders?: string;
-    country?: string;
-    governorate?: string;
-    city?: string;
+    weight?: string;
+    noOfItems?: string;
+    typeOfVehicle?: string;
     otp?: string;
     fromAddress: string | undefined;
     toAddress: string | undefined;
@@ -46,39 +40,37 @@ interface ITableData {
     orderId?: string;
     operationID?: string;
     mappedOutId?: string;
-    orderDate?: string;
     collectionRequired?: string;
     collectionID?: string;
     dimensions?: string;
-    weight?: string;
     courierZone?: string;
     from?: string;
     to?: string;
     status?: string;
 }
 
-interface IColumnFilterProps<TData, TValue> {
+export interface IColumnFilterProps<TData, TValue> {
     column: Column<TData, TValue>;
 }
 
 const CommonTable = (props: any) => {
-    const { gotoDetailRoutePrefix, columnsList } = props;
+    const { gotoDetailRoutePrefix, columnsList, pageSize } = props;
     const { isRTL } = useLanguage();
 
-    const ColumnInputFilter = <TData, TValue>({ column }: IColumnFilterProps<TData, TValue>) => {
-        return (
-            <Input
-                placeholder="Filter..."
-                value={(column.getFilterValue() as string) ?? ''}
-                onChange={(event) => column.setFilterValue(event.target.value)}
-                className="h-9 w-full max-w-40"
-            />
-        );
-    };
+    // const ColumnInputFilter = <TData, TValue>({ column }: IColumnFilterProps<TData, TValue>) => {
+    //     return (
+    //         <Input
+    //             placeholder="Filter..."
+    //             value={(column.getFilterValue() as string) ?? ''}
+    //             onChange={(event) => column.setFilterValue(event.target.value)}
+    //             className="h-9 w-full max-w-40"
+    //         />
+    //     );
+    // };
 
-    const handleActionWithType = (type: string, data: any) => {
-        console.log(type, data, "=====>")
-    }
+    // const handleActionWithType = (type: string, data: any) => {
+    //     console.log(type, data, "=====>")
+    // }
 
 
     const columns = useMemo<ColumnDef<ITableData>[]>(
@@ -114,136 +106,6 @@ const CommonTable = (props: any) => {
                 }
             },
             {
-                accessorFn: (row: ITableData) => row,
-                id: 'firstName',
-                header: ({ column }) => <DataGridColumnHeader title="First Name" filter={<ColumnInputFilter column={column} />} column={column} />,
-                enableSorting: true,
-                cell: (info) => {
-                    return info.row.original.firstName;
-                },
-                meta: {
-                    className: 'min-w-[100px]',
-                    cellClassName: 'font-normal',
-                }
-            },
-            {
-                accessorFn: (row: ITableData) => row,
-                id: 'lastName',
-                header: ({ column }) => <DataGridColumnHeader title="Last Name" filter={<ColumnInputFilter column={column} />} column={column} />,
-                enableSorting: true,
-                cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
-                    return row.original.lastName
-                },
-                meta: {
-                    className: 'min-w-[100px]',
-                    cellClassName: 'font-normal',
-                }
-            },
-            {
-                accessorFn: (row: ITableData) => row,
-                id: 'userName',
-                header: ({ column }) => <DataGridColumnHeader title="User Name" filter={<ColumnInputFilter column={column} />} column={column} />,
-                enableSorting: true,
-                cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
-                    return row.original.userName
-                },
-                meta: {
-                    className: 'min-w-[100px]',
-                    cellClassName: 'font-normal',
-                }
-            },
-            {
-                accessorFn: (row: ITableData) => row,
-                id: 'email',
-                header: ({ column }) => <DataGridColumnHeader className='justify-center' title="Email" filter={<ColumnInputFilter column={column} />} column={column} />,
-                enableSorting: true,
-                cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
-                    return row.original.email
-                },
-                meta: {
-                    className: 'min-w-[100px] text-center',
-                    cellClassName: 'font-normal text-center',
-                }
-            },
-            {
-                accessorFn: (row: ITableData) => row,
-                id: 'phoneNumber',
-                header: ({ column }) => <DataGridColumnHeader  title="Phone number" column={column} />,
-                enableSorting: false,
-                cell: ({ row }) => {
-                    return row.original.phoneNumber ? row.original.phoneNumber : "N/A";
-                },
-                meta: {
-                    className: 'min-w-[100px]',
-                    cellClassName: 'font-normal',
-                }
-            },
-            {
-                accessorFn: (row: ITableData) => row,
-                id: 'walletBalance',
-                header: ({ column }) => <DataGridColumnHeader title="Wallet Balance" filter={<ColumnInputFilter column={column} />} column={column} />,
-                enableSorting: true,
-                cell: (info) => {
-                    return info.row.original.walletBalance ? info.row.original.walletBalance : "N/A";
-                },
-                meta: {
-                    className: 'min-w-[100px]',
-                    cellClassName: 'font-normal text-center',
-                }
-            },
-            {
-                accessorFn: (row) => row.totalOrders,
-                id: 'totalOrders',
-                header: ({ column }) => <DataGridColumnHeader title="Total Orders" column={column} />,
-                enableSorting: true,
-                cell: (info) => {
-                    return info.row.original.totalOrders;
-                },
-                meta: {
-                    headerClassName: 'min-w-[80px]',
-                    cellClassName: 'font-normal',
-                }
-            },
-            {
-                accessorFn: (row) => row.status,
-                id: 'country',
-                header: ({ column }) => <DataGridColumnHeader className='justify-center' title="Country" column={column} />,
-                enableSorting: true,
-                cell: (info) => {
-                    return info.row.original.country;
-                },
-                meta: {
-                    headerClassName: 'min-w-[80px]',
-                    cellClassName: 'font-normal',
-                }
-            },
-            {
-                accessorFn: (row) => row.governorate,
-                id: 'governorate',
-                header: ({ column }) => <DataGridColumnHeader title="Governorate" column={column} />,
-                enableSorting: true,
-                cell: (info) => {
-                    return info.row.original.governorate;
-                },
-                meta: {
-                    headerClassName: 'min-w-[80px]',
-                    cellClassName: 'font-normal',
-                }
-            },
-            {
-                accessorFn: (row) => row.city,
-                id: 'city',
-                header: ({ column }) => <DataGridColumnHeader className='justify-center' title="City" column={column} />,
-                enableSorting: true,
-                cell: (info) => {
-                    return info.row.original.city;
-                },
-                meta: {
-                    headerClassName: 'min-w-[80px]',
-                    cellClassName: 'font-normal',
-                }
-            },
-            {
                 id: 'status',
                 header: ({ column }) => <DataGridColumnHeader className='justify-center' title="Status" column={column} />,
                 enableSorting: false,
@@ -267,18 +129,6 @@ const CommonTable = (props: any) => {
     const handleRowSelection = (state: RowSelectionState) => {
         const selectedRowIds: any = Object.keys(state);
         setSelectedData(selectedRowIds)
-        // if (selectedRowIds.length > 0) {
-        //     toast(`Total ${selectedRowIds.length} are selected.`, {
-        //         description: `Selected row IDs: ${selectedRowIds}`,
-        //         action: {
-        //             label: 'Undo',
-        //             onClick: () => {
-        //                 setSelectedData([])
-        //                 handleRowSelection({})
-        //             }
-        //         }
-        //     });
-        // }
     };
 
     const handleSearchTable = (e: any) => {
@@ -346,13 +196,13 @@ const CommonTable = (props: any) => {
     };
 
     return (
-        <div className='oparation-table mb-2'>
+        <div className={`oparation-table mb-2 ${props.className}`}>
             <DataGrid
                 columns={columnsList ? columnsList : columns}
                 data={tableList}
                 rowSelection={true}
                 onRowSelectionChange={handleRowSelection}
-                pagination={{ size: 10 }}
+                pagination={{ size: pageSize ? pageSize : 10 }}
                 sorting={[{ id: 'users', desc: false }]}
                 toolbar={Toolbar()}
                 layout={{ card: true, cellSpacing: 'xs' }}

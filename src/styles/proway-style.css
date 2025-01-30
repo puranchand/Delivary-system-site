@@ -195,6 +195,18 @@ img.active-rating {
     filter: brightness(0) saturate(100%) invert(72%) sepia(93%) saturate(1281%) hue-rotate(347deg) brightness(100%) contrast(98%);
 }
 
+.driver-pages-div {
+    margin: 0;
+} 
+
+.driver-pages-div .grid.card {
+    border-top: navajowhite;
+    border-bottom: none;
+    border-radius: 0;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
 @media only screen and (min-width: 1280px) {
     .container-fixed {
         max-width: 100% !important;

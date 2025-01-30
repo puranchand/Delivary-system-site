@@ -186,11 +186,11 @@ const DriverFlashRoute = () => {
             },
             {
                 accessorFn: (row: ITableData) => row,
-                id: 'shipmentID',
-                header: ({ column }) => <DataGridColumnHeader title="Shipment ID" filter={<ColumnInputFilter column={column} />} column={column} />,
+                id: 'orderId',
+                header: ({ column }) => <DataGridColumnHeader title="Order ID" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: true,
                 cell: (info) => {
-                    return info.row.original.shipmentID;
+                    return info.row.original.orderId;
                 },
                 meta: {
                     className: 'min-w-[100px]',
@@ -200,21 +200,59 @@ const DriverFlashRoute = () => {
             {
                 accessorFn: (row: ITableData) => row,
                 id: 'orderDate',
-                header: ({ column }) => <DataGridColumnHeader title="Date" filter={<ColumnInputFilter column={column} />} column={column} />,
+                header: ({ column }) => <DataGridColumnHeader title="Order Date" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: true,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
                     return row.original.orderDate
                 },
                 meta: {
                     className: 'min-w-[100px]',
-                    cellClassName: 'font-normal',
+                    cellClassName: 'font-normal whitespace-nowrap',
                 }
             },
-
+            {
+                accessorFn: (row) => row.dimensions,
+                id: 'dimensions',
+                header: ({ column }) => <DataGridColumnHeader className='justify-center' title="Dimensions" column={column} />,
+                enableSorting: true,
+                cell: (info) => {
+                    return info.row.original.dimensions;
+                },
+                meta: {
+                    headerClassName: 'min-w-[80px]',
+                    cellClassName: 'font-normal text-center',
+                }
+            },
+            {
+                accessorFn: (row) => row.status,
+                id: 'weight',
+                header: ({ column }) => <DataGridColumnHeader className='justify-center' title="Weight" column={column} />,
+                enableSorting: true,
+                cell: (info) => {
+                    return info.row.original.weight;
+                },
+                meta: {
+                    headerClassName: 'min-w-[80px]',
+                    cellClassName: 'font-normal text-center',
+                }
+            },
+            {
+                accessorFn: (row: ITableData) => row,
+                id: 'courierZone',
+                header: ({ column }) => <DataGridColumnHeader title="Courier Zone" filter={<ColumnInputFilter column={column} />} column={column} />,
+                enableSorting: true,
+                cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
+                    return row.original.courierZone
+                },
+                meta: {
+                    className: 'min-w-[100px]',
+                    cellClassName: 'font-normal whitespace-nowrap text-center',
+                }
+            },
             {
                 accessorFn: (row) => row.from,
                 id: 'from',
-                header: ({ column }) => <DataGridColumnHeader title="Origin" column={column} />,
+                header: ({ column }) => <DataGridColumnHeader title="From" column={column} />,
                 enableSorting: true,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
                     return (
@@ -236,7 +274,7 @@ const DriverFlashRoute = () => {
             },
             {
                 id: 'to',
-                header: ({ column }) => <DataGridColumnHeader title="Destination" column={column} />,
+                header: ({ column }) => <DataGridColumnHeader title="To" column={column} />,
                 enableSorting: false,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
                     return (
@@ -258,58 +296,6 @@ const DriverFlashRoute = () => {
                 }
             },
             {
-                accessorFn: (row) => row.status,
-                id: 'weight',
-                header: ({ column }) => <DataGridColumnHeader className='justify-center' title="Total Weight" column={column} />,
-                enableSorting: true,
-                cell: (info) => {
-                    return info.row.original.weight;
-                },
-                meta: {
-                    headerClassName: 'min-w-[80px]',
-                    cellClassName: 'font-normal',
-                }
-            },
-            {
-                accessorFn: (row) => row.noOfItems,
-                id: 'noOfItems',
-                header: ({ column }) => <DataGridColumnHeader title="No. of Items" column={column} />,
-                enableSorting: true,
-                cell: (info) => {
-                    return info.row.original.noOfItems;
-                },
-                meta: {
-                    headerClassName: 'min-w-[80px]',
-                    cellClassName: 'font-normal',
-                }
-            },
-            {
-                accessorFn: (row) => row.typeOfVehicle,
-                id: 'typeOfVehicle',
-                header: ({ column }) => <DataGridColumnHeader className='justify-center' title="Type Of Vehicle" column={column} />,
-                enableSorting: true,
-                cell: (info) => {
-                    return info.row.original.typeOfVehicle;
-                },
-                meta: {
-                    headerClassName: 'min-w-[80px]',
-                    cellClassName: 'font-normal',
-                }
-            },
-            {
-                accessorFn: (row: ITableData) => row,
-                id: 'driver',
-                header: ({ column }) => <DataGridColumnHeader title="Driver" filter={<ColumnInputFilter column={column} />} column={column} />,
-                enableSorting: true,
-                cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
-                    return row.original.driver
-                },
-                meta: {
-                    className: 'min-w-[100px]',
-                    cellClassName: 'font-normal',
-                }
-            },
-            {
                 id: 'status',
                 header: ({ column }) => <DataGridColumnHeader className='justify-center' title="Status" column={column} />,
                 enableSorting: false,
@@ -317,7 +303,8 @@ const DriverFlashRoute = () => {
                     return (ButtonByType(info.row.original.status));
                 },
                 meta: {
-                    headerClassName: 'w-[60px]'
+                    headerClassName: 'w-[60px]',
+                    cellClassName: 'text-center'
                 }
             }
         ],
@@ -326,7 +313,7 @@ const DriverFlashRoute = () => {
 
     return (
         <DriverWrapper>
-            <CommonTable gotoDetailRoutePrefix="/drivers" columnsList={columns} dataList={DriverFlashData} />
+            <CommonTable className="driver-pages-div" gotoDetailRoutePrefix="/drivers" columnsList={columns} dataList={DriverFlashData} />
         </DriverWrapper>
     )
 }

@@ -120,4 +120,4 @@ const CompanyProfile = () => {
   );
 };
 
-export { CompanyProfile, type ICompanyProfileItem, type ICompanyProfileItems };
+export { CompanyProfile };

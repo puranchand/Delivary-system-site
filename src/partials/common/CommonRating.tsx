@@ -26,7 +26,7 @@ const CommonRating = ({ className, rating, round }: IRatingProps) => {
           ) : (
             <i className="rating-on ki-solid ki-star text-base leading-none"></i>
           )}
-          <i className="rating-off ki-outline ki-star text-base leading-none"></i>
+          <i className="rating-off ki-solid ki-star text-base leading-none" style={{color: "#bfbebe"}}></i>
         </div>
       ))}
     </div>
