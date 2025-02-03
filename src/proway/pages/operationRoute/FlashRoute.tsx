@@ -3,6 +3,7 @@ import Operation from "../Operation";
 import { OperationTable } from "@/pages/network/user-table/team-crew/blocks/users/OperationTable";
 import { Container } from "@/components/container";
 import { BreadcrumbTypes } from "@/components";
+import ReactHelmet from "@/proway/components/ReactHelmet";
 
 
 interface INavbarMenuItem {
@@ -48,6 +49,8 @@ const dataItems: INavbarMenuItems = [
 const FlashRoute = () => {
     
     return (
+        <>
+        {/* <ReactHelmet title={"flash-route"} /> */}
         <Operation 
             pageTitle={"Order Processing"} 
             totalCount={25} 
@@ -58,6 +61,8 @@ const FlashRoute = () => {
                 <OperationTable gotoDetailRoutePrefix="/operation/order-processing/flash-route" />
             </Container>
         </Operation>
+        </>
+        
     )
 }
 

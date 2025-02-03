@@ -1,4 +1,3 @@
-import { KeenIcon } from '@/components/keenicons';
 import { NavbarMenu } from './NavbarMenu';
 
 const Navbar = (props: any) => {

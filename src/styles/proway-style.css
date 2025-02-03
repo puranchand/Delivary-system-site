@@ -11,6 +11,10 @@
     width: auto;
 }
 
+.oparation-table .grid.card {
+    box-shadow: 0px 5px 6px 1px #c2c2c2;
+}
+
 /* Plan Details drawer style */
 .plan-details-drawer .MuiPaper-root.MuiDrawer-paper {
     width: calc(100% - var(--tw-sidebar-width));

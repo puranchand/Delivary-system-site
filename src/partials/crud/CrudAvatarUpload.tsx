@@ -4,13 +4,19 @@ import { ImageInput } from '@/components/image-input';
 import type { IImageInputFile } from '@/components/image-input';
 import { useState } from 'react';
 
-const CrudAvatarUpload = () => {
+const CrudAvatarUpload = (props: any) => {
+  const { file, setFile } = props;
   const [avatar, setAvatar] = useState<IImageInputFile[]>([
-    { dataURL: toAbsoluteUrl(`/media/avatars/300-2.png`) }
+    { dataURL: toAbsoluteUrl(file ? file : `/media/avatars/300-2.png`) }
   ]);
 
+  const handleSetFile = (value: any) => {
+    setAvatar(value)
+    setFile(value)
+  }
+
   return (
-    <ImageInput value={avatar} onChange={(selectedAvatar) => setAvatar(selectedAvatar)}>
+    <ImageInput value={avatar} onChange={(selectedAvatar) => handleSetFile(selectedAvatar)}>
       {({ onImageUpload }) => (
         <div className="image-input size-16" onClick={onImageUpload}>
           <div
@@ -25,7 +31,6 @@ const CrudAvatarUpload = () => {
           <span className="tooltip" id="image_input_tooltip">
             Click to remove or revert
           </span>
-
           <div
             className="image-input-placeholder rounded-full border-2 border-success image-input-empty:border-gray-300"
             style={{ backgroundImage: `url(${toAbsoluteUrl(`/media/avatars/blank.png`)})` }}

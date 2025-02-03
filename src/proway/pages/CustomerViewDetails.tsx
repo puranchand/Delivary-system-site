@@ -2,26 +2,9 @@ import React from "react";
 import { Container } from "@/components/container";
 import { BreadcrumbTypes } from "@/components";
 import Customers from "./Customers";
-import CustomersData from '../data/CustomersData.json';
-import { CustomersOtpTable } from "../tables/CustomersOtpTable";
 import { useParams } from "react-router";
-import { CustomersTable } from "../tables/CustomersTable";
-import { OrderCardTypes, OrderDetailCard } from "../components/OrderDetailCard";
 import { toAbsoluteUrl } from "@/utils";
 import { Grid } from "../components/Grid";
-
-// const CustomerDataList:any = CustomersData.customerList
-
-const OrderProductType: OrderCardTypes = [
-    { label: 'Operation ID', value: '27-1973-05' },
-    { label: 'Order ID', value: '545-866-888' },
-    { label: 'Collection Required', value: 'Yes' },
-    { label: 'Order Status', value: 'Placed' },
-    { label: 'Courier Zone', value: 'In-City' },
-    { label: 'Date', value: '24-10-2024 14:15:00' },
-    { label: 'Signature Required:', value: 'Yes' },
-    { label: '2FA', value: 'No' },
-];
 
 const CustomerViewDetails = () => {
     const { id } = useParams();

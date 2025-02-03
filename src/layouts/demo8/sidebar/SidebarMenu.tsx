@@ -72,7 +72,7 @@ const SidebarMenu = () => {
       title: 'Settings',
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/setting-icon.svg'),
-      path: '/settings',
+      path: '/settings/users',
       // children: megaMenuConfig?.[5].children
     }
   ];

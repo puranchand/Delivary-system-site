@@ -116,7 +116,7 @@ const PermissionsToggle = () => {
           </a>
         </h3>
       </div>
-      <div className="card-body grid grid-cols-1 lg:grid-cols-2 gap-5 py-5 lg:py-7.5">
+      <div className="card-body grid grid-cols-1 lg:grid-cols-1 gap-5 py-5 lg:py-7.5">
         {items.map((item, index) => {
           return renderItem(item, index);
         })}

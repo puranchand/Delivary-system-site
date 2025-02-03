@@ -112,6 +112,15 @@ import DriverLocation from '@/proway/pages/DriverComponent/DriverLocation';
 import DriverEarning from '@/proway/pages/DriverComponent/DriverEarning';
 import DriverReview from '@/proway/pages/DriverComponent/DriverReview';
 import DriverKYC from '@/proway/pages/DriverComponent/DriverKYC';
+import SettingUser from '@/proway/pages/Setting/SettingUser';
+import SettingUserDetails from '@/proway/pages/Setting/SettingUserDetails';
+import SettingUserRoles from '@/proway/pages/Setting/SettingUserRoles';
+import SettingShipmentStage from '@/proway/pages/Setting/SettingShipmentStage';
+import SettingLocationCountry from '@/proway/pages/Setting/SettingLocationCountry';
+import SettingProfile from '@/proway/pages/Setting/SettingProfile';
+import SettingLocationCity from '@/proway/pages/Setting/SettingLocationCity';
+import SettingLocationGovernorate from '@/proway/pages/Setting/SettingLocationGovernorate';
+import SettingAutomationRules from '@/proway/pages/Setting/SettingAutomationRules';
 
 const AppRoutes = (): ReactElement => {
   return (
@@ -245,7 +254,18 @@ const AppRoutes = (): ReactElement => {
           <Route path="/customers/:id/customer-details" element={<CustomerViewDetails />} />
           <Route path="/customers/otp-list" element={<CustomerOtpList />} />
           {/* <Route path="/shipment" element={<Dashboard />} /> */}
-          <Route path="/settings" element={<Demo1DarkSidebarPage />} />
+          <Route path="/settings/users" element={<SettingUser />} />
+          <Route path="/settings/user/:id" element={<SettingUserDetails />} />
+          <Route path="/settings/roles" element={<SettingUserRoles />} />
+          <Route path="/settings/locations" element={<SettingLocationCountry />} />
+          <Route path="/settings/locations/country" element={<SettingLocationCountry />} />
+          <Route path="/settings/locations/governorate" element={<SettingLocationGovernorate />} />
+          <Route path="/settings/locations/city" element={<SettingLocationCity />} />
+
+          <Route path="/settings/profile" element={<SettingProfile />} />
+          <Route path="/settings/shipment-stages" element={<SettingShipmentStage />} />
+          <Route path="/settings/automation-rules" element={<SettingAutomationRules />} />
+
           <Route path="/" element={<ProfileDefaultPage />} />
           <Route path="/test" element={<AccountGetStartedPage />} />
           
