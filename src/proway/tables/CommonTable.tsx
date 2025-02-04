@@ -7,6 +7,7 @@ import {
     KeenIcon,
     DataGridRowSelectAll,
     DataGridRowSelect,
+    ContentLoader,
 } from '@/components';
 import { ColumnDef, Column, RowSelectionState } from '@tanstack/react-table';
 // import { toast } from 'sonner';
@@ -17,6 +18,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { ButtonByType } from './tableBtn';
 import { Navbar } from '../components/OperationNav';
 import { Separator } from '@/components/ui/separator';
+import { RootState } from '@/redux/store';
+import { useDispatch, useSelector } from 'react-redux';
 
 const defaultTableData = CustomersData.customerList
 
@@ -55,7 +58,7 @@ export interface IColumnFilterProps<TData, TValue> {
 }
 
 const CommonTable = (props: any) => {
-    const { gotoDetailRoutePrefix, columnsList, pageSize, noToolBar = true, handleSelectData, toolbarRightBtn } = props;
+    const { gotoDetailRoutePrefix, columnsList, dataList, pageSize, noToolBar = true, handleSelectData, toolbarRightBtn } = props;
     const { isRTL } = useLanguage();
 
     const ColumnInputFilter = <TData, TValue>({ column }: IColumnFilterProps<TData, TValue>) => {
@@ -122,7 +125,7 @@ const CommonTable = (props: any) => {
         []
     );
 
-    const data: ITableData[] = useMemo(() => props?.dataList?.length ? props.dataList : defaultTableData, []);
+    const data: ITableData[] = useMemo(() => dataList?.length ? dataList : defaultTableData, []);
     const [tableList, setTableList] = useState(data);
     const [searchInput, setSearchInput] = useState('');
     const [selectedData, setSelectedData] = useState([]);
@@ -206,13 +209,26 @@ const CommonTable = (props: any) => {
                                     Add City
                                 </button>
                             </div> : ""}
-                            {toolbarRightBtn ? toolbarRightBtn : ""}
+                        {toolbarRightBtn ? toolbarRightBtn : ""}
                     </div>
                 </div>
             </div>
 
         );
     };
+
+    const { isLoading } = useSelector((state: RootState) => state.auth)
+
+    if (isLoading) {
+        return (
+            <div className={`oparation-table`}>
+                <div className='w-full h-full flex justify-center items-center min-h-[300px]'>
+                    <ContentLoader />
+                </div>
+            </div>
+
+        )
+    }
 
     return (
         <div className={`oparation-table mb-2 ${props.className}`}>

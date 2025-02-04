@@ -1,11 +1,13 @@
 import { configureStore } from '@reduxjs/toolkit'
 import counterReducer from './counterSlice'
 import operationReducer from './operationSlice'
+import authReducer from './authSlice'
 
 export const store = configureStore({
   reducer: {
     counter: counterReducer,
     operation: operationReducer,
+    auth: authReducer
   },
 })
 

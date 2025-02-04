@@ -28,6 +28,8 @@ import { INavbarMenuItems } from "@/layouts/demo5";
 import { ModalComponent } from "@/proway/components/ModalComponent";
 import { DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useDispatch } from "react-redux";
+import { handleLoading } from "@/redux/authSlice";
 
 const routeConfig: BreadcrumbTypes = [
     {
@@ -88,11 +90,22 @@ const demoData: any = {
     to: "Hillah",
 }
 
-const UserData = userDataByTitle(SettingUserData, "users")
-console.log(UserData, "UserData")
+const makeUniqueId = (index:any) => {
+    const unique = Math.random().toString(16).slice(2)
+    return `${unique}${index}`
+}
+
+
+
+const UserListByLocation = userDataByTitle(SettingUserData, "users");
+
+
+
+const SettingUserDataIdUodate = UserListByLocation.map((res:any, i:number) => ({...res, id: makeUniqueId(i) }))
+console.log(SettingUserDataIdUodate, "SettingUserDataIdUodate")
 
 interface ITableData {
-    cityId?: string;
+    countryID?: string;
     countryCode?: string;
     orderDate?: string;
     driver?: string;
@@ -126,9 +139,27 @@ interface IColumnFilterProps<TData, TValue> {
 }
 
 
-const SettingLocationCountry = () => {
 
+const SettingLocationCountry = () => {
+    const dispatch = useDispatch();
     const { isRTL } = useLanguage();
+
+    const [isOpen, setIsOpen] = useState(false);
+    const [state, setState] = useState({
+        id: "",
+        country: "",
+        city: "",
+        governorate: "",
+        status: "",
+    });
+    const [userdataList, setUserDataList] = useState([])
+    const [selectedUser, setSelectedUser] = useState({})
+
+    useEffect(() => {
+        if (!userdataList?.length) {    
+            setUserDataList(SettingUserDataIdUodate)
+        }
+    }, [])
 
     const ColumnInputFilter = <TData, TValue>({ column }: IColumnFilterProps<TData, TValue>) => {
         return (
@@ -169,7 +200,7 @@ const SettingLocationCountry = () => {
                                 <img src={"/media/app/blue-pencil.svg"} className="h-[14px] w-auto inline-block mr-1" alt='view-details' />
                                 Edit
                             </button>
-                            <button onClick={() => handleDelete(row.original)} className="h-[23px] w-auto rounded btn btn-sm btn-outline btn-danger ml-2  no-hover ps-1">
+                            <button onClick={() => handleDelete(row.original, userdataList)} className="h-[23px] w-auto rounded btn btn-sm btn-outline btn-danger ml-2  no-hover ps-1">
                                 <img src={"/media/app/red-delete-icon.svg"} className="h-[14px] w-auto inline-block mr-1" alt='view-details' />
                                 Delete
                             </button>
@@ -183,12 +214,12 @@ const SettingLocationCountry = () => {
                 }
             },
             {
-                accessorFn: (row: ITableData) => row.cityId,
-                id: 'cityId',
+                accessorFn: (row: ITableData) => row.countryID,
+                id: 'countryID',
                 header: ({ column }) => <DataGridColumnHeader className='justify-center' title="Country ID" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: true,
                 cell: (info) => {
-                    return info.row.original.cityId;
+                    return info.row.original.countryID;
                 },
                 meta: {
                     headerClassName: 'min-w-[100px]',
@@ -224,7 +255,7 @@ const SettingLocationCountry = () => {
             {
                 accessorFn: (row: ITableData) => row,
                 id: 'countryCode',
-                header: ({ column }) => <DataGridColumnHeader title="Country Code" filter={<ColumnInputFilter column={column} />} column={column} />,
+                header: ({ column }) => <DataGridColumnHeader className='justify-center' title="Country Code" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: true,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
                     return row.original.countryCode
@@ -250,26 +281,10 @@ const SettingLocationCountry = () => {
         []
     );
 
-    const [isOpen, setIsOpen] = useState(false);
-    const [state, setState] = useState({
-        id: "",
-        country: "",
-        city: "",
-        governorate: "",
-        status: "",
-    });
-    const [dataList, setDataList] = useState([])
-    const [selectedUser, setSelectedUser] = useState({})
 
-    useEffect(() => {
-        if (!dataList?.length) {
-            setDataList(UserData)
-        }
-    }, [])
 
 
     const handleChange = (value: any, type: string) => {
-        console.log(value, "value===>", type)
         setState({
             ...state,
             [type]: value
@@ -289,9 +304,7 @@ const SettingLocationCountry = () => {
 
 
     const updateOrAdd = (arr: any, key: string, newItem: any) => {
-        console.log(newItem, "newItemioio",arr)
         // get the new item key]
-       
 
         // get the object have the same key
         const find = arr?.length && arr.find((item: any) => item[key] === newItem[key]);
@@ -308,16 +321,21 @@ const SettingLocationCountry = () => {
 
 
     const handleSubmit = () => {
-      
+       
         let updatedList = [];
+        dispatch(handleLoading(true))
         if (state?.id) {
-            updatedList = updateOrAdd(dataList, "id", { ...state, ...demoData })
+            updatedList = updateOrAdd(userdataList, "id", { ...state, ...demoData })
         } else {
-            const newId = dataList?.length + 1
-            updatedList = updateOrAdd(dataList, "id", { ...state, ...demoData, id: newId })
+            const newId = userdataList?.length + 1
+            updatedList = updateOrAdd(userdataList, "id", { ...state, ...demoData, id: newId.toString() })
         }
-        setDataList(updatedList)
+        setUserDataList(updatedList)
         setIsOpen(false)
+        setTimeout(() => {
+            dispatch(handleLoading(false))
+        }, 1000)
+        
     }
 
     const handleAddEdit = (data:any) => {
@@ -325,33 +343,45 @@ const SettingLocationCountry = () => {
         setState(data)
     }
 
-    const handleDelete = (data:any) => {
-        console.log(data, "data000", dataList)
-        const updatedList = dataList.filter((val:any) => val?.id !== data?.id)
-        console.log(updatedList, "909090")
-        // setDataList(updatedList)
+    const handleDelete = (data:any, list:any) => {
+        console.log(userdataList, "userdataList---->", data, list)
+        if(userdataList?.length){
+            dispatch(handleLoading(true))
+            const updatedList = userdataList.filter((val:any) => val?.id !== data.id)
+            console.log(updatedList, "909090")
+            setTimeout(() => {
+                dispatch(handleLoading(false))
+            }, 1000)
+        }
+      
+      
+        // setUserDataList(updatedList)
     }
 
     return (
         <>
             <Setting
                 pageTitle={"Country"}
-                totalCount={dataList?.length}
+                totalCount={userdataList?.length}
                 breadcrumbRoutes={routeConfig}
                 navRoutes={dataItems}
             >
                 <Container>
-                    <CommonTable
-                        gotoDetailRoutePrefix="/setting"
-                        columnsList={columns}
-                        dataList={dataList}
-                        navRoutes={dataItems}
-                        toolbarRightBtn={
-                            <button className="btn btn-sm btn-outline btn-primary" onClick={() => handleAddEdit({})}>
-                                Add City
-                            </button>
-                        }
-                    />
+                    {userdataList?.length ?
+                        <CommonTable
+                            gotoDetailRoutePrefix="/setting"
+                            columnsList={columns}
+                            dataList={userdataList}
+                            navRoutes={dataItems}
+                            toolbarRightBtn={
+                                <button className="btn btn-sm btn-outline btn-primary" onClick={() => handleAddEdit({})}>
+                                    Add City
+                                </button>
+                            }
+                        />
+                        : ""
+                    }
+                    
                 </Container>
             </Setting>
             <ModalComponent
