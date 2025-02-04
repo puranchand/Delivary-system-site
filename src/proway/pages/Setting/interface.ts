@@ -1,0 +1,33 @@
+export interface ITableData {
+    shipmentID?: string;
+    countryCallingCode?: string;
+    countryCode?: string;
+    countryID?: string;
+    orderDate?: string;
+    driver?: string;
+    email?: string;
+    phoneNumber?: string;
+    walletBalance?: string;
+    totalOrders?: string;
+    weight?: string;
+    noOfItems?: string;
+    typeOfVehicle?: string;
+    otp?: string;
+    fromAddress: string | undefined;
+    toAddress: string | undefined;
+    id: any;
+    orderId?: string;
+    operationID?: string;
+    mappedOutId?: string;
+    collectionRequired?: string;
+    collectionID?: string;
+    dimensions?: string;
+    courierZone?: string;
+    cityId?: string;
+    city?: string;
+    country?: string;
+    governorate?: string;
+    from?: string;
+    to?: string;
+    status?: string;
+}

@@ -58,7 +58,7 @@ export interface IColumnFilterProps<TData, TValue> {
 }
 
 const CommonTable = (props: any) => {
-    const { gotoDetailRoutePrefix, columnsList, dataList, pageSize, noToolBar = true, handleSelectData, toolbarRightBtn } = props;
+    const { gotoDetailRoutePrefix, columnsList, dataList, pageSize, noToolBar = true, handleSelectData, toolbarRightBtn, searchKeys=[] } = props;
     const { isRTL } = useLanguage();
 
     const ColumnInputFilter = <TData, TValue>({ column }: IColumnFilterProps<TData, TValue>) => {
@@ -139,9 +139,11 @@ const CommonTable = (props: any) => {
     const handleSearchTable = (e: any) => {
         e.preventDefault()
         setSearchInput(e.target.value)
-        const updatedlist: any = defaultTableData.filter((val: any) => (val?.operationID?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
-            val?.collectionID?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
-            val?.orderId?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase())
+        const updatedlist: any = data.filter((val: any) => (
+            val?.[searchKeys[0]]?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
+            val?.[searchKeys[1]]?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
+            val?.[searchKeys[2]]?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
+            val?.[searchKeys[3]]?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase())
         ));
         setTableList(updatedlist)
     }

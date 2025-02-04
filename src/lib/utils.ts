@@ -13,3 +13,24 @@ export const userDataByTitle = (listOfObj:any, title:string) => {
 
   return filterList.data
 }
+
+export const UniqueId = (addon: any) => {
+  const unique = Math.random().toString(16).slice(2)
+  return `${unique}${addon}`
+}
+
+export const updateOrAdd = (arr: any, key: string, newItem: any) => {
+  // get the new item key]
+
+  // get the object have the same key
+  const find = arr?.length && arr.find((item: any) => item[key] === newItem[key]);
+
+  if (find) { // the find object is a reference type
+    const ItemIndex = arr.findIndex((x: any) => x[key] === newItem[key]);
+    arr[ItemIndex] = { ...find, ...newItem } // update the value
+  } else {
+    arr.push(newItem); // push new item if there is no object have the same key 
+  }
+
+  return arr;
+}
