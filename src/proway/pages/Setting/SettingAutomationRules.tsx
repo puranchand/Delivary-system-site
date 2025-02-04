@@ -35,6 +35,7 @@ import { GridCol } from "@/proway/components/Grid/MuiGrid";
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
+import { ModalComponent } from "@/proway/components/ModalComponent";
 
 const stagesList: any = [
     {
@@ -116,6 +117,7 @@ const SettingAutomationRules = () => {
         city: "Baghdad",
 
     });
+
     useEffect(() => {
         if (selectedUser) {
             setUserDetails(selectedUser)
@@ -268,60 +270,63 @@ const SettingAutomationRules = () => {
     }
 
     return (
-        <Setting
-            pageTitle={"Automation Rules"}
-            breadcrumbRoutes={routeConfig}
-            navRoutes={[]}
-            upperContent={
-                <>
-                    <div className="card-header pt-0 flex-wrap gap-2 px-0 border-b-0">
-                        <h3 className="card-title font-medium text-2xl leading-4 w-full">
-                            <div className="mb-6">{"Automation Rules"}</div>
-                            <Grid gap='5' lgGap='5' col='1' smCol='1' mdCol='1' lgCol='2' xlCol='2' className="justify-between w-full">
-                                <div className="flex">
-                                    <label className="input input-sm max-w-[251px]">
-                                        <KeenIcon icon="magnifier" />
-                                        <input
-                                            type="text"
-                                            placeholder="Search"
-                                        // value={searchInput}
-                                        // onChange={(e) => handleSearchTable(e)}
-                                        />
-                                    </label>
-                                </div>
-                                <div className="flex lg:justify-end">
-                                    <button
-                                        className="min-h-[32px] btn btn-xs text-sm btn-primary btn-outline rounded-l w-auto justify-center whitespace-nowrap mr-2"
-                                    >
-                                        {"Add New Rule"}
-                                    </button>
-                                    <button
-                                        className="min-h-[32px] btn btn-xs text-sm btn-success btn-outline rounded-l  justify-center whitespace-nowrap"
-                                    >
-                                        {"Save Changes"}
-                                    </button>
-                                </div>
-                            </Grid>
-                        </h3>
-                    </div>
-                </>
-            }
-        >
-            <Container>
-                <div className="card card-header gap-2 border-b-0 py-3 px-5 mb-2 items-start custom-b-shadow">
-                    <div className="flex gap-2.5 w-full">
-                        <div className="flex flex-col gap-0.5 w-full">
-                            <div className="card-body pt-1 pb-1 px-0">
-                                <div className="">
-                                    {renderCard()}
-                                </div>
+        <>
+            <Setting
+                pageTitle={"Automation Rules"}
+                breadcrumbRoutes={routeConfig}
+                navRoutes={[]}
+                upperContent={
+                    <>
+                        <div className="card-header pt-0 flex-wrap gap-2 px-0 border-b-0">
+                            <h3 className="card-title font-medium text-2xl leading-4 w-full">
+                                <div className="mb-6">{"Automation Rules"}</div>
+                                <Grid gap='5' lgGap='5' col='1' smCol='1' mdCol='1' lgCol='2' xlCol='2' className="justify-between w-full">
+                                    <div className="flex">
+                                        <label className="input input-sm max-w-[251px]">
+                                            <KeenIcon icon="magnifier" />
+                                            <input
+                                                type="text"
+                                                placeholder="Search"
+                                            // value={searchInput}
+                                            // onChange={(e) => handleSearchTable(e)}
+                                            />
+                                        </label>
+                                    </div>
+                                    <div className="flex lg:justify-end">
+                                        <button
+                                            className="min-h-[32px] btn btn-xs text-sm btn-primary btn-outline rounded-l w-auto justify-center whitespace-nowrap mr-2"
+                                            // onClick={() => setIsOpen(!isOpen)}
+                                        >
+                                            {"Add New Rule"}
+                                        </button>
+                                        <button
+                                            className="min-h-[32px] btn btn-xs text-sm btn-success btn-outline rounded-l  justify-center whitespace-nowrap"
+                                        >
+                                            {"Save Changes"}
+                                        </button>
+                                    </div>
+                                </Grid>
+                            </h3>
+                        </div>
+                    </>
+                }
+            >
+                <Container>
+                    <div className="card card-header gap-2 border-b-0 py-3 px-5 mb-2 items-start custom-b-shadow">
+                        <div className="flex gap-2.5 w-full">
+                            <div className="flex flex-col gap-0.5 w-full">
+                                <div className="card-body pt-1 pb-1 px-0">
+                                    <div className="">
+                                        {renderCard()}
+                                    </div>
 
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </Container>
-        </Setting>
+                </Container>
+            </Setting>
+        </>
     )
 }
 

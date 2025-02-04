@@ -55,7 +55,7 @@ export interface IColumnFilterProps<TData, TValue> {
 }
 
 const CommonTable = (props: any) => {
-    const { gotoDetailRoutePrefix, columnsList, pageSize, noToolBar = true, handleSelectData } = props;
+    const { gotoDetailRoutePrefix, columnsList, pageSize, noToolBar = true, handleSelectData, toolbarRightBtn } = props;
     const { isRTL } = useLanguage();
 
     const ColumnInputFilter = <TData, TValue>({ column }: IColumnFilterProps<TData, TValue>) => {
@@ -173,38 +173,40 @@ const CommonTable = (props: any) => {
                             </label>
                         </div>
 
-                        {selectedData && selectedData.length ? <div className="flex flex-wrap gap-2.5">
-                            <Select defaultValue="">
-                                <SelectTrigger className="w-40" size="sm">
-                                    <SelectValue placeholder="Select Country" />
-                                </SelectTrigger>
-                                <SelectContent className="w-40">
-                                    <SelectItem value="Accept" className='text-left px-2'>
-                                        Label Created
-                                    </SelectItem>
-                                    <SelectItem value="oldest" className='text-left px-2'>
-                                        Cancel
-                                    </SelectItem>
-                                </SelectContent>
-                            </Select>
+                        {selectedData && selectedData.length ?
+                            <div className="flex flex-wrap gap-2.5">
+                                <Select defaultValue="">
+                                    <SelectTrigger className="w-40" size="sm">
+                                        <SelectValue placeholder="Select Country" />
+                                    </SelectTrigger>
+                                    <SelectContent className="w-40">
+                                        <SelectItem value="Accept" className='text-left px-2'>
+                                            Label Created
+                                        </SelectItem>
+                                        <SelectItem value="oldest" className='text-left px-2'>
+                                            Cancel
+                                        </SelectItem>
+                                    </SelectContent>
+                                </Select>
 
-                            <Select defaultValue="">
-                                <SelectTrigger className="w-40" size="sm">
-                                    <SelectValue placeholder="Select Governorate" />
-                                </SelectTrigger>
-                                <SelectContent className="w-40">
-                                    <SelectItem value="Accept" className='text-left px-2'>
-                                        Label Created
-                                    </SelectItem>
-                                    <SelectItem value="oldest" className='text-left px-2'>
-                                        Cancel
-                                    </SelectItem>
-                                </SelectContent>
-                            </Select>
-                            <button className="btn btn-sm btn-outline btn-primary">
-                                Add City
-                            </button>
-                        </div> : ""}
+                                <Select defaultValue="">
+                                    <SelectTrigger className="w-40" size="sm">
+                                        <SelectValue placeholder="Select Governorate" />
+                                    </SelectTrigger>
+                                    <SelectContent className="w-40">
+                                        <SelectItem value="Accept" className='text-left px-2'>
+                                            Label Created
+                                        </SelectItem>
+                                        <SelectItem value="oldest" className='text-left px-2'>
+                                            Cancel
+                                        </SelectItem>
+                                    </SelectContent>
+                                </Select>
+                                <button className="btn btn-sm btn-outline btn-primary">
+                                    Add City
+                                </button>
+                            </div> : ""}
+                            {toolbarRightBtn ? toolbarRightBtn : ""}
                     </div>
                 </div>
             </div>
@@ -221,7 +223,7 @@ const CommonTable = (props: any) => {
                 onRowSelectionChange={handleRowSelection}
                 pagination={{ size: pageSize ? pageSize : 10 }}
                 sorting={[{ id: 'users', desc: false }]}
-                toolbar={noToolBar ? Toolbar() : "" }
+                toolbar={noToolBar ? Toolbar() : ""}
                 layout={{ card: true, cellSpacing: 'xs' }}
             />
         </div>

@@ -51,3 +51,7 @@ button.absolute.ring-offset-background {
 .btn-secondary i {
     color: #344054;
 }
+
+.no-border {
+    border: none !important;
+}

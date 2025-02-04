@@ -83,7 +83,7 @@ const Login = () => {
     validationSchema: loginSchema,
     onSubmit: async (values, { setStatus, setSubmitting }) => {
       setLoading(true);
-      handleSubmit();
+      // handleSubmit();
       try {
         if (!login) {
           throw new Error('JWTProvider is required for this form.');

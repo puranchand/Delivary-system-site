@@ -344,7 +344,7 @@ const DropdownChat = ({ menuTtemRef }: IDropdownChatProps) => {
   };
 
   return (
-    <MenuSub rootClassName="w-full max-w-[450px]" className="light:border-gray-300">
+    <MenuSub rootClassName="w-full max-w-[450px] proway-chart-box" className="light:border-gray-300" >
       <div ref={headerRef}>
         {buildHeader()}
         {buildTopbar()}
