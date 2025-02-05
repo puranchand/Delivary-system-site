@@ -4,6 +4,7 @@ import { useSettings } from '@/providers/SettingsProvider';
 import { AppRouting } from '@/routing';
 import { PathnameProvider } from '@/providers';
 import { Toaster } from '@/components/ui/sonner';
+import LoaderWrapper from './proway/components/LoaderWrapper';
 
 const { BASE_URL } = import.meta.env;
 
@@ -25,7 +26,9 @@ const App = () => {
       }}
     >
       <PathnameProvider>
-        <AppRouting />
+        <LoaderWrapper>
+          <AppRouting />
+        </LoaderWrapper>
       </PathnameProvider>
       <Toaster />
     </BrowserRouter>

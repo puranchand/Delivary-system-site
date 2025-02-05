@@ -8,6 +8,8 @@ import {
     DataGridRowSelectAll,
     DataGridRowSelect,
     ContentLoader,
+    ProgressBarLoader,
+    ScreenLoader,
 } from '@/components';
 import { ColumnDef, Column, RowSelectionState } from '@tanstack/react-table';
 // import { toast } from 'sonner';
@@ -223,12 +225,7 @@ const CommonTable = (props: any) => {
 
     if (isLoading) {
         return (
-            <div className={`oparation-table`}>
-                <div className='w-full h-full flex justify-center items-center min-h-[300px]'>
-                    <ContentLoader />
-                </div>
-            </div>
-
+            <ScreenLoader />
         )
     }
 

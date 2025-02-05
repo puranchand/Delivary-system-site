@@ -177,7 +177,7 @@ const MappedOutLogs = (props: any) => {
                             {"Notes"}
                         </div>
                         <div className="px-2">
-                            <Textarea className="bg-slate-200" />
+                            <Textarea className="bg-neutral-100" />
                         </div>
                     </div>
                     <div className="flex justify-between gap-2 px-0 border-b-0 mt-2 px-2 w-full bottom-5 absolute">

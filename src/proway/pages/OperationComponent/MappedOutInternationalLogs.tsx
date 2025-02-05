@@ -223,7 +223,7 @@ const MappedOutInternatinalLogs = (props: any) => {
                                     {"Notes"}
                                 </div>
                                 <div className="px-2">
-                                    <Textarea className="bg-slate-200" />
+                                    <Textarea className="bg-neutral-100" />
                                 </div>
                             </div>
                         </div>
@@ -251,7 +251,7 @@ const MappedOutInternatinalLogs = (props: any) => {
                                 <div className="text-sm text-gray-600 pb-2 px-2 pe-1">
                                     {"Driver"}
                                 </div>
-                                <Grid mdCol='3' lgCol='3' xlCol='3' gap='2' lgGap="2" className="px-2 py-2 pe-1 overflow-x-hidden bg-slate-200 rounded-s text-sm">
+                                <Grid mdCol='3' lgCol='3' xlCol='3' gap='2' lgGap="2" className="px-2 py-2 pe-1 overflow-x-hidden bg-neutral-100 rounded-s text-sm">
                                     <div className="px-0 text-center">
                                        <span className="h-2 w-2 bg-lime-500 rounded-full inline-block whitespace-nowrap"></span> Kemal Solomon
                                     </div>
@@ -269,7 +269,7 @@ const MappedOutInternatinalLogs = (props: any) => {
                                     {"Notes"}
                                 </div>
                                 <div className="px-0">
-                                    <Textarea className="bg-slate-200" />
+                                    <Textarea className="bg-neutral-100" />
                                 </div>
                             </div>
                         </div>

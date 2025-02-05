@@ -53,62 +53,62 @@ const CustomerViewDetails = () => {
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">First Name</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" disabled type="text" value={"Max"} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" disabled type="text" value={"Max"} />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Last Name</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" disabled type="text" value={"Smith"} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" disabled type="text" value={"Smith"} />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Email</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" disabled type="text" value={"max@gmail.com"} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" disabled type="text" value={"max@gmail.com"} />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Phone number</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" disabled type="text" value={"9988776655"} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" disabled type="text" value={"9988776655"} />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Wallet Balance</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" disabled type="text" value={"400$"} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" disabled type="text" value={"400$"} />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Address</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" disabled type="text" value={"888P+WJM, Baghdad, Baghdad Governorate, Iraq"} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" disabled type="text" value={"888P+WJM, Baghdad, Baghdad Governorate, Iraq"} />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Country </div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" disabled type="text" value={"Iraq"} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" disabled type="text" value={"Iraq"} />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Governorate</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" disabled type="text" value={"Iraq"} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" disabled type="text" value={"Iraq"} />
                                         </div>
                                     </div>
 
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">City </div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" disabled type="text" value={"Baghdad"} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" disabled type="text" value={"Baghdad"} />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Status</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" disabled type="text" value={"Active"} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" disabled type="text" value={"Active"} />
                                         </div>
                                     </div>
                                 </Grid>

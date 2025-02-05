@@ -25,6 +25,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 // import { userDataByTitle } from '@/lib/utils';
 import { ButtonByType } from './tableBtn';
 import { userDataByTitle } from '@/lib/utils';
+import { Separator } from '@/components/ui/separator';
+import { Navbar } from '../components/OperationNav';
 
 const defaultTableData = userDataByTitle(DriverData, "domestic")
 
@@ -169,7 +171,7 @@ const DriverDomenticTable = (props: any) => {
             {
                 accessorFn: (row: ITableData) => row,
                 id: 'phoneNumber',
-                header: ({ column }) => <DataGridColumnHeader  title="Phone number" column={column} />,
+                header: ({ column }) => <DataGridColumnHeader title="Phone number" column={column} />,
                 enableSorting: false,
                 cell: ({ row }) => {
                     return row.original.phoneNumber ? row.original.phoneNumber : "N/A";
@@ -296,51 +298,64 @@ const DriverDomenticTable = (props: any) => {
     const Toolbar = () => {
 
         return (
-            <div className="card-header flex-wrap gap-2 border-b-0 px-3">
-                {/* <h3 className="card-title font-medium text-sm">Showing 20 of 68 users</h3> */}
-
-                <div className="flex flex-wrap gap-2 lg:gap-5 justify-between w-full">
-                    <div className="flex">
-                        <label className="input input-sm">
-                            <KeenIcon icon="magnifier" />
-                            <input
-                                type="text"
-                                placeholder="Search"
-                                value={searchInput}
-                                onChange={(e) => handleSearchTable(e)}
+            <div className={props.toolbarClass}>
+                {props?.navRoutes?.length ?
+                    <>
+                        <div className={`commonTable-nav ${props.navClass}`}>
+                            <Navbar
+                                data={props.navRoutes}
+                                classes="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark] border-b border-b-0 mb-0 ml-4"
                             />
-                        </label>
+                        </div>
+                        <Separator className={`border bg-current`} />
+                    </>
+                    : ""}
+                <div className="card-header flex-wrap gap-2 border-b-0 px-3">
+                    {/* <h3 className="card-title font-medium text-sm">Showing 20 of 68 users</h3> */}
+
+                    <div className="flex flex-wrap gap-2 lg:gap-5 justify-between w-full">
+                        <div className="flex">
+                            <label className="input input-sm">
+                                <KeenIcon icon="magnifier" />
+                                <input
+                                    type="text"
+                                    placeholder="Search"
+                                    value={searchInput}
+                                    onChange={(e) => handleSearchTable(e)}
+                                />
+                            </label>
+                        </div>
+
+                        {selectedData && selectedData.length ? <div className="flex flex-wrap gap-2.5">
+                            <Select defaultValue="">
+                                <SelectTrigger className="w-40" size="sm">
+                                    <SelectValue placeholder="Select Action" />
+                                </SelectTrigger>
+                                <SelectContent className="w-40">
+                                    <SelectItem value="Accept" className='text-left px-2'>
+                                        <img
+                                            src={"/media/app/shipment-icon/create-label.svg"}
+                                            className='h-[18px] w-auto inline-block mr-2'
+                                            alt="created-mark"
+                                        />
+                                        Label Created
+                                    </SelectItem>
+                                    <SelectItem value="oldest" className='text-left px-2'>
+                                        <img
+                                            src={"/media/app/opration-icon/close-action.svg"}
+                                            className='h-[18px] w-auto inline-block mr-2'
+                                            alt="check-mark"
+                                        />
+                                        Cancel
+                                    </SelectItem>
+                                </SelectContent>
+                            </Select>
+
+                            <button className="btn btn-sm btn-outline btn-primary">
+                                Submit
+                            </button>
+                        </div> : ""}
                     </div>
-
-                    {selectedData && selectedData.length ? <div className="flex flex-wrap gap-2.5">
-                        <Select defaultValue="">
-                            <SelectTrigger className="w-40" size="sm">
-                                <SelectValue placeholder="Select Action" />
-                            </SelectTrigger>
-                            <SelectContent className="w-40">
-                                <SelectItem value="Accept" className='text-left px-2'>
-                                    <img
-                                        src={"/media/app/shipment-icon/create-label.svg"}
-                                        className='h-[18px] w-auto inline-block mr-2'
-                                        alt="created-mark"
-                                    />
-                                    Label Created
-                                </SelectItem>
-                                <SelectItem value="oldest" className='text-left px-2'>
-                                    <img
-                                        src={"/media/app/opration-icon/close-action.svg"}
-                                        className='h-[18px] w-auto inline-block mr-2'
-                                        alt="check-mark"
-                                    />
-                                    Cancel
-                                </SelectItem>
-                            </SelectContent>
-                        </Select>
-
-                        <button className="btn btn-sm btn-outline btn-primary">
-                            Submit
-                        </button>
-                    </div> : ""}
                 </div>
             </div>
         );

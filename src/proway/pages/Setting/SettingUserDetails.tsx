@@ -95,79 +95,74 @@ const SettingUserDetails = () => {
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">First Name</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" type="text" value={userDetails?.firstName} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" type="text" value={userDetails?.firstName} />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Last Name</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" type="text" value={userDetails?.lastName} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" type="text" value={userDetails?.lastName} />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Email</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" type="text" value={userDetails?.email} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" type="text" value={userDetails?.email} />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Phone number</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" type="text" value={userDetails?.phoneNumber} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" type="text" value={userDetails?.phoneNumber} />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Password</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" type="password" value={userDetails?.password} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" type="password" value={userDetails?.password} />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Address</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" type="text" value={userDetails?.address} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" type="text" value={userDetails?.address} />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Wallet Balance</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" type="text" value={userDetails?.walletBalance} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" type="text" value={userDetails?.walletBalance} />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Address</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" type="text" value={"888P+WJM, Baghdad, Baghdad Governorate, Iraq"} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" type="text" value={"888P+WJM, Baghdad, Baghdad Governorate, Iraq"} />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Country </div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" type="text" value={"Iraq"} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" type="text" value={"Iraq"} />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Governorate</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" type="text" value={"Iraq"} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" type="text" value={"Iraq"} />
                                         </div>
                                     </div>
 
                                     <div className="field-div">
-                                        {/* <div className="field-label text-sm px-2">City </div>
-                                        <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black"  type="text" value={userDetails?.city} />
-                                        </div> */}
                                         <div className="field-label text-sm px-2">2FA </div>
                                         <label className="switch switch-sm">
                                             <input name="check" type="checkbox" value="1" className="order-2" readOnly />
-                                            {/* <span className="switch-label order-1">Active Users</span> */}
                                         </label>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Status</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" type="text" value={"Active"} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" type="text" value={"Active"} />
                                         </div>
                                     </div>
                                 </Grid>

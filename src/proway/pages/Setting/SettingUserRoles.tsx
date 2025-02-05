@@ -221,7 +221,7 @@ const SettingUserDetails = () => {
                             <div className="field-div w-full">
                                 <div className="field-label text-sm px-2">Name:</div>
                                 <div className="field-value w-full">
-                                    <input className="w-full bg-slate-200 btn text-sm text-black lg:w-11/12" type="text" />
+                                    <input className="w-full bg-neutral-100 btn text-sm text-black lg:w-11/12" type="text" />
                                 </div>
                             </div>
                         </GridCol>
@@ -229,7 +229,7 @@ const SettingUserDetails = () => {
                             <div className="field-div w-full">
                                 <div className="field-label text-sm px-2">Description:</div>
                                 <div className="field-value w-full">
-                                    <input className="w-full bg-slate-200 btn text-sm text-black lg:w-11/12	" type="text" />
+                                    <input className="w-full bg-neutral-100 btn text-sm text-black lg:w-11/12	" type="text" />
                                 </div>
                             </div>
                         </GridCol>

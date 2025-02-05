@@ -3,7 +3,6 @@ import { BreadcrumbTypes } from "@/components";
 import Setting from "./Setting";
 import { CommonTable } from "@/proway/tables/CommonTable";
 import { userDataByTitle } from "@/lib/utils";
-import SettingUserData from "../../data/settingData.json";
 import {
     DataGridColumnHeader,
     KeenIcon,
@@ -26,6 +25,10 @@ import { useLanguage } from "@/i18n";
 import { toAbsoluteUrl } from "@/utils";
 import { Grid } from "@/proway/components/Grid";
 import { ProfileUploader } from "@/partials/crud/ProfileUploader";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { toast } from "sonner";
+import { useDispatch } from "react-redux";
+import { handleLoading } from "@/redux/authSlice";
 
 const routeConfig: BreadcrumbTypes = [
     {
@@ -40,29 +43,109 @@ const routeConfig: BreadcrumbTypes = [
     },
 ]
 
-const UserList: any = userDataByTitle(SettingUserData, "users")
+interface userDetailsType {
+    firstName: string;
+    lastName: string;
+    email: string;
+    phoneNumber: string;
+    password: string;
+    address: string;
+    role: string;
+    governorate: string;
+    city: string;
+    country: string;
+    status: string;
+    TwoFA: boolean;
+}
+
+const demoUser = {
+    firstName: "Max",
+    lastName: "Smith",
+    email: "demo@keenthemes.com",
+    phoneNumber: "9988776655",
+    password: "8u8u789pp",
+    address: "888P+WJM, Baghdad, Baghdad Governorate, Iraq",
+    walletBalance: "200$",
+    governorate: "Iraq",
+    city: "Baghdad",
+    role: "System Administrator",
+    country: "Iraq",
+    status: "Active",
+    TwoFA: false,
+}
+
+const GovernorateList: string[] = ["Iraq", "India", "US"];
+const RoleList: string[] = ["System Administrator", "System Developer", "Customer"];
+const StatusList: string[] = ["Active", "Deactive"];
 
 const SettingProfile = () => {
     const { id } = useParams()
-    const selectedUser: any = UserList.find((data: any) => data.id === id)
-    console.log(selectedUser, "selectedUser--->")
-    const [userDetails, setUserDetails] = useState({
-        firstName: "Max",
-        lastName: "Smith",
-        email: "max@gmail.com",
-        phoneNumber: "9988776655",
-        password: "8u8u789pp",
-        address: "888P+WJM, Baghdad, Baghdad Governorate, Iraq",
-        walletBalance: "200$",
-        city: "Baghdad",
+    const dispatch = useDispatch()
+    const userProfileData: any = localStorage.getItem("UserDetails");
+    const profileData: userDetailsType = userProfileData && JSON.parse(userProfileData);
 
+    const [userDetails, setUserDetails] = useState<userDetailsType>({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phoneNumber: "",
+        password: "",
+        address: "",
+        role: "",
+        governorate: "",
+        city: "",
+        country: "",
+        status: "",
+        TwoFA: false,
     });
+
     useEffect(() => {
-        if (selectedUser) {
-            setUserDetails(selectedUser)
+        if (profileData) {
+            setUserDetails(profileData)
+        } else {
+            setUserDetails(demoUser)
         }
     }, [])
 
+    const handleChange = (value: any, type: string) => {
+        console.log(value, type, "900-90909090")
+        setUserDetails({
+            ...userDetails,
+            [type]: value
+        })
+    }
+
+    const handleSubmit = () => {
+        toast(``, {
+            description: `Profile updated successfully!`,
+            action: {
+                label: 'close',
+                onClick: () => console.log('close')
+            }
+        });
+        dispatch(handleLoading(true));
+
+        localStorage.setItem("UserDetails", JSON.stringify(userDetails));
+        setTimeout(() => {
+            dispatch(handleLoading(false));
+        }, 1000)
+    }
+
+    const handleDiscard = () => {
+        dispatch(handleLoading(true));
+        toast(``, {
+            description: `Discard updated!`,
+            action: {
+                label: 'close',
+                onClick: () => console.log('close')
+            }
+        });
+        setTimeout(() => {
+            dispatch(handleLoading(false));
+        }, 500)
+    }
+
+    console.log(userDetails?.governorate, "userDetails?.governorate--->")
     return (
         <Setting
             pageTitle={"My Profile"}
@@ -73,14 +156,12 @@ const SettingProfile = () => {
                 <div className="card card-header gap-2 border-b-0 py-3 px-5 mb-2 items-start custom-b-shadow">
                     <div className="flex gap-2.5 w-full">
                         <div className="inline-block max-w-[160px] w-full max-h-[146px] mt-4 mr-3">
-                            {/* <ProfileUploader /> */}
                             <div className="text-lg">Avatar</div>
                             <div className="w-[95px] h-[95px] relative">
                                 <span className="white-round-div relative cursor-pointer" style={{ top: "-6px", right: "-6px" }}>
                                     <img src={toAbsoluteUrl('/media/app/pencil-grey-icon.svg')} className={`h-[9px] w-auto inline-block`} alt="avatar-icon" />
                                 </span>
 
-                                {/* <img src={toAbsoluteUrl('/media/avatars/300-2.png')} className={`h-[95px] w-auto inline-block`} alt="avatar-icon" /> */}
                                 <ProfileUploader />
                                 <span className="white-round-div relative cursor-pointer" style={{ bottom: "-6px", right: "-6px" }}>
                                     <img src={toAbsoluteUrl('/media/app/closed-icon.svg')} className={`h-[9px] w-auto inline-block`} alt="avatar-icon" />
@@ -95,90 +176,161 @@ const SettingProfile = () => {
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">First Name</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" type="text" value={userDetails?.firstName} />
+                                            <input
+                                                className="w-full bg-neutral-100 btn text-sm text-black"
+                                                type="text"
+                                                value={userDetails?.firstName}
+                                                onChange={(e) => handleChange(e.target.value, "firstName")}
+                                            />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Last Name</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" type="text" value={userDetails?.lastName} />
+                                            <input
+                                                className="w-full bg-neutral-100 btn text-sm text-black"
+                                                type="text"
+                                                value={userDetails?.lastName}
+                                                onChange={(e) => handleChange(e.target.value, "lastName")}
+                                            />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Email</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" type="text" value={userDetails?.email} />
+                                            <input
+                                                className="w-full bg-neutral-100 btn text-sm text-black"
+                                                type="text"
+                                                value={userDetails?.email}
+                                                onChange={(e) => handleChange(e.target.value, "email")}
+                                            />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Phone number</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" type="text" value={userDetails?.phoneNumber} />
+                                            <input
+                                                className="w-full bg-neutral-100 btn text-sm text-black"
+                                                type="text"
+                                                value={userDetails?.phoneNumber}
+                                                onChange={(e) => handleChange(e.target.value, "phoneNumber")}
+                                            />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Password</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" type="password" value={userDetails?.password} />
+                                            <input
+                                                className="w-full bg-neutral-100 btn text-sm text-black"
+                                                type="password"
+                                                value={userDetails?.password}
+                                                onChange={(e) => handleChange(e.target.value, "password")}
+                                            />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Address</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" type="text" value={userDetails?.address} />
-                                        </div>
-                                    </div>
-                                    <div className="field-div">
-                                        <div className="field-label text-sm px-2">Wallet Balance</div>
-                                        <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" type="text" value={userDetails?.walletBalance} />
-                                        </div>
-                                    </div>
-                                    <div className="field-div">
-                                        <div className="field-label text-sm px-2">Address</div>
-                                        <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" type="text" value={"888P+WJM, Baghdad, Baghdad Governorate, Iraq"} />
+                                            <input
+                                                className="w-full bg-neutral-100 btn text-sm text-black"
+                                                type="text"
+                                                value={userDetails?.address}
+                                                onChange={(e) => handleChange(e.target.value, "country")}
+                                            />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Country </div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" type="text" value={"Iraq"} />
+                                            <input
+                                                className="w-full bg-neutral-100 btn text-sm text-black"
+                                                type="text"
+                                                value={userDetails?.country}
+                                                onChange={(e) => handleChange(e.target.value, "country")}
+                                            />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Governorate</div>
+                                        <Select defaultValue={userDetails.governorate} value={userDetails.governorate} onValueChange={(value => handleChange(value, "governorate"))}>
+                                            <SelectTrigger className="w-full h-[40px] bg-neutral-100" size="sm" >
+                                                <SelectValue placeholder="All" />
+                                            </SelectTrigger>
+                                            <SelectContent className="w-full ">
+                                                {GovernorateList.map((item: any, i: number) => {
+                                                    return (
+                                                        <SelectItem key={i} value={item} className='text-left px-2'>
+                                                            {item}
+                                                        </SelectItem>
+                                                    )
+                                                })}
+                                            </SelectContent>
+                                        </Select>
+                                    </div>
+                                    <div className="field-div">
+                                        <div className="field-label text-sm px-2">City </div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" type="text" value={"Iraq"} />
+                                            <input
+                                                className="w-full bg-neutral-100 btn text-sm text-black"
+                                                type="text"
+                                                value={userDetails?.city}
+                                                onChange={(e) => handleChange(e.target.value, "city")}
+                                            />
                                         </div>
+                                    </div>
+                                    <div className="field-div">
+                                        <div className="field-label text-sm px-2">Role</div>
+                                        <Select defaultValue={userDetails.role} value={userDetails.role} onValueChange={(value => handleChange(value, "role"))}>
+                                            <SelectTrigger className="w-full h-[40px] bg-neutral-100" size="sm" >
+                                                <SelectValue placeholder="All" />
+                                            </SelectTrigger>
+                                            <SelectContent className="w-full ">
+                                                {RoleList.map((item: any, i: number) => {
+                                                    return (
+                                                        <SelectItem key={i} value={item} className='text-left px-2'>
+                                                            {item}
+                                                        </SelectItem>
+                                                    )
+                                                })}
+                                            </SelectContent>
+                                        </Select>
                                     </div>
 
                                     <div className="field-div">
-                                        {/* <div className="field-label text-sm px-2">City </div>
-                                        <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black"  type="text" value={userDetails?.city} />
-                                        </div> */}
                                         <div className="field-label text-sm px-2">2FA </div>
-                                        <label className="switch switch-sm">
-                                            <input name="check" type="checkbox" value="1" className="order-2" readOnly />
-                                            {/* <span className="switch-label order-1">Active Users</span> */}
+                                        <label className="switch switch-sm inline-block">
+                                            <input name="check" type="checkbox" checked={userDetails.TwoFA} className="order-2 bg-lime-500 inline-block" onChange={(e => handleChange(e.target.checked, "TwoFA"))} />
                                         </label>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Status</div>
-                                        <div className="field-value w-full">
-                                            <input className="w-full bg-slate-200 btn text-sm text-black" type="text" value={"Active"} />
-                                        </div>
+                                        <Select defaultValue={userDetails.status} value={userDetails.status} onValueChange={(value => handleChange(value, "status"))}>
+                                            <SelectTrigger className="w-full h-[40px] bg-neutral-100" size="sm" >
+                                                <SelectValue placeholder="All" />
+                                            </SelectTrigger>
+                                            <SelectContent className="w-full">
+                                                {StatusList.map((item: any, i: number) => {
+                                                    return (
+                                                        <SelectItem key={i} value={item} className='text-left px-2'>
+                                                            {item}
+                                                        </SelectItem>
+                                                    )
+                                                })}
+                                            </SelectContent>
+                                        </Select>
+
                                     </div>
                                 </Grid>
                                 <div className="flex justify-end mt-4">
                                     <button
                                         className="btn btn-xs text-sm btn-secondary btn-outline rounded-l min-w-[90px] justify-center whitespace-nowrap mr-4"
+                                        onClick={handleDiscard}
                                     >
                                         {"Discard"}
                                     </button>
                                     <button
                                         className="btn btn-xs text-sm btn-primary btn-outline rounded-l min-w-[90px] justify-center whitespace-nowrap"
+                                        onClick={handleSubmit}
                                     >
                                         {"Submit"}
                                     </button>
