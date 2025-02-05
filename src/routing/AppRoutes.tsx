@@ -129,7 +129,7 @@ const AppRoutes = (): ReactElement => {
         <Route element={<Demo8Layout />}>
           <Route path="/" element={<Dashboard />} />
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/operation" element={<Operation />} />
+          {/* <Route path="/operation" element={<Operation />} /> */}
           <Route path="/operation/order-processing/flash-route" element={<FlashRoute />} />
           <Route path="/operation/order-processing/flash-route11" element={<FalshRouteNew />} />
 
@@ -256,6 +256,7 @@ const AppRoutes = (): ReactElement => {
           {/* <Route path="/shipment" element={<Dashboard />} /> */}
           <Route path="/settings/users" element={<SettingUser />} />
           <Route path="/settings/user/:id" element={<SettingUserDetails />} />
+          <Route path="/settings/user/addUser" element={<SettingUserDetails />} />
           <Route path="/settings/roles" element={<SettingUserRoles />} />
           <Route path="/settings/locations" element={<SettingLocationCountry />} />
           <Route path="/settings/locations/country" element={<SettingLocationCountry />} />

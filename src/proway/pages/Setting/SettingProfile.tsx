@@ -65,7 +65,6 @@ const demoUser = {
     phoneNumber: "9988776655",
     password: "8u8u789pp",
     address: "888P+WJM, Baghdad, Baghdad Governorate, Iraq",
-    walletBalance: "200$",
     governorate: "Iraq",
     city: "Baghdad",
     role: "System Administrator",
@@ -77,12 +76,15 @@ const demoUser = {
 const GovernorateList: string[] = ["Iraq", "India", "US"];
 const RoleList: string[] = ["System Administrator", "System Developer", "Customer"];
 const StatusList: string[] = ["Active", "Deactive"];
+const CountryList: string[] = ["Afghanistan", "Albania", "Algeria", "Armenia", "Iraq"];
+const CityList:string[] = ["Baghdad", "Hillah", "Karbala", "Mosul"];
 
 const SettingProfile = () => {
     const { id } = useParams()
     const dispatch = useDispatch()
     const userProfileData: any = localStorage.getItem("UserDetails");
     const profileData: userDetailsType = userProfileData && JSON.parse(userProfileData);
+    const [isEdited, setIsEdited] = useState(false);
 
     const [userDetails, setUserDetails] = useState<userDetailsType>({
         firstName: "",
@@ -109,6 +111,7 @@ const SettingProfile = () => {
 
     const handleChange = (value: any, type: string) => {
         console.log(value, type, "900-90909090")
+        setIsEdited(true);
         setUserDetails({
             ...userDetails,
             [type]: value
@@ -121,10 +124,12 @@ const SettingProfile = () => {
             action: {
                 label: 'close',
                 onClick: () => console.log('close')
-            }
+            },
+            position: 'top-center',
+            duration: 1000
         });
         // dispatch(handleLoading(true));
-
+        setIsEdited(false);
         localStorage.setItem("UserDetails", JSON.stringify(userDetails));
         // setTimeout(() => {
         //     dispatch(handleLoading(false));
@@ -133,12 +138,15 @@ const SettingProfile = () => {
 
     const handleDiscard = () => {
         // dispatch(handleLoading(true));
+        setIsEdited(false);
         toast(``, {
             description: `Discard updated!`,
             action: {
                 label: 'close',
                 onClick: () => console.log('close')
-            }
+            },
+            position: 'top-center',
+            duration: 1000
         });
         setUserDetails(profileData)
         // setTimeout(() => {
@@ -146,7 +154,6 @@ const SettingProfile = () => {
         // }, 500)
     }
 
-    console.log(userDetails?.governorate, "userDetails?.governorate--->")
     return (
         <Setting
             pageTitle={"My Profile"}
@@ -236,20 +243,26 @@ const SettingProfile = () => {
                                                 className="w-full bg-neutral-100 btn text-sm text-black"
                                                 type="text"
                                                 value={userDetails?.address}
-                                                onChange={(e) => handleChange(e.target.value, "country")}
+                                                onChange={(e) => handleChange(e.target.value, "address")}
                                             />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Country </div>
-                                        <div className="field-value w-full">
-                                            <input
-                                                className="w-full bg-neutral-100 btn text-sm text-black"
-                                                type="text"
-                                                value={userDetails?.country}
-                                                onChange={(e) => handleChange(e.target.value, "country")}
-                                            />
-                                        </div>
+                                        <Select defaultValue={userDetails.country} value={userDetails.country} onValueChange={(value => handleChange(value, "country"))}>
+                                            <SelectTrigger className="w-full h-[40px] bg-neutral-100" size="sm" >
+                                                <SelectValue placeholder="All" />
+                                            </SelectTrigger>
+                                            <SelectContent className="w-full ">
+                                                {CountryList.map((item: any, i: number) => {
+                                                    return (
+                                                        <SelectItem key={i} value={item} className='text-left px-2'>
+                                                            {item}
+                                                        </SelectItem>
+                                                    )
+                                                })}
+                                            </SelectContent>
+                                        </Select>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Governorate</div>
@@ -270,14 +283,20 @@ const SettingProfile = () => {
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">City </div>
-                                        <div className="field-value w-full">
-                                            <input
-                                                className="w-full bg-neutral-100 btn text-sm text-black"
-                                                type="text"
-                                                value={userDetails?.city}
-                                                onChange={(e) => handleChange(e.target.value, "city")}
-                                            />
-                                        </div>
+                                        <Select defaultValue={userDetails.city} value={userDetails.city} onValueChange={(value => handleChange(value, "city"))}>
+                                            <SelectTrigger className="w-full h-[40px] bg-neutral-100" size="sm" >
+                                                <SelectValue placeholder="All" />
+                                            </SelectTrigger>
+                                            <SelectContent className="w-full ">
+                                                {CityList.map((item: any, i: number) => {
+                                                    return (
+                                                        <SelectItem key={i} value={item} className='text-left px-2'>
+                                                            {item}
+                                                        </SelectItem>
+                                                    )
+                                                })}
+                                            </SelectContent>
+                                        </Select>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Role</div>
@@ -326,12 +345,14 @@ const SettingProfile = () => {
                                     <button
                                         className="btn btn-xs text-sm btn-secondary btn-outline rounded-l min-w-[90px] justify-center whitespace-nowrap mr-4"
                                         onClick={handleDiscard}
+                                        disabled={isEdited}
                                     >
                                         {"Discard"}
                                     </button>
                                     <button
                                         className="btn btn-xs text-sm btn-primary btn-outline rounded-l min-w-[90px] justify-center whitespace-nowrap"
                                         onClick={handleSubmit}
+                                        disabled={isEdited}
                                     >
                                         {"Submit"}
                                     </button>

@@ -1,5 +1,5 @@
 /* eslint-disable prettier/prettier */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toAbsoluteUrl } from '@/utils';
 import {
@@ -18,6 +18,10 @@ import { Input } from '@/components/ui/input';
 import UsersData from '@/proway/data/UserTableData.json';
 import { useLanguage } from '@/i18n';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { getLocalStorage, listWithUniqueId, setLocalStorage } from '@/lib/utils';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '@/redux/store';
+import { handleOrderProcessingUserList } from '@/redux/usersSlice';
 
 interface ITableData {
     fromAddress: string | undefined;
@@ -41,7 +45,7 @@ interface IColumnFilterProps<TData, TValue> {
 }
 
 const OperationTable = (props: any) => {
-    const {gotoDetailRoutePrefix} = props
+    const { gotoDetailRoutePrefix } = props
     const { isRTL } = useLanguage();
 
     const ColumnInputFilter = <TData, TValue>({ column }: IColumnFilterProps<TData, TValue>) => {
@@ -57,6 +61,15 @@ const OperationTable = (props: any) => {
 
     const handleActionWithType = (type: string, data: any) => {
         console.log(type, data, "=====>")
+        toast(``, {
+            description: type,
+            action: {
+                label: 'close',
+                onClick: () => console.log('close')
+            },
+            position: 'top-center',
+            duration: 1000
+        });
     }
 
     const columns = useMemo<ColumnDef<ITableData>[]>(
@@ -117,7 +130,7 @@ const OperationTable = (props: any) => {
                                                     <MenuTitle>Accept</MenuTitle>
                                                 </MenuLink>
                                             </MenuItem>
-                                            <MenuItem onClick={() => handleActionWithType("Hold", row.original)}>
+                                            <MenuItem onClick={() => handleActionWithType("Put On Hold", row.original)}>
                                                 <MenuLink className='px-0'>
                                                     <MenuIcon>
                                                         <img
@@ -323,11 +336,29 @@ const OperationTable = (props: any) => {
         []
     );
 
-
-    const data: ITableData[] = useMemo(() => props?.dataList?.length ? props.dataList : UsersData, []);
-    const [tableList, setTableList] = useState(data);
     const [searchInput, setSearchInput] = useState('');
     const [selectedData, setSelectedData] = useState([]);
+    const [selectToolAction, setSelectToolAction] = useState("");
+
+    const PropsDataList:any = props?.dataList?.length ? listWithUniqueId(props.dataList) : [];
+    const data: ITableData[] = useMemo(() => PropsDataList?.length ? PropsDataList :  listWithUniqueId(UsersData), []);
+
+    const dispatch = useDispatch();
+    const { orderProcessingUserList } = useSelector((state: RootState) => state.users)
+    const getUserList:any = getLocalStorage("OrderProcessingUserList");
+
+    const getUserData = () => {
+        if (!getUserList) {
+            dispatch(handleOrderProcessingUserList(data))
+            setLocalStorage("OrderProcessingUserList", data)
+        } else {
+            dispatch(handleOrderProcessingUserList(getUserList))
+        }
+    }
+
+    useEffect(() => {
+        getUserData()
+    }, [])
 
     const handleRowSelection = (state: RowSelectionState) => {
         const selectedRowIds: any = Object.keys(state);
@@ -353,7 +384,21 @@ const OperationTable = (props: any) => {
             val?.collectionID?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
             val?.orderId?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase())
         ));
-        setTableList(updatedlist)
+        // setTableList(updatedlist)
+        dispatch(handleOrderProcessingUserList(updatedlist))
+    }
+
+    const handleToolBarChange = (val: string) => {
+        setSelectToolAction(val)
+        toast(``, {
+            description: val,
+            action: {
+                label: 'close',
+                onClick: () => console.log('close')
+            },
+            position: 'top-center',
+            duration: 1000
+        });
     }
 
 
@@ -377,7 +422,7 @@ const OperationTable = (props: any) => {
                     </div>
 
                     {selectedData && selectedData.length ? <div className="flex flex-wrap gap-2.5">
-                        <Select defaultValue="">
+                        <Select defaultValue={selectToolAction} onValueChange={(value => handleToolBarChange(value))}>
                             <SelectTrigger className="w-40" size="sm">
                                 <SelectValue placeholder="Select Action" />
                             </SelectTrigger>
@@ -390,7 +435,7 @@ const OperationTable = (props: any) => {
                                     />
                                     Accept
                                 </SelectItem>
-                                <SelectItem value="older">
+                                <SelectItem value="Put On Hold">
                                     <img
                                         src={"/media/app/opration-icon/pause-action.svg"}
                                         className='h-[18] w-auto inline-block mr-2'
@@ -398,7 +443,7 @@ const OperationTable = (props: any) => {
                                     />
                                     Put On Hold
                                 </SelectItem>
-                                <SelectItem value="oldest">
+                                <SelectItem value="Cancel">
                                     <img
                                         src={"/media/app/opration-icon/close-action.svg"}
                                         className='h-[18] w-auto inline-block mr-2'
@@ -422,7 +467,7 @@ const OperationTable = (props: any) => {
         <div className='oparation-table mb-2'>
             <DataGrid
                 columns={columns}
-                data={tableList}
+                data={orderProcessingUserList}
                 rowSelection={true}
                 onRowSelectionChange={handleRowSelection}
                 pagination={{ size: 10 }}

@@ -1,5 +1,5 @@
 /* eslint-disable prettier/prettier */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toAbsoluteUrl } from '@/utils';
 import {
@@ -22,6 +22,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { OrderCardTypes, OrderDetailCard } from '@/proway/components/OrderDetailCard';
 import { Textarea } from '@/components/ui/textarea';
 import InnerScrollDiv from '@/proway/components/InnerScrollDiv';
+import { getLocalStorage, listWithUniqueId, setLocalStorage } from '@/lib/utils';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '@/redux/store';
+import { handleMappedOutUserList } from '@/redux/usersSlice';
 
 interface ITableData {
     fromAddress: string | undefined;
@@ -215,30 +219,36 @@ const MappedOutMapTable = (props: any) => {
         []
     );
 
-
-    const data: ITableData[] = useMemo(() => dataList?.length ? dataList : UsersData, []);
-    const [tableList, setTableList] = useState(data);
     const [searchInput, setSearchInput] = useState('');
     const [selectedData, setSelectedData] = useState([]);
     const [drawerTitle, setDrawerTitle] = useState("");
     const [open, setOpen] = useState(false);
 
+    const PropsDataList:any = props?.dataList?.length ? props.dataList : [];
+    const data: ITableData[] = useMemo(() => PropsDataList?.length ? listWithUniqueId(PropsDataList) :  listWithUniqueId(UsersData), []);
+
+    const dispatch = useDispatch();
+    const { mappedOutUserList } = useSelector((state: RootState) => state.users)
+    const getUserList:any = getLocalStorage("mappedOutUserList");
+
+    const getUserData = () => {
+        if (!getUserList) {
+            dispatch(handleMappedOutUserList(data))
+            setLocalStorage("mappedOutUserList", data)
+        } else {
+            dispatch(handleMappedOutUserList(getUserList))
+        }
+    }
+
+    useEffect(() => {
+        getUserData()
+    }, [])
+
     const handleRowSelection = (state: RowSelectionState) => {
         console.log(state, "state")
         const selectedRowIds: any = Object.keys(state);
         setSelectedData(selectedRowIds)
-        // if (selectedRowIds.length > 0) {
-        //     toast(`Total ${selectedRowIds.length} are selected.`, {
-        //         description: `Selected row IDs: ${selectedRowIds}`,
-        //         action: {
-        //             label: 'Undo',
-        //             onClick: () => {
-        //                 setSelectedData([])
-        //                 handleRowSelection({})
-        //             }
-        //         }
-        //     });
-        // }
+     
     };
 
     const handleSearchTable = (e: any) => {
@@ -248,7 +258,7 @@ const MappedOutMapTable = (props: any) => {
             val?.collectionID?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
             val?.orderId?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase())
         ));
-        setTableList(updatedlist)
+        dispatch(handleMappedOutUserList(updatedlist))
     }
 
     const toggleDrawer = (value: boolean, title: string) => {
@@ -323,7 +333,7 @@ const MappedOutMapTable = (props: any) => {
         <div className='oparation-table mb-2'>
             <DataGrid
                 columns={columns}
-                data={tableList}
+                data={mappedOutUserList}
                 rowSelection={true}
                 onRowSelectionChange={handleRowSelection}
                 pagination={{ size: 10 }}

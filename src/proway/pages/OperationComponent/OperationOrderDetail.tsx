@@ -52,6 +52,8 @@ const OperationOrderDetail = (props: any) => {
     const [open, setOpen] = useState(false)
     const { id } = useParams();
 
+    
+
     const [drawerTitle, setDrawerTitle] = useState("");
 
     const toggleDrawer = (value: boolean, title: string = "") => {

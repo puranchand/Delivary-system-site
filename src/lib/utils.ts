@@ -19,6 +19,11 @@ export const UniqueId = (addon: any) => {
   return `${unique}${addon}`
 }
 
+export const listWithUniqueId = (list:any) => {
+  return list.map((res: any, i: number) => ({ ...res, id: UniqueId(i) }));
+}
+
+
 export const updateOrAdd = (arr: any, key: string, newItem: any) => {
   // get the new item key]
 
@@ -34,3 +39,13 @@ export const updateOrAdd = (arr: any, key: string, newItem: any) => {
 
   return arr;
 }
+
+export const getLocalStorage = (key:string) => {
+  const localData:any = localStorage.getItem(key);
+  return localData ? JSON.parse(localData) : "";
+}
+
+export const setLocalStorage = (key: string, data: any) => {
+  localStorage.setItem(key, JSON.stringify(data));
+}
+

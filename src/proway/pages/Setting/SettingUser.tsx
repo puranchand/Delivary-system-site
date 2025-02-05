@@ -1,29 +1,25 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 import { BreadcrumbTypes } from "@/components";
 import Setting from "./Setting";
 import { CommonTable } from "@/proway/tables/CommonTable";
-import { userDataByTitle } from "@/lib/utils";
+import { getLocalStorage, listWithUniqueId, setLocalStorage, userDataByTitle } from "@/lib/utils";
 import SettingUserData from "../../data/settingData.json";
 import {
     DataGridColumnHeader,
-    KeenIcon,
     DataGridRowSelectAll,
     DataGridRowSelect,
-    Menu,
-    MenuToggle,
-    MenuIcon,
-    MenuItem,
-    MenuLink,
-    MenuSub,
-    MenuTitle,
     Container
 } from '@/components';
 import { Column, ColumnDef } from "@tanstack/react-table";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { ButtonByType } from "@/proway/tables/tableBtn";
 import { useLanguage } from "@/i18n";
 import { toAbsoluteUrl } from "@/utils";
+import { useDispatch, useSelector } from "react-redux";
+import { handleSettingUserList } from "@/redux/usersSlice";
+import { RootState } from "@/redux/store";
+import { handleLoading } from "@/redux/authSlice";
 
 const routeConfig: BreadcrumbTypes = [
     {
@@ -37,8 +33,6 @@ const routeConfig: BreadcrumbTypes = [
         active: true
     },
 ]
-
-const UserData = userDataByTitle(SettingUserData, "users")
 
 interface ITableData {
     shipmentID?: string;
@@ -71,10 +65,28 @@ interface IColumnFilterProps<TData, TValue> {
     column: Column<TData, TValue>;
 }
 
+const UserData = userDataByTitle(SettingUserData, "users")
 
 const SettingUser = () => {
+    const navigate = useNavigate();
+    const SettingUsers = listWithUniqueId(UserData);
 
-    const { isRTL } = useLanguage();
+    const dispatch = useDispatch();
+    const { settingUserList } = useSelector((state: RootState) => state.users)
+    const getUserList = getLocalStorage("SettingUserList");
+
+    const getUserData = () => {
+        if (!getUserList) {
+            dispatch(handleSettingUserList(SettingUsers))
+            setLocalStorage("SettingUserList", SettingUsers)
+        } else {
+            dispatch(handleSettingUserList(getUserList))
+        }
+    }
+
+    useEffect(() => {
+        getUserData()
+    }, [])
 
     const ColumnInputFilter = <TData, TValue>({ column }: IColumnFilterProps<TData, TValue>) => {
         return (
@@ -89,6 +101,26 @@ const SettingUser = () => {
 
     const handleActionWithType = (type: string, data: any) => {
         console.log(type, data, "=====>")
+    }
+
+    const handleAdd = () => {
+        navigate("/settings/user/addUser")
+    }
+
+    const handleDelete = (id: string) => {
+        if(id){
+            console.log(id)
+            // const updatedUserList = settingUserList.filter((val: any) => val?.id.toString() === id.toString());
+            // console.log(updatedUserList, "updatedUserList")
+            // dispatch(handleSettingUserList(updatedUserList))
+            // setLocalStorage("SettingUserList", updatedUserList)
+            // dispatch(handleLoading(true));
+            // setTimeout(() => {
+            //     dispatch(handleLoading(true));
+            // }, 500)
+
+        }
+
     }
 
     const columns = useMemo<ColumnDef<ITableData>[]>(
@@ -115,7 +147,7 @@ const SettingUser = () => {
                                 <img src={"/media/app/blue-pencil.svg"} className="h-[14px] w-auto inline-block mr-1" alt='view-details' />
                                 Edit
                             </Link>
-                            <button className="h-[23px] w-auto rounded btn btn-sm btn-outline btn-danger ml-2  no-hover ps-1">
+                            <button className="h-[23px] w-auto rounded btn btn-sm btn-outline btn-danger ml-2  no-hover ps-1" onClick={() => handleDelete(row.original.id)}>
                                 <img src={"/media/app/red-delete-icon.svg"} className="h-[14px] w-auto inline-block mr-1" alt='view-details' />
                                 Delete
                             </button>
@@ -269,16 +301,30 @@ const SettingUser = () => {
     );
 
     return (
-        <Setting
-            pageTitle={"Users"}
-            totalCount={UserData.length}
-            breadcrumbRoutes={routeConfig}
-            navRoutes={[]}
-        >
-            <Container>
-                <CommonTable gotoDetailRoutePrefix="/setting" columnsList={columns} dataList={UserData} />
-            </Container>
-        </Setting>
+        <>
+            {settingUserList?.length ?
+                <Setting
+                    pageTitle={"Users"}
+                    totalCount={settingUserList.length}
+                    breadcrumbRoutes={routeConfig}
+                    navRoutes={[]}
+                >
+                    <Container>
+                        <CommonTable 
+                        gotoDetailRoutePrefix="/setting" 
+                        columnsList={columns} 
+                        dataList={settingUserList} 
+                        toolbarRightBtn={
+                            <button className="btn btn-sm btn-outline btn-primary" onClick={() => handleAdd()}>
+                                Add User
+                            </button>
+                        }
+                        />
+                    </Container>
+                </Setting>
+            : ""}
+        </>
+
     )
 }
 

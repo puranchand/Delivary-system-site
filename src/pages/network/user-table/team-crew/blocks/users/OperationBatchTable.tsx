@@ -1,5 +1,5 @@
 /* eslint-disable prettier/prettier */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toAbsoluteUrl } from '@/utils';
 import {
@@ -18,6 +18,10 @@ import { Input } from '@/components/ui/input';
 import UsersData from '@/proway/data/UserTableData.json';
 import { useLanguage } from '@/i18n';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '@/redux/store';
+import { getLocalStorage, listWithUniqueId, setLocalStorage } from '@/lib/utils';
+import { handleOrderProcessingUserList } from '@/redux/usersSlice';
 
 interface ITableData {
     fromAddress: string | undefined;
@@ -179,11 +183,29 @@ const OperationBatchTable = (props: any) => {
         []
     );
 
-
-    const data: ITableData[] = useMemo(() => props?.dataList?.length ? props.dataList : UsersData, []);
-    const [tableList, setTableList] = useState(data);
     const [searchInput, setSearchInput] = useState('');
     const [selectedData, setSelectedData] = useState([]);
+
+    const PropsDataList:any = props?.dataList?.length ? props.dataList : [];
+    const data: ITableData[] = useMemo(() => PropsDataList?.length ? listWithUniqueId(PropsDataList) :  listWithUniqueId(UsersData), []);
+
+    const dispatch = useDispatch();
+    const { orderProcessingUserList } = useSelector((state: RootState) => state.users)
+    const getUserList:any = getLocalStorage("OrderProcessingUserList");
+
+    const getUserData = () => {
+        if (!getUserList) {
+            dispatch(handleOrderProcessingUserList(data))
+            setLocalStorage("OrderProcessingUserList", data)
+        } else {
+            dispatch(handleOrderProcessingUserList(getUserList))
+        }
+    }
+
+    useEffect(() => {
+        getUserData()
+    }, [])
+
 
     const handleRowSelection = (state: RowSelectionState) => {
         console.log(state, "state")
@@ -204,13 +226,13 @@ const OperationBatchTable = (props: any) => {
     };
 
     const handleSearchTable = (e: any) => {
-        e.preventDefault()
+        e.preventDefault();
         setSearchInput(e.target.value)
         const updatedlist: any = UsersData.filter((val: any) => (val?.operationID?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
             val?.collectionID?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
             val?.orderId?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase())
         ));
-        setTableList(updatedlist)
+        dispatch(handleOrderProcessingUserList(updatedlist))
     }
 
 
@@ -244,7 +266,7 @@ const OperationBatchTable = (props: any) => {
         <div className='Operation-Batch-split-Table mb-2'>
             <DataGrid
                 columns={columns}
-                data={tableList}
+                data={orderProcessingUserList}
                 rowSelection={true}
                 onRowSelectionChange={handleRowSelection}
                 pagination={{ size: 5 }}

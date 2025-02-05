@@ -92,7 +92,6 @@ const demoData: any = {
 const UserListByLocation = userDataByTitle(SettingUserData, "users");
 
 const SettingUserDataIdUodate = UserListByLocation.map((res: any, i: number) => ({ ...res, id: UniqueId(i) }))
-console.log(SettingUserDataIdUodate, "SettingUserDataIdUodate===>")
 
 interface IColumnFilterProps<TData, TValue> {
     column: Column<TData, TValue>;
@@ -319,7 +318,7 @@ const SettingLocationCountry = () => {
                 pageTitle={"Country"}
                 totalCount={userdataList?.length}
                 breadcrumbRoutes={routeConfig}
-                navRoutes={dataItems}
+                navRoutes={[]}
             >
                 <Container>
                     {userdataList?.length ?
