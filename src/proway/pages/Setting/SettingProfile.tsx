@@ -123,16 +123,16 @@ const SettingProfile = () => {
                 onClick: () => console.log('close')
             }
         });
-        dispatch(handleLoading(true));
+        // dispatch(handleLoading(true));
 
         localStorage.setItem("UserDetails", JSON.stringify(userDetails));
-        setTimeout(() => {
-            dispatch(handleLoading(false));
-        }, 1000)
+        // setTimeout(() => {
+        //     dispatch(handleLoading(false));
+        // }, 1000)
     }
 
     const handleDiscard = () => {
-        dispatch(handleLoading(true));
+        // dispatch(handleLoading(true));
         toast(``, {
             description: `Discard updated!`,
             action: {
@@ -140,9 +140,10 @@ const SettingProfile = () => {
                 onClick: () => console.log('close')
             }
         });
-        setTimeout(() => {
-            dispatch(handleLoading(false));
-        }, 500)
+        setUserDetails(profileData)
+        // setTimeout(() => {
+        //     dispatch(handleLoading(false));
+        // }, 500)
     }
 
     console.log(userDetails?.governorate, "userDetails?.governorate--->")
