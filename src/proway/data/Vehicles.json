@@ -2,97 +2,257 @@
     {
         "vehicleId": "1",
         "image": "/media/app/vehicle-icon/vehicle-car.svg",
-        "data" : [
-            { "label": "Type of Vehicle",  "value": "Car"},
-            { "label": "Registration No.",  "value": "21 E 3456"},
-            { "label": "Registration Date",  "value": "16-12-2015"},
-            { "label": "Registration Expiry Date",  "value": "15-12-2030"},
-            { "label": "Registration Photo",  "value": "View Photo" },
-            { "label": "Driver Name",  "value": "Olvera Nules" }
+        "type": "Car",
+        "driver": "Olvera Nules",
+        "data": [
+            {
+                "label": "Type of Vehicle",
+                "value": "Car"
+            },
+            {
+                "label": "Registration No.",
+                "value": "21 E 3456"
+            },
+            {
+                "label": "Registration Date",
+                "value": "16-12-2015"
+            },
+            {
+                "label": "Registration Expiry Date",
+                "value": "15-12-2030"
+            },
+            {
+                "label": "Registration Photo",
+                "value": "View Photo"
+            },
+            {
+                "label": "Driver Name",
+                "value": "Olvera Nules"
+            }
         ]
     },
     {
         "vehicleId": "2",
         "image": "/media/app/vehicle-icon/vehicle-Mini-truck.svg",
-        "data" : [
-            { "label": "Type of Vehicle",  "value": "Mini Truck "},
-            { "label": "Registration No.",  "value": "21 G 3557"},
-            { "label": "Registration Date",  "value": "16-12-2020"},
-            { "label": "Registration Expiry Date",  "value": "15-12-2035"},
-            { "label": "Registration Photo",  "value": "View Photo" },
-            { "label": "Driver Name",  "value": "Olvera Nules" }
+        "type": "Mini Truck",
+        "driver": "Roman Nules",
+        "data": [
+            {
+                "label": "Type of Vehicle",
+                "value": "Mini Truck"
+            },
+            {
+                "label": "Registration No.",
+                "value": "21 G 3557"
+            },
+            {
+                "label": "Registration Date",
+                "value": "16-12-2020"
+            },
+            {
+                "label": "Registration Expiry Date",
+                "value": "15-12-2035"
+            },
+            {
+                "label": "Registration Photo",
+                "value": "View Photo"
+            },
+            {
+                "label": "Driver Name",
+                "value": "Roman Nules"
+            }
         ]
     },
     {
         "vehicleId": "3",
         "image": "/media/app/vehicle-icon/vehicle-truck.svg",
-        "data" : [
-            { "label": "Type of Vehicle",  "value": "Truck"},
-            { "label": "Registration No.",  "value": "21 F 3456"},
-            { "label": "Registration Date",  "value": "16-12-2035"},
-            { "label": "Registration Expiry Date",  "value": "15-12-2045"},
-            { "label": "Registration Photo",  "value": "View Photo" },
-            { "label": "Driver Name",  "value": "Olvera Nules" }
+        "type": "Truck",
+        "driver": "Olvera Nules",
+        "data": [
+            {
+                "label": "Type of Vehicle",
+                "value": "Truck"
+            },
+            {
+                "label": "Registration No.",
+                "value": "21 F 3456"
+            },
+            {
+                "label": "Registration Date",
+                "value": "16-12-2035"
+            },
+            {
+                "label": "Registration Expiry Date",
+                "value": "15-12-2045"
+            },
+            {
+                "label": "Registration Photo",
+                "value": "View Photo"
+            },
+            {
+                "label": "Driver Name",
+                "value": "Olvera Nules"
+            }
         ]
     },
     {
         "vehicleId": "4",
         "image": "/media/app/vehicle-icon/vehicle-heavy-truck.svg",
-        "data" : [
-            { "label": "Type of Vehicle",  "value": "Heavy Truck"},
-            { "label": "Registration No.",  "value": "21 F 3456"},
-            { "label": "Registration Date",  "value": "16-12-2035"},
-            { "label": "Registration Expiry Date",  "value": "15-12-2045"},
-            { "label": "Registration Photo",  "value": "View Photo" },
-            { "label": "Driver Name",  "value": "Olvera Nules" }
+        "type": "Heavy Truck",
+        "driver": "Olvera Nules",
+        "data": [
+            {
+                "label": "Type of Vehicle",
+                "value": "Heavy Truck"
+            },
+            {
+                "label": "Registration No.",
+                "value": "21 F 3456"
+            },
+            {
+                "label": "Registration Date",
+                "value": "16-12-2035"
+            },
+            {
+                "label": "Registration Expiry Date",
+                "value": "15-12-2045"
+            },
+            {
+                "label": "Registration Photo",
+                "value": "View Photo"
+            },
+            {
+                "label": "Driver Name",
+                "value": "Olvera Nules"
+            }
         ]
     },
     {
         "vehicleId": "1",
         "image": "/media/app/vehicle-icon/vehicle-car.svg",
-        "data" : [
-            { "label": "Type of Vehicle",  "value": "Car"},
-            { "label": "Registration No.",  "value": "21 E 3456"},
-            { "label": "Registration Date",  "value": "16-12-2015"},
-            { "label": "Registration Expiry Date",  "value": "15-12-2030"},
-            { "label": "Registration Photo",  "value": "View Photo" },
-            { "label": "Driver Name",  "value": "Olvera Nules" }
+        "type": "Car",
+        "driver": "Roman Nules",
+        "data": [
+            {
+                "label": "Type of Vehicle",
+                "value": "Car"
+            },
+            {
+                "label": "Registration No.",
+                "value": "21 E 3456"
+            },
+            {
+                "label": "Registration Date",
+                "value": "16-12-2015"
+            },
+            {
+                "label": "Registration Expiry Date",
+                "value": "15-12-2030"
+            },
+            {
+                "label": "Registration Photo",
+                "value": "View Photo"
+            },
+            {
+                "label": "Driver Name",
+                "value": "Roman Nules"
+            }
         ]
     },
     {
         "vehicleId": "2",
         "image": "/media/app/vehicle-icon/vehicle-Mini-truck.svg",
-        "data" : [
-            { "label": "Type of Vehicle",  "value": "Mini Truck "},
-            { "label": "Registration No.",  "value": "21 G 3557"},
-            { "label": "Registration Date",  "value": "16-12-2020"},
-            { "label": "Registration Expiry Date",  "value": "15-12-2035"},
-            { "label": "Registration Photo",  "value": "View Photo" },
-            { "label": "Driver Name",  "value": "Olvera Nules" }
+        "type": "Mini Truck",
+        "driver": "Olvera Nules",
+        "data": [
+            {
+                "label": "Type of Vehicle",
+                "value": "Mini Truck "
+            },
+            {
+                "label": "Registration No.",
+                "value": "21 G 3557"
+            },
+            {
+                "label": "Registration Date",
+                "value": "16-12-2020"
+            },
+            {
+                "label": "Registration Expiry Date",
+                "value": "15-12-2035"
+            },
+            {
+                "label": "Registration Photo",
+                "value": "View Photo"
+            },
+            {
+                "label": "Driver Name",
+                "value": "Olvera Nules"
+            }
         ]
     },
     {
         "vehicleId": "3",
         "image": "/media/app/vehicle-icon/vehicle-truck.svg",
-        "data" : [
-            { "label": "Type of Vehicle",  "value": "Truck"},
-            { "label": "Registration No.",  "value": "21 F 3456"},
-            { "label": "Registration Date",  "value": "16-12-2035"},
-            { "label": "Registration Expiry Date",  "value": "15-12-2045"},
-            { "label": "Registration Photo",  "value": "View Photo" },
-            { "label": "Driver Name",  "value": "Olvera Nules" }
+        "type": "Truck",
+        "driver": "Olvera Nules",
+        "data": [
+            {
+                "label": "Type of Vehicle",
+                "value": "Truck"
+            },
+            {
+                "label": "Registration No.",
+                "value": "21 F 3456"
+            },
+            {
+                "label": "Registration Date",
+                "value": "16-12-2035"
+            },
+            {
+                "label": "Registration Expiry Date",
+                "value": "15-12-2045"
+            },
+            {
+                "label": "Registration Photo",
+                "value": "View Photo"
+            },
+            {
+                "label": "Driver Name",
+                "value": "Olvera Nules"
+            }
         ]
     },
     {
         "vehicleId": "4",
         "image": "/media/app/vehicle-icon/vehicle-heavy-truck.svg",
-        "data" : [
-            { "label": "Type of Vehicle",  "value": "Heavy Truck"},
-            { "label": "Registration No.",  "value": "21 F 3456"},
-            { "label": "Registration Date",  "value": "16-12-2035"},
-            { "label": "Registration Expiry Date",  "value": "15-12-2045"},
-            { "label": "Registration Photo",  "value": "View Photo" },
-            { "label": "Driver Name",  "value": "Olvera Nules" }
+        "type": "Heavy Truck",
+        "driver": "Olvera Nules",
+        "data": [
+            {
+                "label": "Type of Vehicle",
+                "value": "Heavy Truck"
+            },
+            {
+                "label": "Registration No.",
+                "value": "21 F 3456"
+            },
+            {
+                "label": "Registration Date",
+                "value": "16-12-2035"
+            },
+            {
+                "label": "Registration Expiry Date",
+                "value": "15-12-2045"
+            },
+            {
+                "label": "Registration Photo",
+                "value": "View Photo"
+            },
+            {
+                "label": "Driver Name",
+                "value": "Olvera Nules"
+            }
         ]
     }
 ]

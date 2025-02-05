@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 // import OperationHeader from './OperationHeader';
 // import { NetworkUserTableTeamCrewPage } from '@/pages/network/user-table/team-crew/NetworkUserTableTeamCrewPage';
 // import Breadcrumbs from '@mui/material/Breadcrumbs';
@@ -30,11 +30,19 @@ const dataType = [
     },
     {
         driver: "Roman Nules",
+        vehicleType: "Mini Truck"
+    },
+    {
+        driver: "Olvera Nules 1",
+        vehicleType: "Heavy Truck"
+    },
+    {
+        driver: "Olvera Nules 2",
         vehicleType: "Truck"
-    }
+    },
 ]
 
-const VehicleInfoList = VehicleData.map((vehicle: any) => {
+const VehicleInfoList:any = VehicleData.map((vehicle: any) => {
     return {
         ...vehicle,
         data: vehicle.data.map((val: any) => {
@@ -50,13 +58,33 @@ const VehicleInfoList = VehicleData.map((vehicle: any) => {
     }
 })
 
+console.log(VehicleInfoList, "VehicleInfoList999")
+
 const Vehicles = () => {
     const mobileMode = useResponsive('down', 'sm');
     const [searchInput, setSearchInput] = useState("");
+    const [infoList, setInfoList] = useState([]);
+
+    useEffect(() => {
+        if(!infoList?.length){
+            setInfoList(VehicleInfoList)
+        }
+    }, [])
+
 
     const handleSearch = (e: any) => {
         e.preventDefault()
         setSearchInput(e.target.value)
+        const updatedlist: any = VehicleInfoList.filter((val: any) => (
+            val?.type?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
+            val?.driver?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase())
+        ));
+        setInfoList(updatedlist)
+    }
+
+    const handleValueChange = (type:string, value:any) => {
+        const updatedlist: any = VehicleInfoList.filter((val: any) => ( val?.[type] === value ));
+        setInfoList(updatedlist)
     }
 
     const renderVehicleInfo = (data: any) => {
@@ -88,7 +116,7 @@ const Vehicles = () => {
 
                                 <div className={"flex flex-wrap gap-4 lg:gap-6"}>
                                     <div className="flex flex-wrap gap-1 mt-1">
-                                        <Select defaultValue="">
+                                        <Select defaultValue="" onValueChange={(value:any) => handleValueChange("type", value)}>
                                             <SelectTrigger className="w-44" size="sm">
                                                 <SelectValue placeholder="Select Vehicle Type" />
                                             </SelectTrigger>
@@ -103,7 +131,7 @@ const Vehicles = () => {
 
                                             </SelectContent>
                                         </Select>
-                                        <Select defaultValue="">
+                                        <Select defaultValue="" onValueChange={(value:any) => handleValueChange("driver", value)}>
                                             <SelectTrigger className="w-44" size="sm">
                                                 <SelectValue placeholder="Select Driver" />
                                             </SelectTrigger>
@@ -142,7 +170,7 @@ const Vehicles = () => {
                 <InnerScrollDiv heigth='calc(100vh - 130px)'>
                     <Container className='mt-8 mb-2'>
                         <Grid gap='5' lgGap='5' col='1' smCol='1' mdCol='1' lgCol='2' xlCol='2'>
-                            {VehicleInfoList.map((vehicle: any) => {
+                            {infoList.map((vehicle: any) => {
                                 return (
                                     renderVehicleInfo(vehicle)
                                 )
