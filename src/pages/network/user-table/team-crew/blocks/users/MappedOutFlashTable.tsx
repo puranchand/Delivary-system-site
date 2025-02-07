@@ -44,7 +44,7 @@ interface IColumnFilterProps<TData, TValue> {
 }
 
 const MappedOutFlashTable = (props: any) => {
-    const { gotoDetailRoutePrefix, UsersData } = props
+    const { gotoDetailRoutePrefix, UsersData, searchKeys = ["", ""] } = props
     const { isRTL } = useLanguage();
 
     const ColumnInputFilter = <TData, TValue>({ column }: IColumnFilterProps<TData, TValue>) => {
@@ -59,7 +59,15 @@ const MappedOutFlashTable = (props: any) => {
     };
 
     const handleActionWithType = (type: string, data: any) => {
-        console.log(type, data, "=====>")
+        toast(`Info`, {
+            description: "Order " + type,
+            action: {
+                label: 'close',
+                onClick: () => console.log('close')
+            },
+            position: 'top-center',
+            duration: 1000
+        });
     }
 
     const statusButtonByType: any = (btnName: string) => {
@@ -384,9 +392,11 @@ const MappedOutFlashTable = (props: any) => {
     const handleSearchTable = (e: any) => {
         e.preventDefault()
         setSearchInput(e.target.value)
-        const updatedlist: any = UsersData.filter((val: any) => (val?.operationID?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
-            val?.collectionID?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
-            val?.orderId?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase())
+        const updatedlist: any = data.filter((val: any) => (
+            val?.[searchKeys[0]]?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
+            val?.[searchKeys[1]]?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
+            val?.[searchKeys[2]]?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
+            val?.[searchKeys[3]]?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase())
         ));
         setTableList(updatedlist)
     }

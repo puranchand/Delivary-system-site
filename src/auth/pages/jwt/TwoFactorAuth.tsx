@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { toAbsoluteUrl } from '@/utils';
-import { KeenIcon } from '@/components';
+import { KeenIcon, ScreenLoader } from '@/components';
 
 const TwoFactorAuth = () => {
   const [codeInputs, setCodeInputs] = useState(Array(6).fill(''));
+  const [isLoading, setIsLoading] = useState(false)
 
   const handleInputChange = (index: number, value: string) => {
     if (value.length > 1) return;
@@ -12,6 +13,25 @@ const TwoFactorAuth = () => {
     updatedInputs[index] = value;
     setCodeInputs(updatedInputs);
   };
+
+
+  const navigate = useNavigate();
+  const location = useLocation();
+  console.log(location.state?.from?.pathname, location.state, "location.state?.from?.pathname")
+  const redirectLocation: string = '/auth/2faqr';
+
+  const handleSubmit = () => {
+    setIsLoading(true)
+    setTimeout(() => {
+      setIsLoading(false)
+      navigate(redirectLocation)
+    }, 1000)
+
+  }
+
+  if (isLoading) {
+    return <ScreenLoader />;
+  }
 
   return (
     <div className="card max-w-[370px] w-full max-h-[471px] h-full">
@@ -59,7 +79,7 @@ const TwoFactorAuth = () => {
           </Link>
         </div> */}
 
-        <button className="btn btn-primary flex justify-center max-w-[300px] w-full">Continue</button>
+        <button className="btn btn-primary flex justify-center max-w-[300px] w-full" onClick={handleSubmit}>Continue</button>
 
         {/* <Link
           to="/auth/login"

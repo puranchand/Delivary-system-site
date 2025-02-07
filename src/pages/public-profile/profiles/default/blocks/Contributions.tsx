@@ -5,11 +5,24 @@ import { KeenIcon, Menu, MenuItem, MenuToggle } from '@/components';
 
 import { DropdownCard2 } from '@/partials/dropdowns/general';
 
-interface IContributionsProps {
-  title: string;
+
+
+interface chartType {
+  donut: string;
+  pie: string;
 }
 
-const Contributions = ({ title }: IContributionsProps) => {
+export const circleChartType: any = {
+  donut: "donut",
+  pie: "pie"
+}
+
+interface IContributionsProps {
+  title: string;
+  type?: chartType;
+}
+
+const Contributions = ({ title, type = circleChartType.donut }: IContributionsProps) => {
   const { isRTL } = useLanguage();
   const data: number[] = [44, 55, 41, 17, 15];
   const labels: string[] = ['ERP', 'HRM', 'DMS', 'CRM', 'DAM'];
@@ -105,9 +118,9 @@ const Contributions = ({ title }: IContributionsProps) => {
           id="contributions_chart"
           options={options}
           series={options.series}
-          type="donut"
-          width="100%"
-          height="178.7"
+          type={type}
+          width="400"
+          height="auto"
         />
       </div>
     </div>

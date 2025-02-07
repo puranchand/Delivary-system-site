@@ -129,6 +129,7 @@ const AuthProvider = ({ children }: PropsWithChildren) => {
   const logout = () => {
     saveAuth(undefined);
     setCurrentUser(undefined);
+    localStorage.clear();
   };
 
   return (

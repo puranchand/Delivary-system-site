@@ -1,7 +1,7 @@
 /* eslint-disable prettier/prettier */
 import { ReactElement } from 'react';
 import { Navigate, Route, Routes } from 'react-router';
-import { Demo1DarkSidebarPage } from '@/pages/dashboards';
+import { DefaultPage, Demo1DarkSidebarPage } from '@/pages/dashboards';
 import {
   ProfileDefaultPage,
 } from '@/pages/public-profile';
@@ -121,14 +121,25 @@ import SettingProfile from '@/proway/pages/Setting/SettingProfile';
 import SettingLocationCity from '@/proway/pages/Setting/SettingLocationCity';
 import SettingLocationGovernorate from '@/proway/pages/Setting/SettingLocationGovernorate';
 import SettingAutomationRules from '@/proway/pages/Setting/SettingAutomationRules';
+import DashboardComponent from '@/proway/pages/DashboardComponent';
+import DashboardCalculator from '@/proway/pages/DashboardPages/DashboardCalculator';
+import DashboardOperations from '@/proway/pages/DashboardPages/DashboardOperations';
+import DashboardEarning from '@/proway/pages/DashboardPages/DashboardEarning';
+import DashboardOrders from '@/proway/pages/DashboardPages/DashboardOrders';
+import DashboardAwaitingResolution from '@/proway/pages/DashboardPages/DashboardAwaitingResolution';
 
 const AppRoutes = (): ReactElement => {
   return (
     <Routes>
       <Route element={<RequireAuth />}>
         <Route element={<Demo8Layout />}>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/" element={<DashboardComponent />} />
+          <Route path="/dashboard/calculations" element={<DashboardCalculator />} />
+          <Route path="/dashboard/operations" element={<DashboardOperations />} />
+          <Route path="/dashboard/earning" element={<DashboardEarning />} />
+          <Route path="/dashboard/orders" element={<DashboardOrders />} />
+          <Route path="/dashboard/awaiting-resolution" element={<DashboardAwaitingResolution />} />
+
           {/* <Route path="/operation" element={<Operation />} /> */}
           <Route path="/operation/order-processing/flash-route" element={<FlashRoute />} />
           <Route path="/operation/order-processing/flash-route11" element={<FalshRouteNew />} />

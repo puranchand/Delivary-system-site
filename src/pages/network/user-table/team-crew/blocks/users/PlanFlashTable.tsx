@@ -57,7 +57,15 @@ const PlanFlashTable = (props: any) => {
     };
 
     const handleActionWithType = (type: string, data: any) => {
-        console.log(type, data, "=====>")
+        toast(`Info`, {
+            description: "Order " + type,
+            action: {
+                label: 'close',
+                onClick: () => console.log('close')
+            },
+            position: 'top-center',
+            duration: 1000
+        });
     }
 
     const columns = useMemo<ColumnDef<ITableData>[]>(

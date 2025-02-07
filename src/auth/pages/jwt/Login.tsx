@@ -39,7 +39,8 @@ const Login = () => {
   const { login } = useAuthContext();
   const navigate = useNavigate();
   const location = useLocation();
-  const from = location.state?.from?.pathname || '/';
+  // const from = location.state?.from?.pathname || '/';
+  const from = '/auth/2fa';
   const [showPassword, setShowPassword] = useState(false);
   const { currentLayout } = useLayout();
 
@@ -97,7 +98,7 @@ const Login = () => {
           localStorage.removeItem('email');
         }
 
-        navigate(from, { replace: true });
+        navigate(from);
       } catch {
         setStatus('The login details are incorrect');
         setSubmitting(false);

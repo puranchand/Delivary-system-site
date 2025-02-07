@@ -166,14 +166,7 @@ const SettingProfile = () => {
                         <div className="inline-block max-w-[160px] w-full max-h-[146px] mt-4 mr-3">
                             <div className="text-lg">Avatar</div>
                             <div className="w-[95px] h-[95px] relative">
-                                <span className="white-round-div relative cursor-pointer" style={{ top: "-6px", right: "-6px" }}>
-                                    <img src={toAbsoluteUrl('/media/app/pencil-grey-icon.svg')} className={`h-[9px] w-auto inline-block`} alt="avatar-icon" />
-                                </span>
-
                                 <ProfileUploader />
-                                <span className="white-round-div relative cursor-pointer" style={{ bottom: "-6px", right: "-6px" }}>
-                                    <img src={toAbsoluteUrl('/media/app/closed-icon.svg')} className={`h-[9px] w-auto inline-block`} alt="avatar-icon" />
-                                </span>
                             </div>
                             <div className="text-xss text-gray-700">Allowed file types: png, jpg, jpeg.</div>
                         </div>

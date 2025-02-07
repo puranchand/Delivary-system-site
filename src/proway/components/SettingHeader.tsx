@@ -100,7 +100,7 @@ const SettingHeader = () => {
                     border 
                     border-transparent
                     w-[80px]
-                    h-[80px]
+                    h-[104px]
                     flex flex-col 
                     justify-center 
                     items-center 
@@ -132,6 +132,8 @@ const SettingHeader = () => {
                         text-xs
                         text-gray-600
                         text-center
+                        h-[83px]
+                        inline-block
                     "
                 >
                     {data.title}

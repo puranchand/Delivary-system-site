@@ -13,6 +13,7 @@ import { AuthBrandedLayout } from '@/layouts/auth-branded';
 import { AuthLayout } from '@/layouts/auth';
 import { CheckEmail } from '@/auth/pages/jwt';
 import { QRTwoFactorAuth } from './pages/jwt/QRTwoFactorAuth';
+import { LoginToQr } from './pages/jwt/LoginToQr';
 
 const AuthPage = () => (
   <Routes>
@@ -21,7 +22,7 @@ const AuthPage = () => (
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
       <Route path="/2fa" element={<TwoFactorAuth />} />
-      <Route path="/2faqr" element={<QRTwoFactorAuth />} />
+      <Route path="/2faqr" element={<LoginToQr />} />
       
       <Route path="/check-email" element={<CheckEmail />} />
       <Route path="/reset-password" element={<ResetPassword />} />

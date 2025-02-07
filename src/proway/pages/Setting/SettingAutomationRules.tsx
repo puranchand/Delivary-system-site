@@ -25,7 +25,6 @@ import { ButtonByType } from "@/proway/tables/tableBtn";
 import { useLanguage } from "@/i18n";
 import { toAbsoluteUrl } from "@/utils";
 import { Grid } from "@/proway/components/Grid";
-import { ProfileUploader } from "@/partials/crud/ProfileUploader";
 import { Backup } from "@/pages/account/security/backup-and-recovery";
 import { PermissionsToggle } from "@/pages/account/members/permissions-toggle";
 import { Channels } from "@/pages/account/notifications";

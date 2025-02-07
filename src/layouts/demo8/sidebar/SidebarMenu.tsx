@@ -33,7 +33,7 @@ const SidebarMenu = () => {
       title: 'Dashboard',
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/dashboard-menu-icon.svg'),
-      path: '/dashboard',
+      path: '/dashboard/operations',
     },
     {
       title: 'Operation',

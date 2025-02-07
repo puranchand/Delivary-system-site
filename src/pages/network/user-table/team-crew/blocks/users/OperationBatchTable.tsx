@@ -21,7 +21,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
 import { getLocalStorage, listWithUniqueId, setLocalStorage } from '@/lib/utils';
-import { handleOrderProcessingUserList } from '@/redux/usersSlice';
+import { handleOrderUserList } from '@/redux/usersSlice';
 
 interface ITableData {
     fromAddress: string | undefined;
@@ -190,15 +190,15 @@ const OperationBatchTable = (props: any) => {
     const data: ITableData[] = useMemo(() => PropsDataList?.length ? listWithUniqueId(PropsDataList) :  listWithUniqueId(UsersData), []);
 
     const dispatch = useDispatch();
-    const { orderProcessingUserList } = useSelector((state: RootState) => state.users)
-    const getUserList:any = getLocalStorage("OrderProcessingUserList");
+    const { orderUserList } = useSelector((state: RootState) => state.users)
+    const getUserList:any = getLocalStorage("orderUserList");
 
     const getUserData = () => {
         if (!getUserList) {
-            dispatch(handleOrderProcessingUserList(data))
-            setLocalStorage("OrderProcessingUserList", data)
+            dispatch(handleOrderUserList(data))
+            setLocalStorage("orderUserList", data)
         } else {
-            dispatch(handleOrderProcessingUserList(getUserList))
+            dispatch(handleOrderUserList(getUserList))
         }
     }
 
@@ -208,21 +208,8 @@ const OperationBatchTable = (props: any) => {
 
 
     const handleRowSelection = (state: RowSelectionState) => {
-        console.log(state, "state")
         const selectedRowIds: any = Object.keys(state);
         setSelectedData(selectedRowIds)
-        // if (selectedRowIds.length > 0) {
-        //     toast(`Total ${selectedRowIds.length} are selected.`, {
-        //         description: `Selected row IDs: ${selectedRowIds}`,
-        //         action: {
-        //             label: 'Undo',
-        //             onClick: () => {
-        //                 setSelectedData([])
-        //                 handleRowSelection({})
-        //             }
-        //         }
-        //     });
-        // }
     };
 
     const handleSearchTable = (e: any) => {
@@ -232,7 +219,7 @@ const OperationBatchTable = (props: any) => {
             val?.collectionID?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
             val?.orderId?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase())
         ));
-        dispatch(handleOrderProcessingUserList(updatedlist))
+        dispatch(handleOrderUserList(updatedlist))
     }
 
 
@@ -266,7 +253,7 @@ const OperationBatchTable = (props: any) => {
         <div className='Operation-Batch-split-Table mb-2'>
             <DataGrid
                 columns={columns}
-                data={orderProcessingUserList}
+                data={orderUserList}
                 rowSelection={true}
                 onRowSelectionChange={handleRowSelection}
                 pagination={{ size: 5 }}

@@ -58,8 +58,6 @@ const VehicleInfoList:any = VehicleData.map((vehicle: any) => {
     }
 })
 
-console.log(VehicleInfoList, "VehicleInfoList999")
-
 const Vehicles = () => {
     const mobileMode = useResponsive('down', 'sm');
     const [searchInput, setSearchInput] = useState("");
@@ -70,7 +68,6 @@ const Vehicles = () => {
             setInfoList(VehicleInfoList)
         }
     }, [])
-
 
     const handleSearch = (e: any) => {
         e.preventDefault()

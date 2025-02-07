@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit'
 
 const initialState = {
   settingUserList: [],
-  orderProcessingUserList: [],
+  orderUserList: [],
   plottingUserList: [],
   plansUserList: [],
   mappedOutUserList: [],
@@ -16,8 +16,8 @@ export const usersSlice = createSlice({
     handleSettingUserList: (state, action) => {
       state.settingUserList = action.payload
     },
-    handleOrderProcessingUserList: (state, action) => {
-      state.orderProcessingUserList = action.payload
+    handleOrderUserList: (state, action) => {
+      state.orderUserList = action.payload
     },
     handlePlottingUserList: (state, action) => {
       state.plottingUserList = action.payload
@@ -37,7 +37,7 @@ export const usersSlice = createSlice({
 // Action creators are generated for each case reducer function
 export const { 
   handleSettingUserList,
-  handleOrderProcessingUserList,
+  handleOrderUserList,
   handlePlottingUserList,
   handlePlansUserList,
   handleMappedOutUserList,

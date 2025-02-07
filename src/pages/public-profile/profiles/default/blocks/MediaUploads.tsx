@@ -6,7 +6,8 @@ import { KeenIcon, Menu, MenuItem, MenuToggle } from '@/components';
 
 import { DropdownCard2 } from '@/partials/dropdowns/general';
 
-const MediaUploads = () => {
+const MediaUploads = (props: any) => {
+  const { title = "Media Uploads" } = props;
   const { isRTL } = useLanguage();
   const data: number[] = [85, 65, 50, 70, 40, 45, 100, 55, 85, 60, 70, 90];
   const categories: string[] = [
@@ -165,7 +166,7 @@ const MediaUploads = () => {
     <Fragment>
       <div className="card">
         <div className="card-header">
-          <h3 className="card-title">Media Uploads</h3>
+          <h3 className="card-title">{title}</h3>
 
           <Menu>
             <MenuItem

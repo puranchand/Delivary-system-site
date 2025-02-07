@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { toAbsoluteUrl } from '@/utils';
 import { KeenIcon } from '@/components';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
@@ -9,16 +9,31 @@ const QRTwoFactorAuth = () => {
   const [codeInputs, setCodeInputs] = useState(Array(6).fill(''));
   const [copyValue, setCopyValue] = useState("YFH77VKVUSHF774920001BVJAPLSKKSAQ");
   const [copied, setCopied] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const navigate = useNavigate();
+  const location = useLocation();
+  console.log(location.state?.from?.pathname, location.state, "location.state?.from?.pathname")
+  const redirectLocation: string = '/';
+
+  const handleSubmit = () => {
+    setIsLoading(true)
+    setTimeout(() => {
+      setIsLoading(false)
+      navigate(redirectLocation)
+    }, 10)
+  }
 
   const handleCopyClipboard = (value: string, isCopied: boolean) => {
     setCopyValue(value)
     setCopied(isCopied);
   };
   
-
   return (
     <div className="card max-w-[370px] w-full max-h-[471px] h-full">
-      <form className="card-body flex flex-col gap-3 pt-5 pb-2 px-1 justify-center">
+      <form className="card-body flex flex-col gap-3 pt-5 pb-2 px-1 justify-center"
+         
+      >
         <img
           src={toAbsoluteUrl('/media/illustrations/two-factor-authentication.svg')}
           className="h-[100px] w-auto mb-2"
@@ -65,7 +80,7 @@ const QRTwoFactorAuth = () => {
         </CopyToClipboard>
         </div>
         <div className="flex flex-wrap justify-center gap-2.5">
-          <button className="btn btn-primary flex justify-center max-w-[300px] w-full">Continue</button>
+          <button className="btn btn-primary flex justify-center max-w-[300px] w-full" onClick={handleSubmit}>Continue</button>
         </div>
       </form>
     </div>

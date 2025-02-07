@@ -21,7 +21,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { getLocalStorage, listWithUniqueId, setLocalStorage } from '@/lib/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
-import { handleOrderProcessingUserList } from '@/redux/usersSlice';
+import { handleOrderUserList } from '@/redux/usersSlice';
 
 interface ITableData {
     fromAddress: string | undefined;
@@ -60,9 +60,8 @@ const OperationTable = (props: any) => {
     };
 
     const handleActionWithType = (type: string, data: any) => {
-        console.log(type, data, "=====>")
-        toast(``, {
-            description: type,
+        toast(`Info`, {
+            description: "Order " + type,
             action: {
                 label: 'close',
                 onClick: () => console.log('close')
@@ -344,15 +343,15 @@ const OperationTable = (props: any) => {
     const data: ITableData[] = useMemo(() => PropsDataList?.length ? PropsDataList :  listWithUniqueId(UsersData), []);
 
     const dispatch = useDispatch();
-    const { orderProcessingUserList } = useSelector((state: RootState) => state.users)
-    const getUserList:any = getLocalStorage("OrderProcessingUserList");
+    const { orderUserList } = useSelector((state: RootState) => state.users)
+    const getUserList:any = getLocalStorage("orderUserList");
 
     const getUserData = () => {
         if (!getUserList) {
-            dispatch(handleOrderProcessingUserList(data))
-            setLocalStorage("OrderProcessingUserList", data)
+            dispatch(handleOrderUserList(data))
+            setLocalStorage("orderUserList", data)
         } else {
-            dispatch(handleOrderProcessingUserList(getUserList))
+            dispatch(handleOrderUserList(getUserList))
         }
     }
 
@@ -385,7 +384,7 @@ const OperationTable = (props: any) => {
             val?.orderId?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase())
         ));
         // setTableList(updatedlist)
-        dispatch(handleOrderProcessingUserList(updatedlist))
+        dispatch(handleOrderUserList(updatedlist))
     }
 
     const handleToolBarChange = (val: string) => {
@@ -405,6 +404,7 @@ const OperationTable = (props: any) => {
     const Toolbar = () => {
 
         return (
+            <>
             <div className="card-header flex-wrap gap-2 border-b-0 px-5">
                 {/* <h3 className="card-title font-medium text-sm">Showing 20 of 68 users</h3> */}
 
@@ -460,6 +460,7 @@ const OperationTable = (props: any) => {
                     </div> : ""}
                 </div>
             </div>
+            </>
         );
     };
 
@@ -467,7 +468,7 @@ const OperationTable = (props: any) => {
         <div className='oparation-table mb-2'>
             <DataGrid
                 columns={columns}
-                data={orderProcessingUserList}
+                data={orderUserList}
                 rowSelection={true}
                 onRowSelectionChange={handleRowSelection}
                 pagination={{ size: 10 }}

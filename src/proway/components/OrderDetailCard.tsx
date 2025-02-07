@@ -3,6 +3,8 @@ import { toAbsoluteUrl } from "@/utils";
 interface IAboutTable {
   label: string;
   value: any;
+  labelIcon?: string;
+  labelIconClass?: string;
 }
 export interface OrderCardTypes extends Array<IAboutTable> { }
 
@@ -21,7 +23,10 @@ const OrderDetailCard = (props: any) => {
   const renderTable = (table: IAboutTable, index: number) => {
     return (
       <tr key={index}>
-        <td className="text-sm text-gray-600 pb-1 pe-1">{table.label}</td>
+        <td className="text-sm text-gray-600 pb-1 pe-1 flex items-center">
+          {table.labelIcon ? <img src={table.labelIcon ? table.labelIcon : toAbsoluteUrl('/media/file-types/word.svg')} className={`${table.labelIconClass ? table.labelIconClass : 'h-3.5 mr-2'}`} alt="" /> : ""}
+          {table.label}
+        </td>
         <td className={`text-sm text-gray-600 pb-1 ${rightTextAlign ? rightTextAlign : 'text-right'}`}>{table.value}</td>
       </tr>
     );
