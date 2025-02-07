@@ -19,7 +19,7 @@ export const circleChartType: any = {
 
 interface IContributionsProps {
   title: string;
-  type?: chartType;
+  type?: any;
 }
 
 const Contributions = ({ title, type = circleChartType.donut }: IContributionsProps) => {
