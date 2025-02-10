@@ -7,9 +7,13 @@ import { OrderCardTypes, OrderDetailCard } from "@/proway/components/OrderDetail
 import OrderDetailWrapper from "@/proway/components/OrderDetailWrapper";
 import SmallCard from "@/proway/components/SmallCard";
 import { toAbsoluteUrl, isEven } from "@/utils";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { getLocalStorage } from "@/lib/utils";
+import { useDispatch, useSelector } from "react-redux";
+import { RootState } from "@/redux/store";
+import { handleOrderUserList } from "@/redux/usersSlice";
 
 
 
@@ -33,9 +37,37 @@ const OrderProductType: OrderCardTypes = [
 
 const PlanSummary = (props: any) => {
     const { parentPath = "/flash-route" } = props;
-    const { id } = useParams();
     const [open, setOpen] = useState(false);
     const [drawerTitle, setDrawerTitle] = useState("");
+    
+    const [userDetails, setUserDetails] = useState({});
+    const { id } = useParams();
+
+    const UserdataList:any = getLocalStorage("orderUserList");
+    const dispatch = useDispatch();
+    const { orderUserList } = useSelector((state: RootState) => state.users)
+    const userData = orderUserList.length ? orderUserList : UserdataList;
+   
+
+    const getUserData = () => {
+        if (!orderUserList?.length) {
+            dispatch(handleOrderUserList(UserdataList))
+        }
+    }
+
+    const getUserDetails = () => {
+        if(userData?.length && id){
+            const details:any = userData.find((item:any) => item.id === id)
+            setUserDetails(details)
+        }
+    }
+
+    useEffect(() => {
+        getUserData();
+        getUserDetails();
+    }, [])
+
+    console.log(userDetails, "userDetails")
 
     const toggleDrawer = (value: boolean, title: string = "") => {
         setOpen(value)
@@ -99,18 +131,18 @@ const PlanSummary = (props: any) => {
     ]
 
 
-    const orderInfo: OrderCardTypes = [
-        { label: 'Plan ID', value: '01-256-88' },
-        { label: 'Operation ID', value: '27-1973-05' },
-        { label: 'No. of Stops', value: '5' },
-        { label: 'Estimated Distance', value: '8km' },
-        { label: 'ETA(HH:MM)', value: '00:30' },
+    const orderInfo: any = [
+        { label: 'Plan ID', value: (userDetails?.planId) || '01-256-88' },
+        { label: 'Operation ID', value: (userDetails?.operationID) || '27-1973-05' },
+        { label: 'No. of Stops', value: (userDetails?.noOfItems) || '5' },
+        { label: 'Estimated Distance', value: (userDetails?.EstimatedDistance) || '8km' },
+        { label: 'ETA(HH:MM)', value: (userDetails?.ETA) || '00:30' },
         { label: 'Total Weight', value: '14kg' },
-        { label: 'Courier Zone', value: 'In-City' },
-        { label: 'Start Point', value: 'Courier Zone' },
-        { label: 'End Point', value: 'Unnamed Road, Turaq, Iraq' },
+        { label: 'Courier Zone', value: userDetails?.courierZone || 'In-City' },
+        { label: 'Start Point', value: userDetails?.startPoint ||'Courier Zone' },
+        { label: 'End Point', value: userDetails?.endPoint || 'Unnamed Road, Turaq, Iraq' },
         { label: 'Earnings', value: '15$' },
-        { label: 'Plan Status', value: 'Planned' },
+        { label: 'Plan Status', value: userDetails?.status || 'Planned' },
     ];
 
     const senderInfo: OrderCardTypes = [

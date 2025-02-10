@@ -4,7 +4,7 @@ import { OperationTable } from "@/pages/network/user-table/team-crew/blocks/user
 import { Container } from "@/components/container";
 import { BreadcrumbTypes } from "@/components";
 import { PlanFlashTable } from "@/pages/network/user-table/team-crew/blocks/users/PlanFlashTable";
-
+import UsersData from '@/proway/data/UserPlanFlashData.json';
 
 interface INavbarMenuItem {
     title: string;
@@ -51,7 +51,7 @@ const PlansFlashRoute = () => {
     return (
         <Operation
             pageTitle={"Plans"} 
-            totalCount={25} 
+            totalCount={UsersData?.length} 
             breadcrumbRoutes={routeConfig} 
             navRoutes={dataItems}
         >

@@ -1,8 +1,8 @@
 import { toAbsoluteUrl } from "@/utils";
 
 interface IAboutTable {
-  label: string;
-  value: any;
+  label?: string;
+  value?: any;
   labelIcon?: string;
   labelIconClass?: string;
 }

@@ -137,7 +137,7 @@ const Operation = (props: any) => {
                         <div className="card-header pt-0 flex-wrap gap-2 px-0 border-b-0">
                             <h3 className="card-title font-medium text-2xl leading-4">
                                 {pageTitle}
-                                <p className='text-sm'>Total: {totalCount}</p>
+                                <p className='text-sm mt-1'>Total: {totalCount}</p>
                             </h3>
 
                             <div className={"flex flex-wrap gap-2 lg:gap-5"}>

@@ -88,7 +88,7 @@ const OperationPlotting = () => {
     return (
         <Operation
             pageTitle={"Plotting"}
-            totalCount={tableData.length}
+            totalCount={tableData?.length || 0}
             breadcrumbRoutes={routeConfig}
             navRoutes={dataItems}
             navRoutesRightButtons={

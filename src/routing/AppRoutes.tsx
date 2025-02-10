@@ -140,7 +140,6 @@ const AppRoutes = (): ReactElement => {
           <Route path="/dashboard/orders" element={<DashboardOrders />} />
           <Route path="/dashboard/awaiting-resolution" element={<DashboardAwaitingResolution />} />
 
-          {/* <Route path="/operation" element={<Operation />} /> */}
           <Route path="/operation/order-processing/flash-route" element={<FlashRoute />} />
           <Route path="/operation/order-processing/flash-route11" element={<FalshRouteNew />} />
 
@@ -166,7 +165,7 @@ const AppRoutes = (): ReactElement => {
           <Route path="/operation/order-processing/international/order-details/:id/tracking-info" element={<InternationalTrackingInfo />} />
           <Route path="/operation/order-processing/international/order-details/:id/logs" element={<InternationalOrderLogs />} />
 
-          <Route path="/operation/plotting" element={<OperationPlotting />} />
+          {/* <Route path="/operation/plotting" element={<OperationPlotting />} /> */}
           <Route path="/operation/plotting/flash-route" element={<OperationPlotting />} />
           <Route path="/operation/plotting/batch-route" element={<PlottingBatch />} />
           <Route path="/operation/plotting/domestic" element={<PlottingDomestic />} />
@@ -193,7 +192,7 @@ const AppRoutes = (): ReactElement => {
           <Route path="/operation/plans/international/order-details/:id/plans-map" element={<PlanInternationalMap />} />
           <Route path="/operation/plans/international/order-details/:id/logs" element={<PlanInternationalLogs />} />
 
-          <Route path="/operation/mapped-out" element={<OperationMappedOut />} />
+          {/* <Route path="/operation/mapped-out" element={<OperationMappedOut />} /> */}
           <Route path="/operation/mapped-out/flash-route" element={<MappedOutFlash />} />
           <Route path="/operation/mapped-out/flash-route/order-details/:id/mapped-out-summary" element={<MappedoutSummary />} />
           <Route path="/operation/mapped-out/flash-route/order-details/:id/mapped-out-map" element={<MappedOutMap />} />
@@ -215,7 +214,7 @@ const AppRoutes = (): ReactElement => {
           <Route path="/operation/mapped-out/international/order-details/:id/logs" element={<MappedOutInternationalLogs />} />
           {/* pending mapped-out/international */}
 
-          <Route path="/operation/shipments" element={<OperationShipments />} />
+          {/* <Route path="/operation/shipments" element={<OperationShipments />} /> */}
           <Route path="/operation/shipments/flash-route" element={<ShipmentsFlash />} />
           <Route path="/operation/shipments/batch-route" element={<ShipmentsBatch />} />
           <Route path="/operation/shipments/domestic" element={<ShipmentsDomestic />} />

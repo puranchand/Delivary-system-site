@@ -1,5 +1,5 @@
 /* eslint-disable prettier/prettier */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toAbsoluteUrl } from '@/utils';
 import {
@@ -17,6 +17,10 @@ import { toast } from 'sonner';
 import { Input } from '@/components/ui/input';
 import { useLanguage } from '@/i18n';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { handleOrderUserList } from '@/redux/usersSlice';
+import { getLocalStorage, listWithUniqueId, setLocalStorage } from '@/lib/utils';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '@/redux/store';
 // import UsersData from '@/proway/data/UserMappedOutFlashData.json';
 
 interface ITableData {
@@ -379,10 +383,28 @@ const MappedOutFlashTable = (props: any) => {
         []
     );
 
-    const data: ITableData[] = useMemo(() => props?.dataList?.length ? props.dataList : UsersData, []);
-    const [tableList, setTableList] = useState(data);
     const [searchInput, setSearchInput] = useState('');
     const [selectedData, setSelectedData] = useState([]);
+
+    const PropsDataList:any = props?.dataList?.length ? props.dataList : [];
+    const data: ITableData[] = useMemo(() => PropsDataList?.length ? listWithUniqueId(PropsDataList) :  listWithUniqueId(UsersData), []);
+
+    const dispatch = useDispatch();
+    const { orderUserList } = useSelector((state: RootState) => state.users)
+    const getUserList:any = getLocalStorage("orderUserList");
+
+    const getUserData = () => {
+        if (!getUserList) {
+            dispatch(handleOrderUserList(data))
+            setLocalStorage("orderUserList", data)
+        } else {
+            dispatch(handleOrderUserList(getUserList))
+        }
+    }
+
+    useEffect(() => {
+        getUserData()
+    }, [])
 
     const handleRowSelection = (state: RowSelectionState) => {
         const selectedRowIds: any = Object.keys(state);
@@ -398,7 +420,7 @@ const MappedOutFlashTable = (props: any) => {
             val?.[searchKeys[2]]?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
             val?.[searchKeys[3]]?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase())
         ));
-        setTableList(updatedlist)
+        dispatch(handleOrderUserList(updatedlist))
     }
 
 
@@ -493,7 +515,7 @@ const MappedOutFlashTable = (props: any) => {
         <div className='oparation-table mb-2'>
             <DataGrid
                 columns={columns}
-                data={tableList}
+                data={orderUserList}
                 rowSelection={true}
                 onRowSelectionChange={handleRowSelection}
                 pagination={{ size: 10 }}

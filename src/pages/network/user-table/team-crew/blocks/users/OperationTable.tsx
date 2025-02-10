@@ -22,6 +22,8 @@ import { getLocalStorage, listWithUniqueId, setLocalStorage } from '@/lib/utils'
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
 import { handleOrderUserList } from '@/redux/usersSlice';
+import { Navbar } from '@/proway/components/OperationNav';
+import { Separator } from '@/components/ui/separator';
 
 interface ITableData {
     fromAddress: string | undefined;
@@ -339,8 +341,8 @@ const OperationTable = (props: any) => {
     const [selectedData, setSelectedData] = useState([]);
     const [selectToolAction, setSelectToolAction] = useState("");
 
-    const PropsDataList:any = props?.dataList?.length ? listWithUniqueId(props.dataList) : [];
-    const data: ITableData[] = useMemo(() => PropsDataList?.length ? PropsDataList :  listWithUniqueId(UsersData), []);
+    const PropsDataList:any = props?.dataList?.length ? props.dataList : [];
+    const data: ITableData[] = useMemo(() => PropsDataList?.length ? listWithUniqueId(PropsDataList) :  listWithUniqueId(UsersData), []);
 
     const dispatch = useDispatch();
     const { orderUserList } = useSelector((state: RootState) => state.users)
@@ -404,7 +406,18 @@ const OperationTable = (props: any) => {
     const Toolbar = () => {
 
         return (
-            <>
+            <div className={props.toolbarClass}>
+                {props?.navRoutes?.length ?
+                    <>
+                        <div className={`commonTable-nav ${props.navClass}`}>
+                            <Navbar
+                                data={props.navRoutes}
+                                classes="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark] border-b border-b-0 mb-0 ml-4"
+                            />
+                        </div>
+                        <Separator className={`border bg-current`} />
+                    </>
+                    : ""}
             <div className="card-header flex-wrap gap-2 border-b-0 px-5">
                 {/* <h3 className="card-title font-medium text-sm">Showing 20 of 68 users</h3> */}
 
@@ -460,9 +473,11 @@ const OperationTable = (props: any) => {
                     </div> : ""}
                 </div>
             </div>
-            </>
+            </div>
         );
     };
+
+
 
     return (
         <div className='oparation-table mb-2'>

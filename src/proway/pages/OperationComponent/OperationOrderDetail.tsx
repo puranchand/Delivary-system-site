@@ -12,8 +12,13 @@ import { OrderCardTypes, OrderDetailCard } from "@/proway/components/OrderDetail
 import OrderDetailWrapper from "@/proway/components/OrderDetailWrapper";
 import SmallCard from "@/proway/components/SmallCard";
 import { toAbsoluteUrl } from "@/utils";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
+import { ITableData } from "../Setting/interface";
+import { getLocalStorage, setLocalStorage } from "@/lib/utils";
+import { useDispatch, useSelector } from "react-redux";
+import { RootState } from "@/redux/store";
+import { handleOrderUserList } from "@/redux/usersSlice";
 
 interface AddressType {
     fromAddress: string;
@@ -25,17 +30,6 @@ const userAddress: AddressType = {
     toAddress: "https://www.google.com/maps/place/888P%2BWJM,+Baghdad,+Baghdad+Governorate,+Iraq/@33.3173375,44.3339666,17z/data=!3m1!4b1!4m5!3m4!1s0x15577f67a0a74193:0x578d37177bdf3d1e!8m2!3d33.3173375!4d44.3365469?entry=ttu&g_ep=EgoyMDI1MDEwNy4wIKXMDSoASAFQAw%3D%3D",
 }
 
-const OrderProductType: OrderCardTypes = [
-    { label: 'Operation ID', value: '27-1973-05' },
-    { label: 'Order ID', value: '545-866-888' },
-    { label: 'Collection Required', value: 'Yes' },
-    { label: 'Order Status', value: 'Placed' },
-    { label: 'Courier Zone', value: 'In-City' },
-    { label: 'Date', value: '24-10-2024 14:15:00' },
-    { label: 'Signature Required:', value: 'Yes' },
-    { label: '2FA', value: 'No' },
-];
-
 
 interface INavbarMenuItem {
     title: string;
@@ -46,13 +40,35 @@ interface INavbarMenuItems extends Array<INavbarMenuItem> { }
 
 const OperationOrderDetail = (props: any) => {
     const { parentPath = "/flash-route" } = props;
-    //   const { pathname } = useLocation();
 
     const [isOpen, setIsOpen] = useState(false)
     const [open, setOpen] = useState(false)
+    const [userDetails, setUserDetails] = useState({});
     const { id } = useParams();
-
     
+    const UserdataList:any = getLocalStorage("orderUserList");
+    const dispatch = useDispatch();
+    const { orderUserList } = useSelector((state: RootState) => state.users)
+    const userData = orderUserList.length ? orderUserList : UserdataList;
+   
+
+    const getUserData = () => {
+        if (!orderUserList?.length) {
+            dispatch(handleOrderUserList(UserdataList))
+        }
+    }
+
+    const getUserDetails = () => {
+        if(userData?.length && id){
+            const details:any = userData.find((item:any) => item.id === id)
+            setUserDetails(details)
+        }
+    }
+
+    useEffect(() => {
+        getUserData();
+        getUserDetails();
+    }, [])
 
     const [drawerTitle, setDrawerTitle] = useState("");
 
@@ -96,11 +112,22 @@ const OperationOrderDetail = (props: any) => {
         },
     ];
 
-    const orderInfo: OrderCardTypes = [
-        { label: 'Order ID', value: '545-866-888' },
-        { label: 'Order Status', value: 'Placed' },
-        { label: 'Courier Zone', value: 'In-City' },
-        { label: 'Date', value: '24-10-2024 14:15:00' },
+    const OrderProductType: OrderCardTypes = [
+        { label: 'Operation ID', value: '27-1973-05' },
+        { label: 'Order ID', value: (userDetails && userDetails?.orderId) || '545-866-888' },
+        { label: 'Collection Required', value: 'Yes' },
+        { label: 'Order Status', value: (userDetails && userDetails?.status) ||'Placed' },
+        { label: 'Courier Zone', value:  (userDetails && userDetails?.courierZone) || 'In-City' },
+        { label: 'Date', value:  (userDetails && userDetails?.orderDate) || '24-10-2024 14:15:00' },
+        { label: 'Signature Required:', value: 'Yes' },
+        { label: '2FA', value: 'No' },
+    ];
+
+    const orderInfo: any = [
+        { label: 'Order ID', value: (userDetails && userDetails?.orderId) || '545-866-888' },
+        { label: 'Order Status', value: (userDetails && userDetails?.status) || 'Placed' },
+        { label: 'Courier Zone', value: (userDetails && userDetails?.courierZone) || 'In-City' },
+        { label: 'Date', value: (userDetails && userDetails?.orderDate) || '24-10-2024 14:15:00' },
         { label: 'Signature Required:', value: 'Yes' },
         { label: '2FA', value: 'No' },
     ];
@@ -113,10 +140,10 @@ const OperationOrderDetail = (props: any) => {
         { label: 'City', value: 'Baghdad' },
     ];
 
-    const itemInfo: OrderCardTypes = [
+    const itemInfo: any = [
         { label: 'Title', value: 'Large letter' },
-        { label: 'Dimensions', value: '10 x 13 x 12' },
-        { label: 'Weight', value: '750g' },
+        { label: 'Dimensions', value: userDetails?.dimensions || '10 x 13 x 12' },
+        { label: 'Weight', value: userDetails?.weight || '750g' },
         { label: 'Price​', value: '1.55$' },
     ]
 

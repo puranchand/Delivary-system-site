@@ -7,9 +7,13 @@ import { OrderCardTypes, OrderDetailCard } from "@/proway/components/OrderDetail
 import OrderDetailWrapper from "@/proway/components/OrderDetailWrapper";
 import SmallCard from "@/proway/components/SmallCard";
 import { toAbsoluteUrl, isEven } from "@/utils";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { getLocalStorage } from "@/lib/utils";
+import { useDispatch, useSelector } from "react-redux";
+import { RootState } from "@/redux/store";
+import { handleOrderUserList } from "@/redux/usersSlice";
 
 
 
@@ -33,9 +37,37 @@ const OrderProductType: OrderCardTypes = [
 
 const MappedoutSummary = (props: any) => {
     const { parentPath = "/flash-route" } = props;
-    const { id } = useParams();
     const [open, setOpen] = useState(false);
     const [drawerTitle, setDrawerTitle] = useState("");
+
+    const [userDetails, setUserDetails] = useState({});
+    const { id } = useParams();
+
+    const UserdataList:any = getLocalStorage("orderUserList");
+    const dispatch = useDispatch();
+    const { orderUserList } = useSelector((state: RootState) => state.users)
+    const userData = orderUserList.length ? orderUserList : UserdataList;
+   
+
+    const getUserData = () => {
+        if (!orderUserList?.length) {
+            dispatch(handleOrderUserList(UserdataList))
+        }
+    }
+
+    const getUserDetails = () => {
+        if(userData?.length && id){
+            const details:any = userData.find((item:any) => item.id === id)
+            setUserDetails(details)
+        }
+    }
+
+    useEffect(() => {
+        getUserData();
+        getUserDetails();
+    }, [])
+
+    console.log(userDetails, "userDetails")
 
     const toggleDrawer = (value: boolean, title: string = "") => {
         setOpen(value)
@@ -102,14 +134,15 @@ const MappedoutSummary = (props: any) => {
         }
     ]
 
+    console.log(userDetails, "userDetails===>")
 
     const orderInfo: OrderCardTypes = [
-        { label: 'Mapped Out ID', value: '545-866-888' },
-        { label: 'Plan ID', value: '545-866-888' },
-        { label: 'Operation ID', value: '545-866-888' },
-        { label: 'No. of Stops', value: '4' },
-        { label: 'Total Distance', value: '8km' },
-        { label: 'ETA(HH:MM)', value: '00:30' },
+        { label: 'Mapped Out ID', value: (userDetails?.mappedOutId || '545-866-888') },
+        { label: 'Plan ID', value: (userDetails?.planId || '545-866-888') },
+        { label: 'Operation ID', value: (userDetails?.operationID || '545-866-888') },
+        { label: 'No. of Stops', value: (userDetails?.noOfItems || '4') },
+        { label: 'Total Distance', value: (userDetails?.EstimatedDistance || '8km') },
+        { label: 'ETA(HH:MM)', value: (userDetails?.ETA || '00:30') },
         { label: 'ETA(HH:MM)', value: '14kg' },
         { label: 'Total Weight', value: 'In-City' },
         { label: 'Start Point', value: '24-10-2024 14:15:00' },
@@ -118,8 +151,8 @@ const MappedoutSummary = (props: any) => {
     ];
 
     const senderInfo: OrderCardTypes = [
-        { label: 'Name', value: 'Karwan Khalid' },
-        { label: 'Type Of Vehicle', value: ' Car' },
+        { label: 'Name', value: (userDetails?.driver || 'Karwan Khalid') },
+        { label: 'Type Of Vehicle', value: (userDetails?.typeOfVehicle || 'Car') },
         { label: 'Vehicle Number', value: '14 G 34567' },
         { label: 'Phone Number​', value: '+964770 8887585' },
         // { label: 'City', value: 'Baghdad' },

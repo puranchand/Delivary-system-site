@@ -14,6 +14,7 @@ import { Button } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { toggleBound } from "@/redux/operationSlice";
+import { removeLocalStorageItem, setLocalStorage } from "@/lib/utils";
 
 interface INavbarMenuItem {
     title: string;
@@ -75,6 +76,7 @@ const OperationHeader = () => {
     const handleLinkClick = (link: string): any => {
         setActivePath(link)
         history(link)
+        removeLocalStorageItem("orderUserList")
     }
 
     const handleBoundClick = (val: boolean) => {

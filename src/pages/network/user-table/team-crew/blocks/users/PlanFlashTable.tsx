@@ -1,5 +1,5 @@
 /* eslint-disable prettier/prettier */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toAbsoluteUrl } from '@/utils';
 import {
@@ -18,6 +18,12 @@ import { Input } from '@/components/ui/input';
 import UsersData from '@/proway/data/UserPlanFlashData.json';
 import { useLanguage } from '@/i18n';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { getLocalStorage, listWithUniqueId, setLocalStorage } from '@/lib/utils';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '@/redux/store';
+import { handleOrderUserList } from '@/redux/usersSlice';
+import { Navbar } from '@/proway/components/OperationNav';
+import { Separator } from '@/components/ui/separator';
 
 interface ITableData {
     fromAddress: string | undefined;
@@ -341,8 +347,25 @@ const PlanFlashTable = (props: any) => {
     );
 
 
-    const data: ITableData[] = useMemo(() => props?.dataList?.length ? props.dataList : UsersData, []);
-    const [tableList, setTableList] = useState(data);
+    const TabledataList:any = props?.dataList?.length ? props.dataList : [];
+    const data: ITableData[] = useMemo(() => TabledataList?.length ? listWithUniqueId(TabledataList) :  listWithUniqueId(UsersData), []);
+
+    const dispatch = useDispatch();
+    const { orderUserList } = useSelector((state: RootState) => state.users)
+    const getUserList:any = getLocalStorage("orderUserList");
+
+    const getUserData = () => {
+        if (!getUserList) {
+            dispatch(handleOrderUserList(data))
+            setLocalStorage("orderUserList", data)
+        } else {
+            dispatch(handleOrderUserList(getUserList))
+        }
+    }
+
+    useEffect(() => {
+        getUserData()
+    }, [])
     const [searchInput, setSearchInput] = useState('');
     const [selectedData, setSelectedData] = useState([]);
 
@@ -358,13 +381,25 @@ const PlanFlashTable = (props: any) => {
             val?.collectionID?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
             val?.orderId?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase())
         ));
-        setTableList(updatedlist)
+        dispatch(handleOrderUserList(updatedlist))
     }
 
-
+    console.log(orderUserList, "orderUserList===>")
     const Toolbar = () => {
 
         return (
+            <div className={props.toolbarClass}>
+            {props?.navRoutes?.length ?
+                <>
+                    <div className={`commonTable-nav ${props.navClass}`}>
+                        <Navbar
+                            data={props.navRoutes}
+                            classes="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark] border-b border-b-0 mb-0 ml-4"
+                        />
+                    </div>
+                    <Separator className={`border bg-current`} />
+                </>
+                : ""}
             <div className="card-header flex-wrap gap-2 border-b-0 px-5">
                 {/* <h3 className="card-title font-medium text-sm">Showing 20 of 68 users</h3> */}
 
@@ -421,6 +456,7 @@ const PlanFlashTable = (props: any) => {
                     </div> : ""}
                 </div>
             </div>
+            </div>
         );
     };
 
@@ -428,7 +464,7 @@ const PlanFlashTable = (props: any) => {
         <div className='oparation-table mb-2'>
             <DataGrid
                 columns={columns}
-                data={tableList}
+                data={orderUserList}
                 rowSelection={true}
                 onRowSelectionChange={handleRowSelection}
                 pagination={{ size: 10 }}

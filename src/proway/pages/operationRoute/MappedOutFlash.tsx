@@ -51,7 +51,7 @@ const MappedOutFlash = () => {
     return (
         <Operation 
             pageTitle={"Mapped Out"} 
-            totalCount={25} 
+            totalCount={tableData?.length || 0} 
             breadcrumbRoutes={routeConfig} 
             navRoutes={dataItems}
         >
