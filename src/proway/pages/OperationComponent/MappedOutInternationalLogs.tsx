@@ -223,7 +223,7 @@ const MappedOutInternatinalLogs = (props: any) => {
                                     {"Notes"}
                                 </div>
                                 <div className="px-2">
-                                    <Textarea className="bg-neutral-100" />
+                                    <Textarea className="bg-neutral-100" placeholder="Type here" />
                                 </div>
                             </div>
                         </div>
@@ -269,7 +269,7 @@ const MappedOutInternatinalLogs = (props: any) => {
                                     {"Notes"}
                                 </div>
                                 <div className="px-0">
-                                    <Textarea className="bg-neutral-100" />
+                                    <Textarea className="bg-neutral-100" placeholder="Type here" />
                                 </div>
                             </div>
                         </div>

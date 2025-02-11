@@ -102,10 +102,18 @@ const AuthProvider = ({ children }: PropsWithChildren) => {
     }
   };
 
+  // const requestPasswordResetLink = async (email: string) => {
+  //   await axios.post(FORGOT_PASSWORD_URL, {
+  //     email
+  //   });
+  // };
+
   const requestPasswordResetLink = async (email: string) => {
-    await axios.post(FORGOT_PASSWORD_URL, {
-      email
-    });
+    console.log(email)
+    return true
+    // await axios.post(FORGOT_PASSWORD_URL, {
+    //   email
+    // });
   };
 
   const changePassword = async (

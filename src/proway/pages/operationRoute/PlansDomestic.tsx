@@ -52,10 +52,13 @@ const PlansDomestic = () => {
             pageTitle={"Plans"} 
             totalCount={25} 
             breadcrumbRoutes={routeConfig} 
-            navRoutes={dataItems}
+            navRoutes={[]}
         >
             <Container>
-                <PlanFlashTable gotoDetailRoutePrefix="/operation/plans/domestic" />
+                <PlanFlashTable 
+                    navRoutes={dataItems}
+                    gotoDetailRoutePrefix="/operation/plans/domestic" 
+                />
             </Container>
         </Operation>
     )

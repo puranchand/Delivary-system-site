@@ -4,6 +4,7 @@ import { OperationTable } from "@/pages/network/user-table/team-crew/blocks/user
 import { Container } from "@/components/container";
 import { BreadcrumbTypes } from "@/components";
 import UsersData from '@/proway/data/UserTableData.json';
+import { Empty } from "@/pages/public-profile/empty";
 
 interface INavbarMenuItem {
     title: string;
@@ -15,7 +16,7 @@ interface INavbarMenuItems extends Array<INavbarMenuItem> { }
 const routeConfig: BreadcrumbTypes = [
     {
         title: 'Operation',
-        path: 'operation/order-processing/flash-route',
+        path: '/operation/order-processing/flash-route',
         active: false,
     },
     {
@@ -49,12 +50,13 @@ const ShipmentsFlash = () => {
     return (
         <Operation 
             pageTitle={"Shipments"}
-            totalCount={UsersData?.length || 0} 
+            totalCount={0} 
             breadcrumbRoutes={routeConfig} 
-            navRoutes={dataItems}
+            navRoutes={[]}
         >
             <Container>
-                <OperationTable gotoDetailRoutePrefix="/operation/order-processing/flash-route" />
+                <Empty />
+                {/* <OperationTable navRoutes={dataItems} gotoDetailRoutePrefix="/operation/order-processing/flash-route" /> */}
             </Container>
         </Operation>
     )

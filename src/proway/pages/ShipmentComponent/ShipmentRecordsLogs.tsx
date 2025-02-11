@@ -148,7 +148,7 @@ const ShipmentRecordsLogs = (props: any) => {
                             {"Notes"}
                         </div>
                         <div className="px-2">
-                            <Textarea className="bbg-neutral-100" />
+                            <Textarea className="bbg-neutral-100" placeholder="Type here" />
                         </div>
                     </div>
                     <div className="flex justify-between gap-2 px-0 border-b-0 mt-2 px-2 w-full bottom-5 absolute">

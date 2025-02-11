@@ -47,16 +47,19 @@ const dataItems: INavbarMenuItems = [
 ];
 
 const PlansFlashRoute = () => {
-    
+
     return (
         <Operation
-            pageTitle={"Plans"} 
-            totalCount={UsersData?.length} 
-            breadcrumbRoutes={routeConfig} 
-            navRoutes={dataItems}
+            pageTitle={"Plans"}
+            totalCount={UsersData?.length}
+            breadcrumbRoutes={routeConfig}
+            navRoutes={[]}
         >
             <Container>
-                <PlanFlashTable gotoDetailRoutePrefix="/operation/plans/flash-route" />
+                <PlanFlashTable
+                    navRoutes={dataItems}
+                    gotoDetailRoutePrefix="/operation/plans/flash-route" 
+                />
             </Container>
         </Operation>
     )

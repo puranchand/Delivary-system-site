@@ -384,9 +384,7 @@ const PlanFlashTable = (props: any) => {
         dispatch(handleOrderUserList(updatedlist))
     }
 
-    console.log(orderUserList, "orderUserList===>")
     const Toolbar = () => {
-
         return (
             <div className={props.toolbarClass}>
             {props?.navRoutes?.length ?
@@ -394,13 +392,13 @@ const PlanFlashTable = (props: any) => {
                     <div className={`commonTable-nav ${props.navClass}`}>
                         <Navbar
                             data={props.navRoutes}
-                            classes="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark] border-b border-b-0 mb-0 ml-4"
+                            classes="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark] border-b border-b-0 mb-0 ml-0"
                         />
                     </div>
                     <Separator className={`border bg-current`} />
                 </>
                 : ""}
-            <div className="card-header flex-wrap gap-2 border-b-0 px-5">
+            <div className="card-header flex-wrap gap-2 border-b-0 px-3">
                 {/* <h3 className="card-title font-medium text-sm">Showing 20 of 68 users</h3> */}
 
                 <div className="flex flex-wrap gap-2 lg:gap-5 justify-between w-full">

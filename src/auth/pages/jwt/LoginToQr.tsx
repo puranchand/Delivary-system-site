@@ -11,6 +11,7 @@ import { Alert } from '@/components';
 import { GoogleReCaptchaProvider, GoogleReCaptchaCheckbox } from '@google-recaptcha/react';
 import axios from 'axios';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
+import QRCode from 'react-qr-code';
 
 
 const loginSchema = Yup.object().shape({
@@ -117,13 +118,14 @@ const LoginToQr = () => {
         </div>
 
         <div className="flex flex-wrap justify-center gap-2.5">
-          <img
+          {/* <img
             src={toAbsoluteUrl('/media/illustrations/qr-code.svg')}
             className="h-[100px] w-auto mb-2"
             alt="qr-code"
-          />
+          /> */}
+          <QRCode value={copyValue} className="h-[100px] w-auto mb-2"/>
         </div>
-
+        
         <div className="text-center mb-0 leading-tight">
           <span className="text-xss text-gray-700 block">Scan the QR Code using any authentication application on your phone</span>
           <span className="text-xss text-gray-700 block">

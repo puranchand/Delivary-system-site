@@ -55,10 +55,14 @@ const MappedOutDomestic = () => {
             pageTitle={"Mapped Out"}
             totalCount={tableData?.length}
             breadcrumbRoutes={routeConfig}
-            navRoutes={dataItems}
+            navRoutes={[]}
         >
             <Container>
-                <MappedOutFlashTable UsersData={tableData} gotoDetailRoutePrefix="/operation/mapped-out/international" />
+                <MappedOutFlashTable
+                    navRoutes={dataItems}
+                    UsersData={tableData}
+                    gotoDetailRoutePrefix="/operation/mapped-out/international"
+                />
             </Container>
         </Operation>
     )

@@ -66,14 +66,17 @@ const Domestic = () => {
             pageTitle={"Order Processing"}
             totalCount={tableData?.length}
             breadcrumbRoutes={routeConfig}
-            navRoutes={dataItems}
+            navRoutes={isInBound ? dataItems : []}
         >
 
             {isInBound ?
                 <MultiDragDrop />
                 :
                 <Container>
-                    <OperationTable gotoDetailRoutePrefix="/operation/order-processing/domestic" />
+                    <OperationTable 
+                        navRoutes={!isInBound ? dataItems: []}
+                        navClass="left-align-nav"
+                        gotoDetailRoutePrefix="/operation/order-processing/domestic" />
                 </Container>
             }
 

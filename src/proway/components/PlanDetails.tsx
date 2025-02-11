@@ -204,7 +204,7 @@ const PlanDetails = (props: any) => {
                                     displayEmpty
                                     inputProps={{ 'aria-label': 'Without label' }}
                                 >
-                                    <TextField className="w-full mb-2 h-[64px]" sx={{ margin: '0 0 10px 0', padding: '4.5px 14px' }} />
+                                    <TextField className="w-full mb-2 h-[64px]" sx={{ margin: '0 0 10px 0', padding: '4.5px 14px' }} placeholder="Type here" />
 
                                     {UsersData.map((val: any) => {
                                         return <MenuItem value={val.orderId}>{val.orderId}</MenuItem>

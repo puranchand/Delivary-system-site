@@ -19,6 +19,8 @@ import { getLocalStorage, setLocalStorage } from "@/lib/utils";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { handleOrderUserList } from "@/redux/usersSlice";
+import { ButtonByType } from "@/proway/tables/tableBtn";
+import { toast } from "sonner";
 
 interface AddressType {
     fromAddress: string;
@@ -77,6 +79,20 @@ const OperationOrderDetail = (props: any) => {
         setDrawerTitle(title)
     }
 
+    const handleSubmit = (title:string) => {
+        setOpen(false)
+        toast(``, {
+            description: "Order " + title,
+            action: {
+                label: 'close',
+                onClick: () => console.log('close')
+            },
+            position: 'top-center',
+            duration: 2000
+        });
+    }
+    
+
 
     const routeConfig: BreadcrumbTypes = [
         {
@@ -116,7 +132,18 @@ const OperationOrderDetail = (props: any) => {
         { label: 'Operation ID', value: '27-1973-05' },
         { label: 'Order ID', value: (userDetails && userDetails?.orderId) || '545-866-888' },
         { label: 'Collection Required', value: 'Yes' },
-        { label: 'Order Status', value: (userDetails && userDetails?.status) ||'Placed' },
+        { label: 'Order Status', value: <span>{ButtonByType("Placed")}</span> },
+        { label: 'Courier Zone', value:  (userDetails && userDetails?.courierZone) || 'In-City' },
+        { label: 'Date', value:  (userDetails && userDetails?.orderDate) || '24-10-2024 14:15:00' },
+        { label: 'Signature Required:', value: 'Yes' },
+        { label: '2FA', value: 'No' },
+    ];
+
+    const OrderDrawerProductType: any = [
+        { label: 'Operation ID', value: '27-1973-05' },
+        { label: 'Order ID', value: (userDetails && userDetails?.orderId) || '545-866-888' },
+        { label: 'Collection Required', value: 'Yes' },
+        { label: 'Collection ID', value: userDetails.collectionID || '01-256-96' },
         { label: 'Courier Zone', value:  (userDetails && userDetails?.courierZone) || 'In-City' },
         { label: 'Date', value:  (userDetails && userDetails?.orderDate) || '24-10-2024 14:15:00' },
         { label: 'Signature Required:', value: 'Yes' },
@@ -182,7 +209,7 @@ const OperationOrderDetail = (props: any) => {
                     </div>
                     <OrderDetailCard
                         className="border-0"
-                        detailList={orderInfo}
+                        detailList={OrderProductType}
                     />
                     {/* <SmallCard className="custom-b-shadow" /> */}
                     <OrderDetailCard
@@ -290,20 +317,20 @@ const OperationOrderDetail = (props: any) => {
                         </h3>
                     </div>
                     <OrderDetailCard
-                        className="border-0 mx-2 px-2 custom-b-shadow rounded-lg"
-                        detailList={OrderProductType}
+                        className="border-0 mx-4 px-2 custom-b-shadow rounded-lg"
+                        detailList={OrderDrawerProductType}
                     />
                     <div className="flex-wrap gap-2 px-0 border-b-0 mt-2 mx-2">
                         <div className="text-sm text-gray-600 pb-2 px-2 pe-1">
                             {"Notes"}
                         </div>
                         <div className="px-2">
-                            <Textarea className="bg-neutral-100" />
+                            <Textarea className="bg-neutral-100" placeholder="Type Here" />
                         </div>
                     </div>
                     <div className="flex justify-between gap-2 px-0 border-b-0 mt-2 px-2 w-full bottom-5 absolute">
                         <button className="btn btn-sm btn-outline btn-secondary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(false)}>Cancel</button>
-                        <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(false)}>{drawerTitle}</button>
+                        <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => handleSubmit(drawerTitle)}>{drawerTitle}</button>
                     </div>
                 </div>
             </Drawer>

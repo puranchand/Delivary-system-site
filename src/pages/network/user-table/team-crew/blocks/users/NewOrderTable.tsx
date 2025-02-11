@@ -53,7 +53,7 @@ const NewOrderTable = () => {
         );
     };
 
-    const handleActionWithType = (type: string, data:any) => {
+    const handleActionWithType = (type: string, data: any) => {
         console.log(type, data, "=====>")
     }
 
@@ -327,7 +327,7 @@ const NewOrderTable = () => {
     const [selectedData, setSelectedData] = useState([]);
 
     const handleRowSelection = (state: RowSelectionState) => {
-        const selectedRowIds:any = Object.keys(state);
+        const selectedRowIds: any = Object.keys(state);
         setSelectedData(selectedRowIds)
         if (selectedRowIds.length > 0) {
             toast(`Total ${selectedRowIds.length} are selected.`, {
@@ -354,59 +354,72 @@ const NewOrderTable = () => {
     const Toolbar = () => {
 
         return (
-            <div className="card-header flex-wrap gap-2 border-b-0 px-5">
-                <div className="flex flex-wrap gap-2 lg:gap-5 justify-between w-full">
-                    <div className="flex">
-                        <label className="input input-sm">
-                            <KeenIcon icon="magnifier" />
-                            <input
-                                type="text"
-                                placeholder="Search"
-                                value={searchInput}
-                                onChange={(e) => handleSearchTable(e)}
+            <div className={props.toolbarClass}>
+                {props?.navRoutes?.length ?
+                    <>
+                        <div className={`commonTable-nav ${props.navClass}`}>
+                            <Navbar
+                                data={props.navRoutes}
+                                classes="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark] border-b border-b-0 mb-0 ml-0"
                             />
-                        </label>
-                        <h3 className="card-title font-medium text-sm pt-1.5 ml-2 w-[100] whitespace-nowrap">Total : 25</h3>
+                        </div>
+                        <Separator className={`border bg-current`} />
+                    </>
+                    : ""}
+                <div className="card-header flex-wrap gap-2 border-b-0 px-5">
+                    <div className="flex flex-wrap gap-2 lg:gap-5 justify-between w-full">
+                        <div className="flex">
+                            <label className="input input-sm">
+                                <KeenIcon icon="magnifier" />
+                                <input
+                                    type="text"
+                                    placeholder="Search"
+                                    value={searchInput}
+                                    onChange={(e) => handleSearchTable(e)}
+                                />
+                            </label>
+                            <h3 className="card-title font-medium text-sm pt-1.5 ml-2 w-[100] whitespace-nowrap">Total : 25</h3>
+                        </div>
+
+                        {selectedData && selectedData.length ? <div className="flex flex-wrap gap-2.5">
+                            <Select defaultValue="">
+                                <SelectTrigger className="w-40" size="sm">
+                                    <SelectValue placeholder="Select Action" />
+                                </SelectTrigger>
+                                <SelectContent className="w-40">
+                                    <SelectItem value="Accept" className='text-left'>
+                                        <img
+                                            src={"/media/app/opration-icon/check-mark-action.svg"}
+                                            className='h-[18] w-auto inline-block mr-2'
+                                            alt="check-mark"
+                                        />
+                                        Accept
+                                    </SelectItem>
+                                    <SelectItem value="older">
+                                        <img
+                                            src={"/media/app/opration-icon/pause-action.svg"}
+                                            className='h-[18] w-auto inline-block mr-2'
+                                            alt="check-mark"
+                                        />
+                                        Put On Hold
+                                    </SelectItem>
+                                    <SelectItem value="oldest">
+                                        <img
+                                            src={"/media/app/opration-icon/close-action.svg"}
+                                            className='h-[18] w-auto inline-block mr-2'
+                                            alt="check-mark"
+                                        />
+                                        Cancel
+                                    </SelectItem>
+                                </SelectContent>
+                            </Select>
+
+                            <button className="btn btn-sm btn-outline btn-primary">
+                                {/* <KeenIcon icon="setting-4" /> */}
+                                Submit
+                            </button>
+                        </div> : ""}
                     </div>
-
-                    {selectedData && selectedData.length ? <div className="flex flex-wrap gap-2.5">
-                        <Select defaultValue="">
-                            <SelectTrigger className="w-40" size="sm">
-                                <SelectValue placeholder="Select Action" />
-                            </SelectTrigger>
-                            <SelectContent className="w-40">
-                                <SelectItem value="Accept" className='text-left'>
-                                    <img
-                                        src={"/media/app/opration-icon/check-mark-action.svg"}
-                                        className='h-[18] w-auto inline-block mr-2'
-                                        alt="check-mark"
-                                    />
-                                    Accept
-                                </SelectItem>
-                                <SelectItem value="older">
-                                    <img
-                                        src={"/media/app/opration-icon/pause-action.svg"}
-                                        className='h-[18] w-auto inline-block mr-2'
-                                        alt="check-mark"
-                                    />
-                                    Put On Hold
-                                </SelectItem>
-                                <SelectItem value="oldest">
-                                    <img
-                                        src={"/media/app/opration-icon/close-action.svg"}
-                                        className='h-[18] w-auto inline-block mr-2'
-                                        alt="check-mark"
-                                    />
-                                    Cancel
-                                </SelectItem>
-                            </SelectContent>
-                        </Select>
-
-                        <button className="btn btn-sm btn-outline btn-primary">
-                            {/* <KeenIcon icon="setting-4" /> */}
-                            Submit
-                        </button>
-                    </div> : ""}
                 </div>
             </div>
         );

@@ -130,27 +130,30 @@ const PlanSummary = (props: any) => {
         }
     ]
 
+    const {
+        planId = "01-256-88",
+        operationID = "27-1973-05",
+        noOfItems = "5",
+        EstimatedDistance = "8km",
+        ETA = "00:30",
+        courierZone = "In-City",
+        startPoint = "",
+        endPoint = "",
+        status
+    }:any = userDetails
 
     const orderInfo: any = [
-        { label: 'Plan ID', value: (userDetails?.planId) || '01-256-88' },
-        { label: 'Operation ID', value: (userDetails?.operationID) || '27-1973-05' },
-        { label: 'No. of Stops', value: (userDetails?.noOfItems) || '5' },
-        { label: 'Estimated Distance', value: (userDetails?.EstimatedDistance) || '8km' },
-        { label: 'ETA(HH:MM)', value: (userDetails?.ETA) || '00:30' },
+        { label: 'Plan ID', value: (planId)},
+        { label: 'Operation ID', value: (operationID) },
+        { label: 'No. of Stops', value: (noOfItems) },
+        { label: 'Estimated Distance', value: (EstimatedDistance)},
+        { label: 'ETA(HH:MM)', value: (ETA) },
         { label: 'Total Weight', value: '14kg' },
-        { label: 'Courier Zone', value: userDetails?.courierZone || 'In-City' },
-        { label: 'Start Point', value: userDetails?.startPoint ||'Courier Zone' },
-        { label: 'End Point', value: userDetails?.endPoint || 'Unnamed Road, Turaq, Iraq' },
+        { label: 'Courier Zone', value: courierZone },
+        { label: 'Start Point', value: startPoint  },
+        { label: 'End Point', value: endPoint },
         { label: 'Earnings', value: '15$' },
-        { label: 'Plan Status', value: userDetails?.status || 'Planned' },
-    ];
-
-    const senderInfo: OrderCardTypes = [
-        { label: 'Name', value: 'Karwan Khalid' },
-        { label: 'Type Of Vehicle', value: ' Car' },
-        { label: 'Vehicle Number', value: '14 G 34567' },
-        { label: 'Phone Number​', value: '+964770 8887585' },
-        // { label: 'City', value: 'Baghdad' },
+        { label: 'Plan Status', value: (status) },
     ];
 
     const itemInfo: OrderCardTypes = [

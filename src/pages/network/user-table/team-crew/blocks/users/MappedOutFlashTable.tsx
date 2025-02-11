@@ -21,6 +21,8 @@ import { handleOrderUserList } from '@/redux/usersSlice';
 import { getLocalStorage, listWithUniqueId, setLocalStorage } from '@/lib/utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
+import { Navbar } from '@/proway/components/OperationNav';
+import { Separator } from '@/components/ui/separator';
 // import UsersData from '@/proway/data/UserMappedOutFlashData.json';
 
 interface ITableData {
@@ -81,7 +83,7 @@ const MappedOutFlashTable = (props: any) => {
                     {btnName}
                 </button>
             )
-        }else{
+        } else {
             return (
                 <button className="btn btn-xs btn-success btn-outline rounded-2xl w-[90px] justify-center">
                     {btnName}
@@ -227,7 +229,7 @@ const MappedOutFlashTable = (props: any) => {
                 id: 'operationID',
                 header: ({ column }) => <DataGridColumnHeader title="Operation ID" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: true,
-                cell: ({row}) => {
+                cell: ({ row }) => {
                     return row.original.operationID;
                 },
                 meta: {
@@ -386,12 +388,12 @@ const MappedOutFlashTable = (props: any) => {
     const [searchInput, setSearchInput] = useState('');
     const [selectedData, setSelectedData] = useState([]);
 
-    const PropsDataList:any = props?.dataList?.length ? props.dataList : [];
-    const data: ITableData[] = useMemo(() => PropsDataList?.length ? listWithUniqueId(PropsDataList) :  listWithUniqueId(UsersData), []);
+    const PropsDataList: any = props?.dataList?.length ? props.dataList : [];
+    const data: ITableData[] = useMemo(() => PropsDataList?.length ? listWithUniqueId(PropsDataList) : listWithUniqueId(UsersData), []);
 
     const dispatch = useDispatch();
     const { orderUserList } = useSelector((state: RootState) => state.users)
-    const getUserList:any = getLocalStorage("orderUserList");
+    const getUserList: any = getLocalStorage("orderUserList");
 
     const getUserData = () => {
         if (!getUserList) {
@@ -427,85 +429,98 @@ const MappedOutFlashTable = (props: any) => {
     const Toolbar = () => {
 
         return (
-            <div className="card-header flex-wrap gap-2 border-b-0 px-5">
-                {/* <h3 className="card-title font-medium text-sm">Showing 20 of 68 users</h3> */}
-
-                <div className="flex flex-wrap gap-2 lg:gap-5 justify-between w-full">
-                    <div className="flex">
-                        <label className="input input-sm">
-                            <KeenIcon icon="magnifier" />
-                            <input
-                                type="text"
-                                placeholder="Search"
-                                value={searchInput}
-                                onChange={(e) => handleSearchTable(e)}
+            <div className={props.toolbarClass}>
+                {props?.navRoutes?.length ?
+                    <>
+                        <div className={`commonTable-nav ${props.navClass}`}>
+                            <Navbar
+                                data={props.navRoutes}
+                                classes="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark] border-b border-b-0 mb-0 ml-0"
                             />
-                        </label>
+                        </div>
+                        <Separator className={`border bg-current`} />
+                    </>
+                    : ""}
+                <div className="card-header flex-wrap gap-2 border-b-0 px-3">
+                    {/* <h3 className="card-title font-medium text-sm">Showing 20 of 68 users</h3> */}
+
+                    <div className="flex flex-wrap gap-2 lg:gap-5 justify-between w-full">
+                        <div className="flex">
+                            <label className="input input-sm">
+                                <KeenIcon icon="magnifier" />
+                                <input
+                                    type="text"
+                                    placeholder="Search"
+                                    value={searchInput}
+                                    onChange={(e) => handleSearchTable(e)}
+                                />
+                            </label>
+                        </div>
+
+                        {selectedData && selectedData.length ?
+                            <div className="flex flex-wrap gap-1">
+                                <Select defaultValue="">
+                                    <SelectTrigger className="w-44" size="sm">
+                                        <SelectValue placeholder="Select Action" />
+                                    </SelectTrigger>
+                                    <SelectContent className="w-44">
+                                        <SelectItem value="Complete Plan" className='text-left m-0'>
+                                            <img
+                                                src={"/media/app/grey-checked.svg"}
+                                                className='h-[18] w-auto inline-block mr-2'
+                                                alt="check-mark"
+                                            />
+                                            Journey Assigned
+                                        </SelectItem>
+                                        <SelectItem value="Unassign">
+                                            <img
+                                                src={"/media/app/unAssign-user.svg"}
+                                                className='h-[18] w-auto inline-block mr-2'
+                                                alt="check-mark"
+                                            />
+                                            Journey Started
+                                        </SelectItem>
+                                        <SelectItem value="Change Driver">
+                                            <img
+                                                src={"/media/app/grey-cross.svg"}
+                                                className='h-[18] w-auto inline-block mr-2'
+                                                alt="check-mark"
+                                            />
+                                            Journey Ended
+                                        </SelectItem>
+                                        <SelectItem value="Cancel Mapped out">
+                                            <img
+                                                src={"/media/app/grey-cross.svg"}
+                                                className='h-[18] w-auto inline-block mr-2'
+                                                alt="check-mark"
+                                            />
+                                            Journey Canceled
+                                        </SelectItem>
+                                        <SelectItem value="Cancel Mapped out">
+                                            <img
+                                                src={"/media/app/grey-cross.svg"}
+                                                className='h-[18] w-auto inline-block mr-2'
+                                                alt="check-mark"
+                                            />
+                                            Journey Awaiting Resolution
+                                        </SelectItem>
+                                    </SelectContent>
+                                </Select>
+
+                                <button className="btn btn-sm btn-outline btn-primary mx-2">
+                                    {/* <KeenIcon icon="setting-4" /> */}
+                                    Submit
+                                </button>
+                                <button className="btn btn-sm btn-outline yellow-btn-tab mr-2">
+                                    {/* <KeenIcon icon="setting-4" /> */}
+                                    Unassign
+                                </button>
+                                <button className="btn btn-sm btn-outline btn-success border-solid border">
+                                    {/* <KeenIcon icon="setting-4" /> */}
+                                    Change Driver
+                                </button>
+                            </div> : ""}
                     </div>
-
-                    {selectedData && selectedData.length ? 
-                    <div className="flex flex-wrap gap-1">
-                        <Select defaultValue="">
-                            <SelectTrigger className="w-44" size="sm">
-                                <SelectValue placeholder="Select Action" />
-                            </SelectTrigger>
-                            <SelectContent className="w-44">
-                                <SelectItem value="Complete Plan" className='text-left m-0'>
-                                    <img
-                                        src={"/media/app/grey-checked.svg"}
-                                        className='h-[18] w-auto inline-block mr-2'
-                                        alt="check-mark"
-                                    />
-                                    Journey Assigned
-                                </SelectItem>
-                                <SelectItem value="Unassign">
-                                    <img
-                                        src={"/media/app/unAssign-user.svg"}
-                                        className='h-[18] w-auto inline-block mr-2'
-                                        alt="check-mark"
-                                    />
-                                   Journey Started
-                                </SelectItem>
-                                <SelectItem value="Change Driver">
-                                    <img
-                                        src={"/media/app/grey-cross.svg"}
-                                        className='h-[18] w-auto inline-block mr-2'
-                                        alt="check-mark"
-                                    />
-                                    Journey Ended
-                                </SelectItem>
-                                <SelectItem value="Cancel Mapped out">
-                                    <img
-                                        src={"/media/app/grey-cross.svg"}
-                                        className='h-[18] w-auto inline-block mr-2'
-                                        alt="check-mark"
-                                    />
-                                    Journey Canceled
-                                </SelectItem>
-                                <SelectItem value="Cancel Mapped out">
-                                    <img
-                                        src={"/media/app/grey-cross.svg"}
-                                        className='h-[18] w-auto inline-block mr-2'
-                                        alt="check-mark"
-                                    />
-                                    Journey Awaiting Resolution
-                                </SelectItem>
-                            </SelectContent>
-                        </Select>
-
-                        <button className="btn btn-sm btn-outline btn-primary mx-2">
-                            {/* <KeenIcon icon="setting-4" /> */}
-                            Submit
-                        </button>
-                        <button className="btn btn-sm btn-outline yellow-btn-tab mr-2">
-                            {/* <KeenIcon icon="setting-4" /> */}
-                            Unassign
-                        </button>
-                        <button className="btn btn-sm btn-outline btn-success border-solid border">
-                            {/* <KeenIcon icon="setting-4" /> */}
-                            Change Driver
-                        </button>
-                    </div> : ""}
                 </div>
             </div>
         );

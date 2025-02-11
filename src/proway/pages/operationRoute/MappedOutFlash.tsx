@@ -47,16 +47,20 @@ const dataItems: INavbarMenuItems = [
 
 const MappedOutFlash = () => {
     const tableData = UserTableData
-    
+
     return (
-        <Operation 
-            pageTitle={"Mapped Out"} 
-            totalCount={tableData?.length || 0} 
-            breadcrumbRoutes={routeConfig} 
-            navRoutes={dataItems}
+        <Operation
+            pageTitle={"Mapped Out"}
+            totalCount={tableData?.length || 0}
+            breadcrumbRoutes={routeConfig}
+            navRoutes={[]}
         >
             <Container>
-                <MappedOutFlashTable UsersData={tableData} gotoDetailRoutePrefix="/operation/mapped-out/flash-route" />
+                <MappedOutFlashTable
+                    navRoutes={dataItems}
+                    UsersData={tableData}
+                    gotoDetailRoutePrefix="/operation/mapped-out/flash-route"
+                />
             </Container>
         </Operation>
     )

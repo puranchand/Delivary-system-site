@@ -17,7 +17,7 @@ const CustomBreadCrumbs = (props: any) => {
           {/* {item.path == pathname ? */}
           <MenuLink
             path={item.path}
-            className={`text-gray-700 ${item.active === true ? 'hover:text-primary' : 'hover:text-primary'}`}
+            className={`BreadCrumbs-text ${item.active === true ? 'hover:text-primary' : 'hover:text-primary'}`}
           >
             {item.title}
           </MenuLink>

@@ -64,7 +64,7 @@ const International = () => {
             pageTitle={"Order Processing"}
             totalCount={tableData?.length}
             breadcrumbRoutes={routeConfig}
-            navRoutes={dataItems}
+            navRoutes={isInBound ? dataItems : []}
         >
             <Container>
                 {isInBound ?
@@ -77,7 +77,11 @@ const International = () => {
                         </div>
                     </Grid>
                     :
-                        <OperationTable gotoDetailRoutePrefix="/operation/order-processing/international" />
+                        <OperationTable 
+                            navRoutes={!isInBound ? dataItems : []}
+                            navClass="left-align-nav"
+                            gotoDetailRoutePrefix="/operation/order-processing/international" 
+                        />
                     }
             </Container>
         </Operation>

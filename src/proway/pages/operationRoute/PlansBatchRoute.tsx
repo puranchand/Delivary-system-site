@@ -62,10 +62,13 @@ const PlansBatchRoute = () => {
             pageTitle={"Plans"}
             totalCount={tableData?.length}
             breadcrumbRoutes={routeConfig}
-            navRoutes={dataItems}
+            navRoutes={[]}
         >
             <Container>
-                <PlanFlashTable gotoDetailRoutePrefix="/operation/plans/batch-route" />
+                <PlanFlashTable 
+                    navRoutes={dataItems}
+                    gotoDetailRoutePrefix="/operation/plans/batch-route" 
+                />
                 {/* <Grid gap='2' lgGap='2' lgCol='2' xlCol='2'>
                     <div className="">
                             <OperationBatchTable dataList={table1List} btnTitle="Add" />

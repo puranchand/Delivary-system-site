@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { toAbsoluteUrl } from '@/utils';
 import { KeenIcon, ScreenLoader } from '@/components';
@@ -28,6 +28,20 @@ const TwoFactorAuth = () => {
     }, 1000)
 
   }
+
+  useEffect(() => {
+    document.querySelectorAll('input').forEach((input) => {
+      input.oninput = function() {
+        let { nextElementSibling }:any = this;
+        while (nextElementSibling && nextElementSibling.tagName !== 'INPUT') {
+          nextElementSibling = nextElementSibling.nextElementSibling;
+        }
+        if (nextElementSibling) {
+          nextElementSibling.focus();
+        }
+      }
+    });
+  }, [])
 
   if (isLoading) {
     return <ScreenLoader />;

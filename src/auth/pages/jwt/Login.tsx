@@ -13,11 +13,12 @@ import axios from 'axios';
 
 
 const loginSchema = Yup.object().shape({
-  email: Yup.string()
-    .email('Wrong email format')
-    .min(3, 'Minimum 3 symbols')
-    .max(50, 'Maximum 50 symbols')
-    .required('Email is required'),
+  email: Yup.string().email('Invalid email').required('Required'),
+  // Yup.string()
+  //   .email('Wrong email format')
+  //   .min(3, 'Minimum 3 symbols')
+  //   .max(50, 'Maximum 50 symbols')
+  //   .required('Email is required'),
   password: Yup.string()
     .min(3, 'Minimum 3 symbols')
     .max(50, 'Maximum 50 symbols')
@@ -69,12 +70,12 @@ const Login = () => {
     }
   };
 
-  const handleVerify = (value:any) => {
+  const handleVerify = (value: any) => {
     console.log(value, "909009")
-    if(value){
+    if (value) {
       setToken(value)
       setIsVerified(true); // Captcha solved successfully
-    }else{
+    } else {
       setIsVerified(false); // Captcha failed or reset
     }
   }
@@ -121,7 +122,6 @@ const Login = () => {
         <form
           className="card-body flex flex-col gap-5 p-10 justify-center"
           onSubmit={formik.handleSubmit}
-          noValidate
         >
           <div className="text-center mb-2.5">
             <h3 className="text-lg font-normal text-gray-900 leading-none mb-2.5">Sign in</h3>
@@ -238,15 +238,18 @@ const Login = () => {
             <span className="checkbox-label">Remember me</span>
           </label>
 
-          <GoogleReCaptchaCheckbox
-            onChange={(token: any) => handleVerify(token)}
-          />
+          <div className="captcha" style={{ transform: "scale(0.95)", transformOrigin: "0 0" }}>
+            <GoogleReCaptchaCheckbox
+              onChange={(token: any) => handleVerify(token)}
+            />
+          </div>
+
           <button
             type="submit"
             className="btn btn-primary flex justify-center"
             // disabled={true}
             disabled={!isVerified || loading || formik.isSubmitting}
-            // onClick={handleSubmit}
+          // onClick={handleSubmit}
           >
             {loading ? 'Please wait...' : 'Sign In'}
           </button>

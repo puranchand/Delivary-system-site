@@ -59,10 +59,13 @@ const BatchRoute = () => {
             pageTitle={"Order Processing"}
             totalCount={tableData?.length}
             breadcrumbRoutes={routeConfig}
-            navRoutes={dataItems}
+            navRoutes={[]}
         >
             <Container>
-                <OperationTable gotoDetailRoutePrefix="/operation/order-processing/batch-route" />
+                <OperationTable 
+                navRoutes={dataItems}
+                navClass="left-align-nav"
+                gotoDetailRoutePrefix="/operation/order-processing/batch-route" />
             </Container>
         </Operation>
     )

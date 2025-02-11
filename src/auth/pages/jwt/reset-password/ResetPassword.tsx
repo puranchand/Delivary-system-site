@@ -15,11 +15,7 @@ const initialValues = {
 };
 
 const forgotPasswordSchema = Yup.object().shape({
-  email: Yup.string()
-    .email('Wrong email format')
-    .min(3, 'Minimum 3 symbols')
-    .max(50, 'Maximum 50 symbols')
-    .required('Email is required')
+  email: Yup.string().email('Invalid email').required('Required'),
 });
 
 const ResetPassword = () => {

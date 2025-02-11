@@ -70,6 +70,7 @@
     "react-inlinesvg": "^4.1.4",
     "react-intl": "^6.8.7",
     "react-leaflet": "^4.2.1",
+    "react-qr-code": "^2.0.15",
     "react-query": "^3.39.3",
     "react-redux": "^9.2.0",
     "react-router": "^6.28.0",

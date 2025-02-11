@@ -57,10 +57,14 @@ const MappedOutBatch = () => {
             pageTitle={"Mapped Out"}
             totalCount={tableData?.length}
             breadcrumbRoutes={routeConfig}
-            navRoutes={dataItems}
+            navRoutes={[]}
         >
             <Container>
-                <MappedOutFlashTable UsersData={tableData} gotoDetailRoutePrefix="/operation/mapped-out/batch-route" />
+                <MappedOutFlashTable 
+                    navRoutes={dataItems}
+                    UsersData={tableData} 
+                    gotoDetailRoutePrefix="/operation/mapped-out/batch-route" 
+                />
             </Container>
         </Operation>
     )

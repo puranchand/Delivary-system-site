@@ -171,7 +171,7 @@ const AppRoutes = (): ReactElement => {
           <Route path="/operation/plotting/domestic" element={<PlottingDomestic />} />
           <Route path="/operation/plotting/international" element={<PlottingInternational />} />
 
-          <Route path="/operation/plans" element={<OperationPlans />} />
+          {/* <Route path="/operation/plans" element={<OperationPlans />} /> */}
           <Route path="/operation/plans/flash-route" element={<PlansFlashRoute />} />
           <Route path="/operation/plans/flash-route/order-details/:id/plans-summary" element={<PlanSummary />} />
           <Route path="/operation/plans/flash-route/order-details/:id/plans-map" element={<PlanMap />} />

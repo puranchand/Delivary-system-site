@@ -4,6 +4,7 @@ import { OperationTable } from "@/pages/network/user-table/team-crew/blocks/user
 import { Container } from "@/components/container";
 import { BreadcrumbTypes } from "@/components";
 import ReactHelmet from "@/proway/components/ReactHelmet";
+import UsersData from '@/proway/data/UserTableData.json';
 
 
 interface INavbarMenuItem {
@@ -53,12 +54,15 @@ const FlashRoute = () => {
         {/* <ReactHelmet title={"flash-route"} /> */}
         <Operation 
             pageTitle={"Order Processing"} 
-            totalCount={25} 
+            totalCount={UsersData?.length} 
             breadcrumbRoutes={routeConfig} 
-            navRoutes={dataItems}
         >
             <Container>
-                <OperationTable gotoDetailRoutePrefix="/operation/order-processing/flash-route" />
+                <OperationTable
+                    navRoutes={dataItems}
+                    navClass="left-align-nav"
+                    gotoDetailRoutePrefix="/operation/order-processing/flash-route" 
+                />
             </Container>
         </Operation>
         </>
