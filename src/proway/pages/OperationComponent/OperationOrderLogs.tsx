@@ -1,16 +1,9 @@
-// import React from "react";
-// import { Container } from "@/components/container";
 import { BreadcrumbTypes, Drawer } from "@/components";
 import { Textarea } from "@/components/ui/textarea";
-import { About } from "@/pages/public-profile/profiles/default";
-import FromToGMap from "@/proway/components/FromToGMap";
-import { Grid } from "@/proway/components/Grid";
 import { IAboutTable, OrderCardTypes, OrderDetailCard } from "@/proway/components/OrderDetailCard";
 import OrderDetailWrapper from "@/proway/components/OrderDetailWrapper";
-import SmallCard from "@/proway/components/SmallCard";
-import { toAbsoluteUrl } from "@/utils";
 import { useState } from "react";
-import { useLocation, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { toast } from "sonner";
 
 

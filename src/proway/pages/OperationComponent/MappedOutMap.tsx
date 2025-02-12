@@ -12,6 +12,7 @@ import { useState } from "react";
 import { useParams } from "react-router-dom";
 import UserData from "@/proway/data/UserMappedOutMapData.json"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { toast } from "sonner";
 
 
 interface INavbarMenuItem {
@@ -41,6 +42,19 @@ const MappedOutMap = (props: any) => {
     const toggleDrawer = (value: boolean, title: string = "") => {
         setOpen(value)
         setDrawerTitle(title)
+    }
+
+    const handleSumit = (value: boolean, title: string = "") => {
+        setOpen(value)
+        toast(``, {
+            description: "Order " + title,
+            action: {
+                label: 'close',
+                onClick: () => console.log('close')
+            },
+            position: 'top-center',
+            duration: 1000
+        });
     }
 
     const routeConfig: BreadcrumbTypes = [
@@ -204,7 +218,7 @@ const MappedOutMap = (props: any) => {
                     </div>
                     <div className="flex justify-between gap-2 px-0 border-b-0 mt-2 px-2 w-full bottom-5 absolute">
                         <button className="btn btn-sm btn-outline btn-secondary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(false)}>Cancel</button>
-                        <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(false)}>{drawerTitle}</button>
+                        <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => handleSumit(false, drawerTitle)}>{drawerTitle}</button>
                     </div>
                 </div>
             </Drawer>

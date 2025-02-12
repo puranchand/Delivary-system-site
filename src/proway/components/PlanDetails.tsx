@@ -31,6 +31,7 @@ import FormHelperText from '@mui/material/FormHelperText';
 import FormControl from '@mui/material/FormControl';
 import Select, { SelectChangeEvent } from '@mui/material/Select';
 import TextField from '@mui/material/TextField';
+import { toast } from "sonner";
 
 const OrderProductType: OrderCardTypes = [
     { label: 'Total Weight:', value: '50 kg' },
@@ -64,6 +65,19 @@ const PlanDetails = (props: any) => {
     const toggleDrawer = (value: boolean, title: string = "") => {
         setOpen(value)
         setDrawerTitle(title)
+    }
+
+    const handleSubmit = (value:boolean, title:string) => {
+        setOpen(value)
+        toast(``, {
+            description: "Order " + title,
+            action: {
+                label: 'close',
+                onClick: () => console.log('close')
+            },
+            position: 'top-center',
+            duration: 2000
+        });
     }
 
     // Central location (Iraq) prop varibale mapCenter
@@ -183,7 +197,7 @@ const PlanDetails = (props: any) => {
                         {renderContent()}
                         <div className="flex justify-end gap-2 px-0 border-b-0 mt-2 mx-2 bottom-0 relative w-full bg-white min-h-[60px]">
                             <button className="btn btn-sm btn-outline btn-secondary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => handleCancel(false)}>Cancel</button>
-                            <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => handleCancel(false)}>{"Create Plan"}</button>
+                            <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => props.handleSubmit()}>{"Create Plan"}</button>
                         </div>
                     </div>
                 </>
@@ -215,7 +229,7 @@ const PlanDetails = (props: any) => {
                     </div>
                     <div className="flex justify-between gap-2 px-0 border-b-0 mt-2 px-2 bottom-5 absolute w-full">
                         <button className="btn btn-sm btn-outline btn-secondary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(false)}>Cancel</button>
-                        <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(false)}>{"Submit"}</button>
+                        <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => handleSubmit(false, drawerTitle)}>{"Submit"}</button>
                     </div>
                 </div>
             </Drawer>

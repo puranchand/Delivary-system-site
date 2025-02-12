@@ -31,7 +31,7 @@ interface AuthContextProps {
   loginWithFacebook?: () => Promise<void>;
   loginWithGithub?: () => Promise<void>;
   register: (email: string, password: string, password_confirmation: string) => Promise<void>;
-  requestPasswordResetLink: (email: string) => Promise<void>;
+  requestPasswordResetLink: (email: string) => any;
   changePassword: (
     email: string,
     token: string,

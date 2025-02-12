@@ -1,9 +1,9 @@
-export const ButtonByType: any = (btnName: string, onClick: any) => {
+export const ButtonByType: any = (btnName: string, onClick: any, variant: string) => {
     if (btnName.toLowerCase() === "in-transit" || btnName.toLowerCase() === "on hold" || btnName.toLowerCase() === "out for delivery") {
         return (
             <button
                 onClick={onClick}
-                className="btn btn-xs text-sm yellow-btn-tab btn-outline rounded-2xl min-w-[90px] justify-center whitespace-nowrap"
+                className={`btn btn-xs text-sm ${variant ? variant : "yellow-btn-tab"} btn-outline rounded-2xl min-w-[90px] justify-center whitespace-nowrap`}
             >
                 {btnName}
             </button>
@@ -13,7 +13,7 @@ export const ButtonByType: any = (btnName: string, onClick: any) => {
         return (
             <button
                 onClick={onClick}
-                className="btn btn-xs text-sm btn-success btn-outline rounded-2xl min-w-[90px] justify-center whitespace-nowrap"
+                className={`btn btn-xs text-sm ${variant ? variant : "btn-success"} btn-outline rounded-2xl min-w-[90px] justify-center whitespace-nowrap`}
             >
                 {btnName}
             </button>
@@ -23,7 +23,7 @@ export const ButtonByType: any = (btnName: string, onClick: any) => {
         return (
             <button
                 onClick={onClick}
-                className="btn btn-xs text-sm btn-danger btn-outline rounded-2xl min-w-[90px] justify-center whitespace-nowrap"
+                className={`btn btn-xs text-sm  ${variant ? variant : "btn-danger"}  btn-outline rounded-2xl min-w-[90px] justify-center whitespace-nowrap`}
             >
                 {btnName}
             </button>
@@ -34,7 +34,7 @@ export const ButtonByType: any = (btnName: string, onClick: any) => {
         return (
             <button
                 onClick={onClick}
-                className="btn btn-xs text-sm btn-outline btn-success-dark rounded-2xl min-w-[90px] justify-center whitespace-nowrap"
+                className={`btn btn-xs text-sm btn-outline  ${variant ? variant : "btn-success-dark"} rounded-2xl min-w-[90px] justify-center whitespace-nowrap`}
             >
                 {btnName}
             </button>
@@ -45,7 +45,7 @@ export const ButtonByType: any = (btnName: string, onClick: any) => {
         return (
             <button
                 onClick={onClick}
-                className="btn btn-xs text-sm btn-outline btn-refund-dark rounded-2xl min-w-[90px] justify-center whitespace-nowrap"
+                className={`btn btn-xs text-sm btn-outline  ${variant ? variant : "btn-refund-dark"}  rounded-2xl min-w-[90px] justify-center whitespace-nowrap`}
             >
                 {btnName}
             </button>
@@ -56,7 +56,7 @@ export const ButtonByType: any = (btnName: string, onClick: any) => {
         return (
             <button
                 onClick={onClick}
-                className="btn btn-xs text-sm btn-warning btn-outline rounded-2xl min-w-[90px] justify-center whitespace-nowrap"
+                className={`btn btn-xs text-sm  ${variant ? variant : "btn-warning"}  btn-outline rounded-2xl min-w-[90px] justify-center whitespace-nowrap`}
             >
                 {btnName}
             </button>
@@ -65,7 +65,7 @@ export const ButtonByType: any = (btnName: string, onClick: any) => {
         return (
             <button
                 onClick={onClick}
-                className="btn btn-xs text-sm btn-primary btn-outline rounded-2xl min-w-[80px] justify-center whitespace-nowrap"
+                className={`btn btn-xs text-sm  ${variant ? variant : "btn-primary"} btn-outline rounded-2xl min-w-[80px] justify-center whitespace-nowrap`}
             >
                 {btnName}
             </button>

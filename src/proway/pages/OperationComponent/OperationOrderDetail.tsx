@@ -21,6 +21,7 @@ import { RootState } from "@/redux/store";
 import { handleOrderUserList } from "@/redux/usersSlice";
 import { ButtonByType } from "@/proway/tables/tableBtn";
 import { toast } from "sonner";
+import { ButtonVarient } from "@/components/ui/theme-button";
 
 interface AddressType {
     fromAddress: string;
@@ -42,14 +43,13 @@ interface INavbarMenuItems extends Array<INavbarMenuItem> { }
 
 const OperationOrderDetail = (props: any) => {
     const { parentPath = "/flash-route" } = props;
-
+    const dispatch = useDispatch();
+    const { id } = useParams();
     const [isOpen, setIsOpen] = useState(false)
     const [open, setOpen] = useState(false)
     const [userDetails, setUserDetails] = useState({});
-    const { id } = useParams();
-    
     const UserdataList:any = getLocalStorage("orderUserList");
-    const dispatch = useDispatch();
+   
     const { orderUserList } = useSelector((state: RootState) => state.users)
     const userData = orderUserList.length ? orderUserList : UserdataList;
    
@@ -91,8 +91,6 @@ const OperationOrderDetail = (props: any) => {
             duration: 2000
         });
     }
-    
-
 
     const routeConfig: BreadcrumbTypes = [
         {
@@ -128,33 +126,51 @@ const OperationOrderDetail = (props: any) => {
         },
     ];
 
+    const {
+        orderId = '545-866-888',
+        collectionRequired = 'Yes',
+        operationID = "27-1973-05",
+        collectionID = '01-256-96',
+        noOfItems = "5",
+        EstimatedDistance = "8km",
+        ETA = "00:30",
+        orderDate = '24-10-2024 14:15:00',
+        courierZone = "In-City",
+        startPoint = "",
+        endPoint = "",
+        weight = '750g',
+        dimensions = '10 x 13 x 12',
+        status = "Placed",
+    }:any = userDetails
+
     const OrderProductType: OrderCardTypes = [
-        { label: 'Operation ID', value: '27-1973-05' },
-        { label: 'Order ID', value: (userDetails && userDetails?.orderId) || '545-866-888' },
-        { label: 'Collection Required', value: 'Yes' },
-        { label: 'Order Status', value: <span>{ButtonByType("Placed")}</span> },
-        { label: 'Courier Zone', value:  (userDetails && userDetails?.courierZone) || 'In-City' },
-        { label: 'Date', value:  (userDetails && userDetails?.orderDate) || '24-10-2024 14:15:00' },
+        { label: 'Operation ID', value: operationID },
+        { label: 'Order ID', value: orderId},
+        { label: 'Collection Required', value: collectionRequired  },
+        { label: 'Collection ID', value: collectionID },
+        { label: 'Order Status', value: <span>{ButtonByType(status, "", ButtonVarient.secondary)}</span> },
+        { label: 'Courier Zone', value:  courierZone },
+        { label: 'Date', value:  orderDate },
         { label: 'Signature Required:', value: 'Yes' },
         { label: '2FA', value: 'No' },
     ];
 
     const OrderDrawerProductType: any = [
-        { label: 'Operation ID', value: '27-1973-05' },
-        { label: 'Order ID', value: (userDetails && userDetails?.orderId) || '545-866-888' },
+        { label: 'Operation ID', value: operationID },
+        { label: 'Order ID', value: orderId},
         { label: 'Collection Required', value: 'Yes' },
-        { label: 'Collection ID', value: userDetails.collectionID || '01-256-96' },
-        { label: 'Courier Zone', value:  (userDetails && userDetails?.courierZone) || 'In-City' },
-        { label: 'Date', value:  (userDetails && userDetails?.orderDate) || '24-10-2024 14:15:00' },
+        { label: 'Collection ID', value: collectionID },
+        { label: 'Courier Zone', value:  courierZone },
+        { label: 'Date', value:  orderDate },
         { label: 'Signature Required:', value: 'Yes' },
         { label: '2FA', value: 'No' },
     ];
 
     const orderInfo: any = [
-        { label: 'Order ID', value: (userDetails && userDetails?.orderId) || '545-866-888' },
-        { label: 'Order Status', value: (userDetails && userDetails?.status) || 'Placed' },
-        { label: 'Courier Zone', value: (userDetails && userDetails?.courierZone) || 'In-City' },
-        { label: 'Date', value: (userDetails && userDetails?.orderDate) || '24-10-2024 14:15:00' },
+        { label: 'Order ID', value: orderId },
+        { label: 'Order Status', value: status },
+        { label: 'Courier Zone', value: courierZone },
+        { label: 'Date', value: orderDate },
         { label: 'Signature Required:', value: 'Yes' },
         { label: '2FA', value: 'No' },
     ];
@@ -169,8 +185,8 @@ const OperationOrderDetail = (props: any) => {
 
     const itemInfo: any = [
         { label: 'Title', value: 'Large letter' },
-        { label: 'Dimensions', value: userDetails?.dimensions || '10 x 13 x 12' },
-        { label: 'Weight', value: userDetails?.weight || '750g' },
+        { label: 'Dimensions', value: dimensions },
+        { label: 'Weight', value: weight },
         { label: 'Price​', value: '1.55$' },
     ]
 
@@ -286,9 +302,6 @@ const OperationOrderDetail = (props: any) => {
             </div>
         )
     }
-
-    // const desktopMode = useResponsive('up', 'sm');
-    // const mobileMode = useResponsive('down', 'sm');
 
     return (
         <OrderDetailWrapper

@@ -1,15 +1,13 @@
 import { BreadcrumbTypes, Drawer } from "@/components";
 import { Textarea } from "@/components/ui/textarea";
-import FromToGMap from "@/proway/components/FromToGMap";
-// import { ProfileActivityContent } from "@/pages/public-profile/activity";
 import { Grid } from "@/proway/components/Grid";
 import { OrderCardTypes, OrderDetailCard } from "@/proway/components/OrderDetailCard";
 import OrderDetailWrapper from "@/proway/components/OrderDetailWrapper";
-import SmallCard from "@/proway/components/SmallCard";
 import { toAbsoluteUrl, isEven } from "@/utils";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { toast } from "sonner";
 
 
 
@@ -40,6 +38,19 @@ const MappedOutBatchSummary = (props: any) => {
     const toggleDrawer = (value: boolean, title: string = "") => {
         setOpen(value)
         setDrawerTitle(title)
+    }
+
+    const handleSubmit = (title:string) => {
+        setOpen(false)
+        toast(``, {
+            description: "Order " + title,
+            action: {
+                label: 'close',
+                onClick: () => console.log('close')
+            },
+            position: 'top-center',
+            duration: 2000
+        });
     }
 
     const routeConfig: BreadcrumbTypes = [
@@ -255,8 +266,8 @@ const MappedOutBatchSummary = (props: any) => {
             rightSideTab={renderRightSideButton}
         >
             {renderContent()}
-            <Drawer anchor={"right"} className="opration-details-drawer" placeholder="Type here" open={open} onClose={() => toggleDrawer(false)}>
-                <div className="">
+            <Drawer anchor={"right"} className="opration-details-drawer" open={open} onClose={() => toggleDrawer(false)}>
+                <div>
                     <div className="flex-wrap gap-2 px-0 border-b-0">
                         <h3 className="card-title font-medium text-2xl my-2 mx-4">
                             {drawerTitle}
@@ -271,12 +282,12 @@ const MappedOutBatchSummary = (props: any) => {
                             {"Notes"}
                         </div>
                         <div className="px-2">
-                            <Textarea className="bg-neutral-100" />
+                            <Textarea className="bg-neutral-100" placeholder="Type here" />
                         </div>
                     </div>
                     <div className="flex justify-between gap-2 px-0 border-b-0 mt-2 px-2 w-full bottom-5 absolute">
                         <button className="btn btn-sm btn-outline btn-secondary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(false)}>Cancel</button>
-                        <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(false)}>{drawerTitle}</button>
+                        <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => handleSubmit(drawerTitle)}>{drawerTitle}</button>
                     </div>
                 </div>
             </Drawer>

@@ -11,6 +11,7 @@ import { OrderCardTypes, OrderDetailCard } from "../components/OrderDetailCard";
 import { Textarea } from "@/components/ui/textarea";
 import PlanDetails from "../components/PlanDetails";
 import { toAbsoluteUrl } from "@/utils";
+import { toast } from "sonner";
 
 
 interface INavbarMenuItem {
@@ -85,6 +86,19 @@ const OperationPlotting = () => {
         setOpenPlanDrawer(isOpen)
     }
 
+    const handleSubmit = (value:boolean, title:string) => {
+        setOpenPlanDrawer(value)
+        toast(``, {
+            description: "Order " + title,
+            action: {
+                label: 'close',
+                onClick: () => console.log('close')
+            },
+            position: 'top-center',
+            duration: 2000
+        });
+    }
+
     return (
         <Operation
             pageTitle={"Plotting"}
@@ -129,7 +143,7 @@ const OperationPlotting = () => {
                 </Grid>
             </Container>
             <Drawer anchor={"right"} className="plan-details-drawer" open={openPlanDrawer} onClose={() => handPlanData(false)}>
-                <PlanDetails handleCancel={handPlanData}/>
+                <PlanDetails handleCancel={handPlanData} handleSubmit={() => handleSubmit(false, "Plan Created")}/>
             </Drawer>
             </>
         </Operation>

@@ -12,6 +12,7 @@ import { usePathname } from "@/providers";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { toggleBound } from "@/redux/operationSlice";
+import { removeLocalStorageItem } from "@/lib/utils";
 
 interface INavbarMenuItem {
     title: string;
@@ -55,6 +56,7 @@ const CustomerHeader = () => {
     const handleLinkClick = (link: string): any => {
         setActivePath(link)
         history(link)
+        removeLocalStorageItem("orderUserList")
     }
 
     const handleBoundClick = (val: boolean) => {

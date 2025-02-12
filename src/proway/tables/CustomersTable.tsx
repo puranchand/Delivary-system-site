@@ -1,5 +1,5 @@
 /* eslint-disable prettier/prettier */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toAbsoluteUrl } from '@/utils';
 import {
@@ -26,6 +26,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { ButtonByType } from './tableBtn';
 import { Navbar } from '../components/OperationNav';
 import { Separator } from '@/components/ui/separator';
+import { RootState } from '@/redux/store';
+import { useDispatch, useSelector } from 'react-redux';
+import { getLocalStorage, listWithUniqueId, removeLocalStorageItem, setLocalStorage } from '@/lib/utils';
+import { handleOrderUserList } from '@/redux/usersSlice';
 
 const defaultTableData = CustomersData.customerList
 
@@ -260,9 +264,29 @@ const CustomersTable = (props: any) => {
         []
     );
 
-    const data: ITableData[] = useMemo(() => props?.dataList?.length ? props.dataList : defaultTableData, []);
-    // console.log(data, "data--->")
-    const [tableList, setTableList] = useState(data);
+    const PropsDataList:any = props?.dataList?.length ? props.dataList : [];
+
+    const data: ITableData[] = useMemo(() => PropsDataList?.length ? listWithUniqueId(PropsDataList) :  defaultTableData, []);
+
+    const dispatch = useDispatch();
+    const { orderUserList } = useSelector((state: RootState) => state.users)
+    const getUserList:any = getLocalStorage("orderUserList");
+
+    const getUserData = () => {
+       
+        if (!getUserList?.length) {
+            dispatch(handleOrderUserList(data))
+            setLocalStorage("orderUserList", data)
+        } else {
+            dispatch(handleOrderUserList(getUserList))
+        }
+    }
+
+    useEffect(() => {
+        removeLocalStorageItem("orderUserList")
+        getUserData()
+    }, [])
+    
     const [searchInput, setSearchInput] = useState('');
     const [selectedData, setSelectedData] = useState([]);
 
@@ -290,9 +314,8 @@ const CustomersTable = (props: any) => {
             val?.collectionID?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
             val?.orderId?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase())
         ));
-        setTableList(updatedlist)
+        dispatch(handleOrderUserList(updatedlist))
     }
-
 
     const Toolbar = () => {
 
@@ -360,16 +383,18 @@ const CustomersTable = (props: any) => {
 
     return (
         <div className='oparation-table mb-2'>
-            <DataGrid
-                columns={columns}
-                data={tableList}
-                rowSelection={true}
-                onRowSelectionChange={handleRowSelection}
-                pagination={{ size: 10 }}
-                sorting={[{ id: 'users', desc: false }]}
-                toolbar={Toolbar()}
-                layout={{ card: true, cellSpacing: 'xs' }}
-            />
+            {orderUserList?.length ?
+                <DataGrid
+                    columns={columns}
+                    data={orderUserList}
+                    rowSelection={true}
+                    onRowSelectionChange={handleRowSelection}
+                    pagination={{ size: 10 }}
+                    sorting={[{ id: 'users', desc: false }]}
+                    toolbar={Toolbar()}
+                    layout={{ card: true, cellSpacing: 'xs' }}
+                />
+            : ""}
         </div>
     );
 };

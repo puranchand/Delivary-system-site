@@ -101,7 +101,7 @@ const DriverBatchRoute = () => {
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
                     return (
                         <div className="flex items-center gap-0">
-                            <Link to={`/drivers/${row.original.id}/customer-details`} className="h-[23px] w-[79px] rounded btn btn-sm btn-outline btn-primary  no-hover" >
+                            <Link to={`/drivers/${row.original.id}/batch-route`} className="h-[23px] w-[79px] rounded btn btn-sm btn-outline btn-primary  no-hover" >
                                 <img src={"/media/app/opration-icon/blue-eye.svg"} className="h-[14px] w-auto inline-block mr-1" alt='view-details' />
                                 View
                             </Link>

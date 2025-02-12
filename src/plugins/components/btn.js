@@ -375,7 +375,7 @@ export default plugin(({addComponents, theme}) => {
         '.btn-secondary': {
           'color': 'var(--tw-gray-700)',
           'border-color':  'var(--tw-gray-200)',
-          'background-color': 'var(--tw-secondary)',      
+          'background-color': '#ececec',      
           'i': {
             'color': 'var(--tw-gray-500)',
           },

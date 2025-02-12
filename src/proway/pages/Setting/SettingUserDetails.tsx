@@ -98,10 +98,8 @@ const CityList: string[] = ["Baghdad", "Hillah", "Karbala", "Mosul"]
 
 const SettingUserDetails = () => {
     const { settingUserList } = useSelector((state: RootState) => state.users)
-    console.log(settingUserList, "settingUserList")
     const UserList: any = settingUserList?.length ? settingUserList : getLocalStorage("SettingUserList");
     const { id } = useParams()
-    console.log(id, "id==>")
     const dispatch = useDispatch()
     const navigate = useNavigate();
     const selectedUser: any = (UserList?.length && id) && UserList.find((val: any) => {

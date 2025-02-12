@@ -261,7 +261,7 @@ const AppRoutes = (): ReactElement => {
           <Route path="/vehicles" element={<Vehicles />} />
           <Route path="/customers" element={<Customers />} />
           <Route path="/customers/customer-list" element={<CustomerList />} />
-          <Route path="/customers/:id/customer-details" element={<CustomerViewDetails />} />
+          <Route path="/customers/customer-list/:id/customer-details" element={<CustomerViewDetails />} />
           <Route path="/customers/otp-list" element={<CustomerOtpList />} />
           {/* <Route path="/shipment" element={<Dashboard />} /> */}
           <Route path="/settings/users" element={<SettingUser />} />

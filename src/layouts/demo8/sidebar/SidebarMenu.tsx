@@ -16,6 +16,7 @@ import {
 // import { useMenus } from '@/providers';
 // import { useResponsive } from '@/hooks';
 import { useLanguage } from '@/i18n';
+import { removeLocalStorageItem } from '@/lib/utils';
 import { usePathname } from '@/providers';
 import { toAbsoluteUrl } from '@/utils';
 
@@ -82,6 +83,10 @@ const SidebarMenu = () => {
       return buildMenuItemRoot(item, index);
     });
   };
+
+  const handleClickPath = () => {
+    removeLocalStorageItem("orderUserList")
+  }
 
   const buildMenuItemRoot = (item: IMenuItemConfig, index: number, level: number = 0) => {
     if (item.children) {
@@ -158,6 +163,7 @@ const SidebarMenu = () => {
         <MenuItem key={index} className={(pathname  !== "/" ) && (item.path.includes(pathname) || item.path.includes(pathname.split("/")[1])) ? ` active show here` : ''}>
           <MenuLink
             path={item.path}
+            onClick={() => handleClickPath()}
             className="
               rounded-[9px] 
               border 

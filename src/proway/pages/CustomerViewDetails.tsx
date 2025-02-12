@@ -1,13 +1,57 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Container } from "@/components/container";
 import { BreadcrumbTypes } from "@/components";
 import Customers from "./Customers";
 import { useParams } from "react-router";
 import { toAbsoluteUrl } from "@/utils";
 import { Grid } from "../components/Grid";
+import { ProfileUploader } from "@/partials/crud/ProfileUploader";
+import { getLocalStorage } from "@/lib/utils";
+import { useDispatch, useSelector } from "react-redux";
+import { RootState } from "@/redux/store";
+import { handleOrderUserList } from "@/redux/usersSlice";
 
 const CustomerViewDetails = () => {
     const { id } = useParams();
+    const dispatch = useDispatch();
+    const [userDetails, setUserDetails] = useState<any>({
+        firstName: "Max",
+        lastName: "Smith",
+        email: "max@gmail.com",
+        phoneNumber: "9988776655",
+        password: "",
+        address: "",
+        role: "",
+        governorate: "",
+        city: "",
+        country: "",
+        status: "",
+        TwoFA: false,
+    });
+
+    const UserdataList: any = getLocalStorage("orderUserList");
+
+    const { orderUserList } = useSelector((state: RootState) => state.users)
+    const userData = orderUserList.length ? orderUserList : UserdataList;
+
+    console.log(userData, "userData==>")
+    const getUserData = () => {
+        if (!orderUserList?.length) {
+            dispatch(handleOrderUserList(UserdataList))
+        }
+    }
+
+    const getUserDetails = () => {
+        if (userData?.length && id) {
+            const details: any = userData.find((item: any) => item.id === id)
+            setUserDetails(details)
+        }
+    }
+
+    useEffect(() => {
+        getUserData();
+        getUserDetails();
+    }, [])
 
     const routeConfig: BreadcrumbTypes = [
         {
@@ -17,7 +61,7 @@ const CustomerViewDetails = () => {
         },
         {
             title: 'View Customer',
-            path: `/customers/${id}/customer-details`,
+            path: `/customers/customer-list/${id}/customer-details`,
             active: true
         },
     ]
@@ -35,14 +79,7 @@ const CustomerViewDetails = () => {
                         <div className="inline-block max-w-[160px] w-full max-h-[146px] mt-4 mr-3">
                             <div className="text-lg">Avatar</div>
                             <div className="w-[95px] h-[95px] relative">
-                                <span className="white-round-div relative cursor-pointer" style={{top: "-6px", right: "-6px"}}>
-                                    <img src={toAbsoluteUrl('/media/app/pencil-grey-icon.svg')} className={`h-[9px] w-auto inline-block`} alt="avatar-icon" />
-                                </span>
-
-                                <img src={toAbsoluteUrl('/media/avatars/300-2.png')} className={`h-[95px] w-auto inline-block`} alt="avatar-icon" />
-                                <span className="white-round-div relative cursor-pointer"  style={{bottom: "-6px", right: "-6px"}}>
-                                    <img src={toAbsoluteUrl('/media/app/closed-icon.svg')} className={`h-[9px] w-auto inline-block`} alt="avatar-icon" />
-                                </span>
+                                <ProfileUploader />
                             </div>
                             <div className="text-xss text-gray-700">Allowed file types: png, jpg, jpeg.</div>
                         </div>
@@ -53,25 +90,25 @@ const CustomerViewDetails = () => {
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">First Name</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-neutral-100 btn text-sm text-black" disabled type="text" value={"Max"} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" disabled type="text" value={userDetails?.firstName} />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Last Name</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-neutral-100 btn text-sm text-black" disabled type="text" value={"Smith"} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" disabled type="text" value={userDetails.lastName} />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Email</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-neutral-100 btn text-sm text-black" disabled type="text" value={"max@gmail.com"} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" disabled type="text" value={userDetails.email} />
                                         </div>
                                     </div>
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Phone number</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-neutral-100 btn text-sm text-black" disabled type="text" value={"9988776655"} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" disabled type="text" value={userDetails.phoneNumber} />
                                         </div>
                                     </div>
                                     <div className="field-div">
@@ -108,7 +145,7 @@ const CustomerViewDetails = () => {
                                     <div className="field-div">
                                         <div className="field-label text-sm px-2">Status</div>
                                         <div className="field-value w-full">
-                                            <input className="w-full bg-neutral-100 btn text-sm text-black" disabled type="text" value={"Active"} />
+                                            <input className="w-full bg-neutral-100 btn text-sm text-black" disabled type="text" value={userDetails.status} />
                                         </div>
                                     </div>
                                 </Grid>

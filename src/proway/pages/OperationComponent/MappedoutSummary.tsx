@@ -14,6 +14,9 @@ import { getLocalStorage } from "@/lib/utils";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { handleOrderUserList } from "@/redux/usersSlice";
+import { ButtonByType } from "@/proway/tables/tableBtn";
+import { ButtonVarient } from "@/components/ui/theme-button";
+import { toast } from "sonner";
 
 
 
@@ -67,11 +70,22 @@ const MappedoutSummary = (props: any) => {
         getUserDetails();
     }, [])
 
-    console.log(userDetails, "userDetails")
-
     const toggleDrawer = (value: boolean, title: string = "") => {
         setOpen(value)
         setDrawerTitle(title)
+    }
+
+    const handleSumit = (value: boolean, title: string = "") => {
+        setOpen(value)
+        toast(``, {
+            description: "Order " + title,
+            action: {
+                label: 'close',
+                onClick: () => console.log('close')
+            },
+            position: 'top-center',
+            duration: 1000
+        });
     }
 
     const routeConfig: BreadcrumbTypes = [
@@ -134,23 +148,44 @@ const MappedoutSummary = (props: any) => {
         }
     ]
 
+    const {
+        mappedOutId = '545-866-888',
+        planId = '545-866-888',
+        orderId = '545-866-888',
+        collectionRequired = 'Yes',
+        operationID = "27-1973-05",
+        collectionID = '01-256-96',
+        noOfItems = "5",
+        EstimatedDistance = "8km",
+        ETA = "00:30",
+        orderDate = '24-10-2024 14:15:00',
+        courierZone = "In-City",
+        startPoint = "Kurdistan Region, Iraq",
+        endPoint = "Unnamed Road, Turaq, Iraq",
+        weight = '750g',
+        dimensions = '10 x 13 x 12',
+        driver = 'Karwan Khalid',
+        typeOfVehicle = 'Car',
+        status = "Mapped Out",
+    }:any = userDetails;
+
     const orderInfo: OrderCardTypes = [
-        { label: 'Mapped Out ID', value: (userDetails?.mappedOutId || '545-866-888') },
-        { label: 'Plan ID', value: (userDetails?.planId || '545-866-888') },
-        { label: 'Operation ID', value: (userDetails?.operationID || '545-866-888') },
-        { label: 'No. of Stops', value: (userDetails?.noOfItems || '4') },
-        { label: 'Total Distance', value: (userDetails?.EstimatedDistance || '8km') },
-        { label: 'ETA(HH:MM)', value: (userDetails?.ETA || '00:30') },
-        { label: 'ETA(HH:MM)', value: '14kg' },
-        { label: 'Total Weight', value: 'In-City' },
-        { label: 'Start Point', value: '24-10-2024 14:15:00' },
-        { label: 'Signature Required:', value: 'Yes' },
-        { label: 'End Point', value: 'No' },
+        { label: 'Mapped Out ID', value: mappedOutId },
+        { label: 'Plan ID', value: planId },
+        { label: 'Operation ID', value: operationID },
+        { label: 'No. of Stops', value: noOfItems},
+        { label: 'Total Distance', value: EstimatedDistance },
+        { label: 'ETA(HH:MM)', value: ETA },
+        { label: 'Total Weight', value: weight },
+        { label: 'Start Point', value: startPoint },
+        { label: 'End Point', value: endPoint },
+        { label: 'Earnings', value: '15$' },
+        { label: 'Plan Status', value: <span>{ButtonByType(status, "", ButtonVarient.success)}</span> },
     ];
 
     const senderInfo: OrderCardTypes = [
-        { label: 'Name', value: (userDetails?.driver || 'Karwan Khalid') },
-        { label: 'Type Of Vehicle', value: (userDetails?.typeOfVehicle || 'Car') },
+        { label: 'Name', value: driver },
+        { label: 'Type Of Vehicle', value: typeOfVehicle },
         { label: 'Vehicle Number', value: '14 G 34567' },
         { label: 'Phone Number​', value: '+964770 8887585' },
         // { label: 'City', value: 'Baghdad' },
@@ -296,7 +331,7 @@ const MappedoutSummary = (props: any) => {
                     </div>
                     <div className="flex justify-between gap-2 px-0 border-b-0 mt-2 px-2 w-full bottom-5 absolute">
                         <button className="btn btn-sm btn-outline btn-secondary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(false)}>Cancel</button>
-                        <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(false)}>{drawerTitle}</button>
+                        <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => handleSumit(false, drawerTitle)}>{drawerTitle}</button>
                     </div>
                 </div>
             </Drawer>

@@ -9,6 +9,8 @@ import { userDataByTitle } from "@/lib/utils";
 import Customers from "./Customers";
 import { CustomersTable } from '../tables/CustomersTable';
 import CustomersData from '../data/CustomersData.json';
+import { useSelector } from "react-redux";
+import { RootState } from "@/redux/store";
 
 const CustomerDataList:any = CustomersData.customerList
 
@@ -26,16 +28,17 @@ const routeConfig: BreadcrumbTypes = [
 ]
 
 const CustomerList = () => {
-    
+    const { orderUserList } = useSelector((state: RootState) => state.users)
+    const listData = orderUserList.length ? orderUserList : CustomerDataList
     return (
         <Customers 
             pageTitle={"Customer List"} 
-            totalCount={100} 
+            totalCount={listData.length}
             breadcrumbRoutes={routeConfig} 
             navRoutes={[]}
         >
             <Container>
-                <CustomersTable gotoDetailRoutePrefix="/customers" dataList={CustomerDataList} />
+                <CustomersTable gotoDetailRoutePrefix="/customers/customer-list" dataList={listData} />
             </Container>
         </Customers>
     )

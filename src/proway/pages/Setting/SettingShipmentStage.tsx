@@ -99,7 +99,6 @@ const UserList: any = userDataByTitle(SettingUserData, "users")
 const SettingShipmentStage = () => {
     const { id } = useParams()
     const selectedUser: any = UserList.find((data: any) => data.id === id)
-    console.log(selectedUser, "selectedUser--->")
     const [userDetails, setUserDetails] = useState({
         firstName: "Max",
         lastName: "Smith",

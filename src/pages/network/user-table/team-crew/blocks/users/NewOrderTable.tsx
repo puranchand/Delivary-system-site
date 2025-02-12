@@ -18,6 +18,8 @@ import { Input } from '@/components/ui/input';
 import UsersData from '@/proway/data/UserTableData.json';
 import { useLanguage } from '@/i18n';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Separator } from '@/components/ui/separator';
+import { Navbar } from '@/proway/components/OperationNav';
 
 interface ITableData {
     id: any;
@@ -38,7 +40,7 @@ interface IColumnFilterProps<TData, TValue> {
     column: Column<TData, TValue>;
 }
 
-const NewOrderTable = () => {
+const NewOrderTable = (props:any) => {
 
     const { isRTL } = useLanguage();
 

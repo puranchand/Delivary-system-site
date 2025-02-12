@@ -110,7 +110,6 @@ const SettingProfile = () => {
     }, [])
 
     const handleChange = (value: any, type: string) => {
-        console.log(value, type, "900-90909090")
         setIsEdited(true);
         setUserDetails({
             ...userDetails,
