@@ -34,7 +34,6 @@ const CustomerViewDetails = () => {
     const { orderUserList } = useSelector((state: RootState) => state.users)
     const userData = orderUserList.length ? orderUserList : UserdataList;
 
-    console.log(userData, "userData==>")
     const getUserData = () => {
         if (!orderUserList?.length) {
             dispatch(handleOrderUserList(UserdataList))
