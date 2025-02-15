@@ -42,7 +42,7 @@ const ModalSearch = forwardRef<HTMLDivElement, IModalSearchProps>(({ open, onOpe
   }, [viewportHeight]);
 
   const mixedSettingsItems: IModalSearchSettingsItem[] = [
-    { icon: 'badge', info: 'Public Profile' },
+    { icon: 'badge', info: 'Public Profile 99' },
     { icon: 'setting-2', info: 'My Account' },
     { icon: 'message-programming', info: 'Devs Forum' }
   ];

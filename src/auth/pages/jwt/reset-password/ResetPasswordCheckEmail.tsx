@@ -1,16 +1,35 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 import { toAbsoluteUrl } from '@/utils';
 import { useLayout } from '@/providers';
 import { useEffect, useState } from 'react';
+import { toast } from 'sonner';
 
 const ResetPasswordCheckEmail = () => {
   const { currentLayout } = useLayout();
+  const navigate = useNavigate();
   const [email, setEmail] = useState<string | null>(null);
 
   useEffect(() => {
     setEmail(new URLSearchParams(window.location.search).get('email'));
   }, []);
+
+  const handleResentPassword = () => {
+    toast.success(`Resend link to email`, {
+      description: `${email}`,
+      action: {
+        label: 'close',
+        onClick: () => console.log('close')
+      },
+      position: 'top-center',
+      duration: 1000
+    });
+    // if(currentLayout?.name === 'auth-branded'){
+    //   navigate('/auth/reset-password/enter-email')
+    // }else{
+    //   navigate('/auth/classic/reset-password/enter-email')
+    // }    
+  }
 
   return (
     <div className="card max-w-[440px] w-full">
@@ -53,16 +72,17 @@ const ResetPasswordCheckEmail = () => {
 
         <div className="flex items-center justify-center gap-1">
           <span className="text-xs text-gray-600">Didn’t receive an email?</span>
-          <Link
-            to={
-              currentLayout?.name === 'auth-branded'
-                ? '/auth/reset-password/enter-email'
-                : '/auth/classic/reset-password/enter-email'
-            }
-            className="text-xs font-medium link"
+          <div
+            onClick={handleResentPassword}
+            // to={
+            //   currentLayout?.name === 'auth-branded'
+            //     ? '/auth/reset-password/enter-email'
+            //     : '/auth/classic/reset-password/enter-email'
+            // }
+            className="text-xs font-medium link cursor-pointer"
           >
             Resend
-          </Link>
+          </div>
         </div>
       </div>
     </div>

@@ -87,7 +87,7 @@ const SidebarFooter = forwardRef<HTMLDivElement, any>((props, ref) => {
           onClick={logout}
           className="btn btn-icon btn-icon-lg size-8 hover:bg-light hover:text-primary text-gray-600"
         >
-          <KeenIcon icon="exit-right" />
+          <KeenIcon icon="exit-right" />88
         </div>
       </div>
     </div>

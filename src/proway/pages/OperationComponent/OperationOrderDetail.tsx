@@ -13,7 +13,7 @@ import OrderDetailWrapper from "@/proway/components/OrderDetailWrapper";
 import SmallCard from "@/proway/components/SmallCard";
 import { toAbsoluteUrl } from "@/utils";
 import { useEffect, useMemo, useState } from "react";
-import { useLocation, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { ITableData } from "../Setting/interface";
 import { getLocalStorage, setLocalStorage } from "@/lib/utils";
 import { useDispatch, useSelector } from "react-redux";
@@ -45,6 +45,7 @@ const OperationOrderDetail = (props: any) => {
     const { parentPath = "/flash-route" } = props;
     const dispatch = useDispatch();
     const { id } = useParams();
+    const navigate = useNavigate();
     const [isOpen, setIsOpen] = useState(false)
     const [open, setOpen] = useState(false)
     const [userDetails, setUserDetails] = useState({});
@@ -81,6 +82,11 @@ const OperationOrderDetail = (props: any) => {
 
     const handleSubmit = (title:string) => {
         setOpen(false)
+        if(title === "Accept") {
+            navigate("/operation/plotting/flash-route")
+        }else {
+            navigate("/operation/order-processing/flash-route")
+        }
         toast(``, {
             description: "Order " + title,
             action: {

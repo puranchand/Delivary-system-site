@@ -1,5 +1,5 @@
 import { ChangeEvent, Fragment } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { FormattedMessage } from 'react-intl';
 import { useAuthContext } from '@/auth';
 import { useLanguage } from '@/i18n';
@@ -16,6 +16,7 @@ import {
   MenuArrow,
   MenuIcon
 } from '@/components/menu';
+import { getLocalStorage } from '@/lib/utils';
 
 interface IDropdownUserProps {
   menuItemRef: any;
@@ -25,6 +26,8 @@ const DropdownUser = ({ menuItemRef }: IDropdownUserProps) => {
   const { settings, storeSettings } = useSettings();
   const { logout } = useAuthContext();
   const { isRTL } = useLanguage();
+  const navigate = useNavigate();
+  const userEmail = localStorage.getItem("email");
 
   const handleThemeMode = (event: ChangeEvent<HTMLInputElement>) => {
     const newThemeMode = event.target.checked ? 'dark' : 'light';
@@ -33,6 +36,11 @@ const DropdownUser = ({ menuItemRef }: IDropdownUserProps) => {
       themeMode: newThemeMode
     });
   };
+
+  const handleLogout = () => {
+    logout()
+    navigate("/auth/login")
+  }
 
   const buildHeader = () => {
     return (
@@ -45,7 +53,7 @@ const DropdownUser = ({ menuItemRef }: IDropdownUserProps) => {
           />
           <div className="flex flex-col gap-1.5">
             <Link
-              to="/account/hoteme/get-stard"
+              to="/dashboard/operations"
               className="text-sm text-gray-800 hover:text-primary font-semibold leading-none"
             >
               Cody Fisher
@@ -54,11 +62,11 @@ const DropdownUser = ({ menuItemRef }: IDropdownUserProps) => {
               href="mailto:c.fisher@gmail.com"
               className="text-xs text-gray-600 hover:text-primary font-medium leading-none"
             >
-              c.fisher@gmail.com
+             {userEmail ? userEmail : "c.fisher@gmail.com"} 
             </a>
           </div>
         </div>
-        <span className="badge badge-xs badge-primary badge-outline">Pro</span>
+        {/* <span className="badge badge-xs badge-primary badge-outline">Pro</span> */}
       </div>
     );
   };
@@ -68,7 +76,7 @@ const DropdownUser = ({ menuItemRef }: IDropdownUserProps) => {
       <Fragment>
         <MenuSeparator />
         <div className="flex flex-col">
-          <MenuItem>
+          {/* <MenuItem>
             <MenuLink path="/public-profile/profiles/default">
               <MenuIcon className="menu-icon">
                 <KeenIcon icon="badge" />
@@ -77,9 +85,9 @@ const DropdownUser = ({ menuItemRef }: IDropdownUserProps) => {
                 <FormattedMessage id="USER.MENU.PUBLIC_PROFILE" />
               </MenuTitle>
             </MenuLink>
-          </MenuItem>
+          </MenuItem> */}
           <MenuItem>
-            <MenuLink path="/account/home/user-profile">
+            <MenuLink path="/settings/profile">
               <MenuIcon>
                 <KeenIcon icon="profile-circle" />
               </MenuIcon>
@@ -88,7 +96,7 @@ const DropdownUser = ({ menuItemRef }: IDropdownUserProps) => {
               </MenuTitle>
             </MenuLink>
           </MenuItem>
-          <MenuItem
+          {/* <MenuItem
             toggle="dropdown"
             trigger="hover"
             dropdownProps={{
@@ -192,13 +200,13 @@ const DropdownUser = ({ menuItemRef }: IDropdownUserProps) => {
                     <FormattedMessage id="USER.MENU.NOTIFICATIONS" />
                   </MenuTitle>
                   <label className="switch switch-sm">
-                    <input name="check" type="checkbox" checked onChange={() => {}} value="1" />
+                    <input name="check" type="checkbox" checked onChange={() => { }} value="1" />
                   </label>
                 </MenuLink>
               </MenuItem>
             </MenuSub>
-          </MenuItem>
-          <MenuItem>
+          </MenuItem> */}
+          {/* <MenuItem>
             <MenuLink path="https://devs.keenthemes.com">
               <MenuIcon>
                 <KeenIcon icon="message-programming" />
@@ -207,7 +215,7 @@ const DropdownUser = ({ menuItemRef }: IDropdownUserProps) => {
                 <FormattedMessage id="USER.MENU.DEV_FORUM" />
               </MenuTitle>
             </MenuLink>
-          </MenuItem>
+          </MenuItem> */}
           <DropdownUserLanguages menuItemRef={menuItemRef} />
           <MenuSeparator />
         </div>
@@ -239,7 +247,7 @@ const DropdownUser = ({ menuItemRef }: IDropdownUserProps) => {
         </div>
 
         <div className="menu-item px-4 py-1.5">
-          <a onClick={logout} className="btn btn-sm btn-light justify-center">
+          <a onClick={handleLogout} className="btn btn-sm btn-light justify-center">
             <FormattedMessage id="USER.MENU.LOGOUT" />
           </a>
         </div>

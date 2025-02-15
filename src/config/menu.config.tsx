@@ -956,7 +956,7 @@ export const MENU_MEGA: TMenuConfig = [
 
 export const MENU_ROOT: TMenuConfig = [
   {
-    title: 'Public Profile',
+    title: 'Public Profile 9',
     icon: 'profile-circle',
     rootPath: '/public-profile/',
     path: 'public-profile/profiles/default',

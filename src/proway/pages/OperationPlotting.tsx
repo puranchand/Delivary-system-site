@@ -12,6 +12,8 @@ import { Textarea } from "@/components/ui/textarea";
 import PlanDetails from "../components/PlanDetails";
 import { toAbsoluteUrl } from "@/utils";
 import { toast } from "sonner";
+import { useNavigate } from "react-router";
+import { removeLocalStorageItem } from "@/lib/utils";
 
 
 interface INavbarMenuItem {
@@ -76,7 +78,7 @@ const OrderProductType: OrderCardTypes = [
 ];
 
 const OperationPlotting = () => {
-
+    const navigate = useNavigate();
     const tableData = UsersData
     const [table1List, setTable1List] = useState([...UsersData]);
     const [table2List, setTable2List] = useState([...UserSortTableData]);
@@ -88,6 +90,8 @@ const OperationPlotting = () => {
 
     const handleSubmit = (value:boolean, title:string) => {
         setOpenPlanDrawer(value)
+        navigate("/operation/plans/flash-route")
+        removeLocalStorageItem("orderUserList")
         toast(``, {
             description: "Order " + title,
             action: {

@@ -12,6 +12,7 @@ import { GoogleReCaptchaProvider, GoogleReCaptchaCheckbox } from '@google-recapt
 import axios from 'axios';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 import QRCode from 'react-qr-code';
+import { makeUniqueId } from '@/lib/utils';
 
 
 const loginSchema = Yup.object().shape({
@@ -33,11 +34,14 @@ const initialValues = {
   remember: false
 };
 
+
 const LoginToQr = () => {
+
+  const randomQrCode = makeUniqueId(26);
   const [token, setToken] = useState();
   const [isVerified, setIsVerified] = useState(false);
   const [codeInputs, setCodeInputs] = useState(Array(6).fill(''));
-  const [copyValue, setCopyValue] = useState("YFH77VKVUSHF774920001BVJAPLSKKSAQ");
+  const [copyValue, setCopyValue] = useState(randomQrCode);
   const [copied, setCopied] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 

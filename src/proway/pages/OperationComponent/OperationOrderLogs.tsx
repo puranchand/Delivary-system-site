@@ -3,7 +3,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { IAboutTable, OrderCardTypes, OrderDetailCard } from "@/proway/components/OrderDetailCard";
 import OrderDetailWrapper from "@/proway/components/OrderDetailWrapper";
 import { useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 
 
@@ -27,7 +27,7 @@ const OrderProductType: OrderCardTypes = [
 
 const OperationOrderLogs = (props: any) => {
     const { parentPath = "/flash-route" } = props;
-    //   const { pathname } = useLocation();
+      const navigate = useNavigate();
     const { id } = useParams();
     const [open, setOpen] = useState(false);
     const [drawerTitle, setDrawerTitle] = useState("");
@@ -83,6 +83,11 @@ const OperationOrderLogs = (props: any) => {
 
     const handleSubmit = (title:string) => {
         toggleDrawer(false)
+        if(title === "Accept") {
+            navigate("/operation/plotting/flash-route")
+        }else {
+            navigate("/operation/order-processing/flash-route")
+        }
         toast(``, {
             description: "Order " + title,
             action: {

@@ -8,7 +8,7 @@ import OrderDetailWrapper from "@/proway/components/OrderDetailWrapper";
 import SmallCard from "@/proway/components/SmallCard";
 import { toAbsoluteUrl, isEven } from "@/utils";
 import { useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 
 
@@ -35,7 +35,7 @@ const OperationTrackingInfo = (props: any) => {
     const { id } = useParams();
     const [open, setOpen] = useState(false);
     const [drawerTitle, setDrawerTitle] = useState("");
-
+    const navigate = useNavigate()
     const toggleDrawer = (value: boolean, title: string = "") => {
         setOpen(value)
         setDrawerTitle(title)
@@ -99,6 +99,11 @@ const OperationTrackingInfo = (props: any) => {
 
     const handleSubmit = (title:string) => {
         toggleDrawer(false)
+        if(title === "Accept") {
+            navigate("/operation/plotting/flash-route")
+        }else {
+            navigate("/operation/order-processing/flash-route")
+        }
         toast(``, {
             description: "Order " + title,
             action: {

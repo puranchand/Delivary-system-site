@@ -32,7 +32,7 @@ const BasicSettings = ({ title }: IGeneralSettingsProps) => {
         <h3 className="card-title">{title}</h3>
         <div className="flex items-center gap-2">
           <label className="switch switch-sm">
-            <span className="switch-label">Public Profile</span>
+            <span className="switch-label">Public Profile 99</span>
             <input type="checkbox" value="1" name="check" defaultChecked readOnly />
           </label>
         </div>

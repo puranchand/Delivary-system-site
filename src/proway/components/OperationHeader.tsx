@@ -52,7 +52,7 @@ const routeConfig: any = [
         title: 'Shipments',
         type: 'img',
         icon: toAbsoluteUrl('/media/app/opration-icon/shipping.svg'),
-        path: '/operation/shipments/flash-route'
+        path: '/shipments/pre-shipment'
     },
 ]
 
