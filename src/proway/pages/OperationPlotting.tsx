@@ -14,6 +14,7 @@ import { toAbsoluteUrl } from "@/utils";
 import { toast } from "sonner";
 import { useNavigate } from "react-router";
 import { removeLocalStorageItem } from "@/lib/utils";
+import InnerScrollDiv from "../components/InnerScrollDiv";
 
 
 interface INavbarMenuItem {
@@ -103,10 +104,12 @@ const OperationPlotting = () => {
         });
     }
 
+    const searchingKeys = ["operationID", "orderId", "courierZone", "Weight"]
+
     return (
         <Operation
             pageTitle={"Plotting"}
-            totalCount={tableData?.length || 0}
+            totalCount={(table1List?.length + table2List?.length) || 0}
             breadcrumbRoutes={routeConfig}
             navRoutes={dataItems}
             navRoutesRightButtons={
@@ -137,12 +140,14 @@ const OperationPlotting = () => {
             <Container>
                 <Grid gap='2' lgGap='2' mdCol='1' lgCol='2' xlCol='2' >
                     <div className="">
-                        <OperationBatchTable dataList={table1List} btnTitle="Add" />
+                        <InnerScrollDiv heigth='calc(100vh - 235px)'>
+                            <OperationBatchTable dataList={table1List} btnTitle="Add" searchKeys={searchingKeys} />
+                        </InnerScrollDiv>
                     </div>
                     <div className="">
-                        {/* <InnerScrollDiv heigth='calc(100vh - 305px)'> */}
-                        <OperationBatchTable dataList={table2List} btnTitle="Remove" btnClass="btn-danger" />
-                        {/* </InnerScrollDiv> */}
+                        <InnerScrollDiv heigth='calc(100vh - 235px)'>
+                            <OperationBatchTable dataList={table2List.slice(0, 3)} searchKeys={searchingKeys} btnTitle="Remove" btnClass="btn-danger" />
+                        </InnerScrollDiv>
                     </div>
                 </Grid>
             </Container>

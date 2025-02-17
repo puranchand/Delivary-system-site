@@ -96,16 +96,17 @@ const PreShipmentOrderHistory = (props: any) => {
         }
     ]
 
-    const renderBlueCart = (product: any, index: number) => {
+    const renderBlueCart = (product: any, index: number, length?: any) => {
         const indexNum: number = index + 1
         return (
             <div className={`${isEven(indexNum) ? 'right' : ''} w-full bg-white relative`}>
-                <div className="w-100-0 start-0 top-9 absolute bottom-0 rtl:-translate-x-1/2 translate-x-1/2 border-s-4 border-dashed border-s-gray-300">
-                    <div className="relative top-[-36px] left-[-20px] flex items-center justify-center shrink-0 bg-grey-300 rounded-full size-9 text-gray-600">
+                {index === 0 ? "" : <div className="w-100-0 start-0 top-0 absolute bottom-0 rtl:-translate-x-1/2 translate-x-1/2 border-s-4 border-dashed border-s-gray-300"></div>}
+                <div className={`w-100-0 start-0 top-12 absolute bottom-0 rtl:-translate-x-1/2 translate-x-1/2 border-s-4 border-dashed ${length === indexNum ? "border-white" : "border-s-gray-300"}`}>
+                    {length > index ? <div className={`relative top-[-16px] left-[-20px] flex items-center justify-center shrink-0 ${length === indexNum ? "border-white" : "bg-grey-300"}   rounded-full size-9 text-gray-60`}>
                         {product.taskCompleted ?
                             <img className="text-base w-[20px]" src={toAbsoluteUrl('/media/app/green-tick.svg')} /> :
                             <span className="h-[20px] w-[20px] inline-block rounded-full bg-slate-300"></span>}
-                    </div>
+                    </div> : ""}
                 </div>
                 <div className={` mt-1 w-[180px] h-[100px] text-center bg-indigo-100 px-1 py-1 rounded-lg`}>
                     <div className="flex-wrap gap-2 px-0 border-b-0">
@@ -131,7 +132,7 @@ const PreShipmentOrderHistory = (props: any) => {
             <Grid mdCol='1' lgCol='2' xlCol='2' gap='2' lgGap="2" className="px-0">
                 <div className="tracking-info-chip w-full">
                     {trackingInfo.map((product: any, index: number) => {
-                        return renderBlueCart(product, index)
+                        return renderBlueCart(product, index, trackingInfo.length)
                     })}
                 </div>
 

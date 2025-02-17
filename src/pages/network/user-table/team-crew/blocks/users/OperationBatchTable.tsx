@@ -45,7 +45,7 @@ interface IColumnFilterProps<TData, TValue> {
 }
 
 const OperationBatchTable = (props: any) => {
-    const { btnClass = "" } = props
+    const { btnClass = "", searchKeys = [], dataList = [] } = props
 
     const { isRTL } = useLanguage();
 
@@ -112,7 +112,7 @@ const OperationBatchTable = (props: any) => {
             },
             {
                 accessorFn: (row) => row.status,
-                id: 'Weight',
+                id: 'weight',
                 header: ({ column }) => <DataGridColumnHeader title="Weight" column={column} />,
                 enableSorting: true,
                 cell: (info) => {
@@ -183,29 +183,15 @@ const OperationBatchTable = (props: any) => {
         []
     );
 
+
+
+    // const data: ITableData[] = useMemo(() => PropsDataList?.length ? listWithUniqueId(PropsDataList) : listWithUniqueId(UsersData), []);
+
+    const data: ITableData[] = useMemo(() => dataList?.length ? listWithUniqueId(dataList) : listWithUniqueId(UsersData), []);
+        const [tableList, setTableList] = useState(data);
+
     const [searchInput, setSearchInput] = useState('');
     const [selectedData, setSelectedData] = useState([]);
-
-    const PropsDataList:any = props?.dataList?.length ? props.dataList : [];
-    const data: ITableData[] = useMemo(() => PropsDataList?.length ? listWithUniqueId(PropsDataList) :  listWithUniqueId(UsersData), []);
-
-    const dispatch = useDispatch();
-    const { orderUserList } = useSelector((state: RootState) => state.users)
-    const getUserList:any = getLocalStorage("orderUserList");
-
-    const getUserData = () => {
-        if (!getUserList) {
-            dispatch(handleOrderUserList(data))
-            setLocalStorage("orderUserList", data)
-        } else {
-            dispatch(handleOrderUserList(getUserList))
-        }
-    }
-
-    useEffect(() => {
-        getUserData()
-    }, [])
-
 
     const handleRowSelection = (state: RowSelectionState) => {
         const selectedRowIds: any = Object.keys(state);
@@ -215,13 +201,24 @@ const OperationBatchTable = (props: any) => {
     const handleSearchTable = (e: any) => {
         e.preventDefault();
         setSearchInput(e.target.value)
-        const updatedlist: any = UsersData.filter((val: any) => (val?.operationID?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
-            val?.collectionID?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
-            val?.orderId?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase())
-        ));
-        dispatch(handleOrderUserList(updatedlist))
-    }
+        let updatedlist: any = [];
 
+        if (!searchKeys?.length) {
+            updatedlist = data.filter((val: any) => (val?.operationID?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
+                val?.collectionID?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
+                val?.orderId?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase())
+            ));
+        } else {
+            updatedlist = data.filter((val: any) => (
+                val?.[searchKeys[0]]?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
+                val?.[searchKeys[1]]?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
+                val?.[searchKeys[2]]?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase()) ||
+                val?.[searchKeys[3]]?.toString()?.toLowerCase()?.includes(e.target.value.toString().toLowerCase())
+            ));
+        }
+
+        setTableList(updatedlist)
+    }
 
     const Toolbar = () => {
 
@@ -241,9 +238,12 @@ const OperationBatchTable = (props: any) => {
                             />
                         </label>
                     </div>
-                    <button className={`btn btn-sm btn-outline ${btnClass ? btnClass : "btn-primary"}`}>
-                        {props.btnTitle}
-                    </button>
+                    
+                    {selectedData?.length ?
+                        <button className={`btn btn-sm btn-outline min-w-[100px] justify-center ${btnClass ? btnClass : "btn-primary"}`}>
+                            {props.btnTitle}
+                        </button>
+                    : ""}
                 </div>
             </div>
         );
@@ -253,7 +253,7 @@ const OperationBatchTable = (props: any) => {
         <div className='Operation-Batch-split-Table mb-2'>
             <DataGrid
                 columns={columns}
-                data={orderUserList}
+                data={tableList}
                 rowSelection={true}
                 onRowSelectionChange={handleRowSelection}
                 pagination={{ size: 5 }}
@@ -266,3 +266,7 @@ const OperationBatchTable = (props: any) => {
 };
 
 export { OperationBatchTable };
+function dispatch(arg0: { payload: any; type: "users/handleOrderUserList"; }) {
+    throw new Error('Function not implemented.');
+}
+

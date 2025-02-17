@@ -1,4 +1,4 @@
-import { type MouseEvent, useState } from 'react';
+import { type MouseEvent, useCallback, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import clsx from 'clsx';
 import * as Yup from 'yup';
@@ -26,6 +26,7 @@ const loginSchema = Yup.object().shape({
   remember: Yup.boolean()
 });
 
+
 const initialValues = {
   email: 'demo@keenthemes.com',
   password: 'demo1234',
@@ -33,6 +34,7 @@ const initialValues = {
 };
 
 const Login = () => {
+  let captchaRef: any = useRef();
   const [token, setToken] = useState();
   const [isVerified, setIsVerified] = useState(false);
 
@@ -70,15 +72,17 @@ const Login = () => {
     }
   };
 
-  const handleVerify = (value: any) => {
-    console.log(value, "909009")
+  const handleVerify = useCallback((value: any) => {
     if (value) {
-      setToken(value)
       setIsVerified(true); // Captcha solved successfully
     } else {
       setIsVerified(false); // Captcha failed or reset
     }
-  }
+    useMemo(() => {
+      setToken(value)
+    }, [token, isVerified]);
+
+  }, []);
 
   const formik = useFormik({
     initialValues,
@@ -240,6 +244,7 @@ const Login = () => {
 
           <div className="captcha" style={{ transform: "scale(0.95)", transformOrigin: "0 0" }}>
             <GoogleReCaptchaCheckbox
+              ref={e => (captchaRef = e)}
               onChange={(token: any) => handleVerify(token)}
             />
           </div>
@@ -249,7 +254,8 @@ const Login = () => {
             className="btn btn-primary flex justify-center"
             // disabled={true}
             disabled={!isVerified || loading || formik.isSubmitting}
-          // onClick={handleSubmit}
+            // onClick={handleSubmit}
+            onClick={captchaRef.reset}
           >
             {loading ? 'Please wait...' : 'Sign In'}
           </button>

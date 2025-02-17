@@ -169,7 +169,7 @@ const SecurityLog = () => {
 
   return (
     <DataGrid 
-      columns={columns} 
+      columns={columns}
       data={data} 
       rowSelection={true} 
       onRowSelectionChange={handleRowSelection}
