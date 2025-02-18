@@ -48,7 +48,7 @@ const dataItems: INavbarMenuItems = [
 const ShipmentsFlash = () => {
     
     return (
-        <Operation 
+        <Operation
             pageTitle={"Shipments"}
             totalCount={0} 
             breadcrumbRoutes={routeConfig} 

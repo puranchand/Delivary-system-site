@@ -19,7 +19,7 @@ const MegaMenuSubNetwork = (items: TMenuConfig) => {
         </div>
         <div className="pt-4 pb-2 lg:p-7.5 lg:pb-5 grow">
           <div className="grid lg:grid-cols-2 gap-5">
-            {networkItemOthers.children?.map((item: IMenuItemConfig, index) => {
+            {networkItemOthers.children?.map((item: IMenuItemConfig, index: number) => {
               return (
                 <div key={`item-${index}`} className="flex flex-col gap-5">
                   <h3 className="flex items-center gap-1.5 text-sm text-gray-800 font-semibold leading-none ps-2.5 h-3.5">

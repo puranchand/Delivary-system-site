@@ -34,8 +34,8 @@ const initialValues = {
 };
 
 const Login = () => {
-  let captchaRef: any = useRef();
-  const [token, setToken] = useState();
+  let recaptchaRef: any = useRef();
+  const [capchaToken, setCapchaToken] = useState("");
   const [isVerified, setIsVerified] = useState(false);
 
   const [loading, setLoading] = useState(false);
@@ -46,6 +46,9 @@ const Login = () => {
   const from = '/auth/2fa';
   const [showPassword, setShowPassword] = useState(false);
   const { currentLayout } = useLayout();
+  const [callback, setcallback] = useState("")
+
+  
 
   const handleSubmit: any = async (e: any) => {
     const secretKey = '6Le7wb4qAAAAAEYl8F0ODLzzP_C_GQE8cX_I29tm'; // Your secret key from Google reCAPTCHA
@@ -54,7 +57,7 @@ const Login = () => {
       const response = await axios.post(`https://www.google.com/recaptcha/api/siteverify`, null, {
         params: {
           secret: secretKey,
-          response: token,
+          response: capchaToken,
         },
       });
 
@@ -72,17 +75,23 @@ const Login = () => {
     }
   };
 
-  const handleVerify = useCallback((value: any) => {
-    if (value) {
-      setIsVerified(true); // Captcha solved successfully
-    } else {
-      setIsVerified(false); // Captcha failed or reset
-    }
-    useMemo(() => {
-      setToken(value)
-    }, [token, isVerified]);
+  // const handleRecaptcha = useCallback((value: any) => {
+    // if (value) {
+    //   setIsVerified(true); // Captcha solved successfully
+    // } else {
+    //   setIsVerified(false); // Captcha failed or reset
+    // }
+  //   useMemo(() => {
+  //     setCapchaToken(value)
+  //   }, [capchaToken]);
 
+  // }, []);
+
+  const handleRecaptcha = useCallback((capchaToken: string) => {
+    setCapchaToken(capchaToken || '');
   }, []);
+
+  console.log(capchaToken, "capchaToken--->12")
 
   const formik = useFormik({
     initialValues,
@@ -244,8 +253,8 @@ const Login = () => {
 
           <div className="captcha" style={{ transform: "scale(0.95)", transformOrigin: "0 0" }}>
             <GoogleReCaptchaCheckbox
-              ref={e => (captchaRef = e)}
-              onChange={(token: any) => handleVerify(token)}
+              ref={recaptchaRef}
+              onChange={(capchaToken: any) => handleRecaptcha(capchaToken)}
             />
           </div>
 
@@ -253,9 +262,9 @@ const Login = () => {
             type="submit"
             className="btn btn-primary flex justify-center"
             // disabled={true}
-            disabled={!isVerified || loading || formik.isSubmitting}
+            disabled={!capchaToken || loading || formik.isSubmitting}
             // onClick={handleSubmit}
-            onClick={captchaRef.reset}
+            onClick={recaptchaRef.reset}
           >
             {loading ? 'Please wait...' : 'Sign In'}
           </button>

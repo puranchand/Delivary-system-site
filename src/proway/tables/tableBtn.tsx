@@ -1,4 +1,4 @@
-export const ButtonByType: any = (btnName: string, onClick: any, variant: string) => {
+export const ButtonByType: any = (btnName: string, onClick: any, variant: string, className:string = "") => {
     if (btnName.toLowerCase() === "in-transit" || btnName.toLowerCase() === "on hold" || btnName.toLowerCase() === "out for delivery") {
         return (
             <button
@@ -65,7 +65,7 @@ export const ButtonByType: any = (btnName: string, onClick: any, variant: string
         return (
             <button
                 onClick={onClick}
-                className={`btn btn-xs text-sm  ${variant ? variant : "btn-primary"} btn-outline rounded-2xl min-w-[80px] justify-center whitespace-nowrap`}
+                className={`btn btn-xs text-sm  ${variant ? variant : "btn-primary"} ${className ? className : 'btn-outline rounded-2xl min-w-[80px] justify-center whitespace-nowrap'}`}
             >
                 {btnName}
             </button>

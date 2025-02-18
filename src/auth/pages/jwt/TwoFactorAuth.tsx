@@ -32,6 +32,17 @@ const TwoFactorAuth = () => {
   useEffect(() => {
     document.querySelectorAll('input').forEach((input:any) => {
       input.addEventListener("keydown", function(event:any) {
+        input.oninput = function() {
+          let { nextElementSibling }:any = this;
+          while (nextElementSibling && nextElementSibling.tagName !== 'INPUT') {
+            nextElementSibling = nextElementSibling.nextElementSibling;
+            nextElementSibling.focus();
+          }
+          if (nextElementSibling) {
+            nextElementSibling.focus();
+          }
+        }
+
         // Number 13 is the "Enter" key on the keyboard
         if (event.keyCode === 13 || input.value.length == 1) {
           // Focus on the next sibling
@@ -46,15 +57,7 @@ const TwoFactorAuth = () => {
           }
       });
 
-      input.oninput = function() {
-        let { nextElementSibling }:any = this;
-        while (nextElementSibling && nextElementSibling.tagName !== 'INPUT') {
-          nextElementSibling = nextElementSibling.nextElementSibling;
-        }
-        if (nextElementSibling) {
-          nextElementSibling.focus();
-        }
-      }
+     
     });
   }, [])
 

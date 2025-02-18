@@ -172,6 +172,7 @@ export interface IMenuItemConfig {
   trigger?: TMenuItemTrigger;
   children?: IMenuItemConfig[];
   childrenIndex?: number;
+  active?: any;
 }
 
 export type TMenuConfig = IMenuItemConfig[];
@@ -179,7 +180,7 @@ export type TMenuConfig = IMenuItemConfig[];
 export interface IMenuBreadcrumb {
   title?: string;
   path?: string;
-  active?: boolean;
+  active?: any;
 }
 
 export type TMenuBreadcrumbs = IMenuBreadcrumb[];
@@ -187,7 +188,7 @@ export type TMenuBreadcrumbs = IMenuBreadcrumb[];
 export interface BreadcrumbType {
   title?: string;
   path?: string;
-  active?: boolean;
+  active?: any;
 }
 
 export type BreadcrumbTypes = BreadcrumbType[];

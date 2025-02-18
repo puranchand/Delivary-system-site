@@ -154,7 +154,7 @@ const OperationOrderDetail = (props: any) => {
         { label: 'Order ID', value: orderId},
         { label: 'Collection Required', value: collectionRequired  },
         { label: 'Collection ID', value: collectionID },
-        { label: 'Order Status', value: <span>{ButtonByType(status, "", ButtonVarient.secondary)}</span> },
+        { label: 'Order Status', value: <span>{ButtonByType(status, "", ButtonVarient.secondary , "h-[22px] btn btn-xs text-sm btn-outline rounded-2xl min-w-[85px] justify-center whitespace-nowrap")}</span> },
         { label: 'Courier Zone', value:  courierZone },
         { label: 'Date', value:  orderDate },
         { label: 'Signature Required:', value: 'Yes' },
@@ -223,7 +223,7 @@ const OperationOrderDetail = (props: any) => {
     const renderContent = () => {
         return (
             <Grid mdCol='2' lgCol='2' xlCol='2' className="px-2">
-                <div className='mt-1 mb-2'>
+                <div className='mt-0 mb-2'>
                     <div className="flex-wrap gap-2 px-0 border-b-0">
                         <h3 className="card-title font-medium text-2xl">
                             {"Order Info"}

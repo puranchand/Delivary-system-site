@@ -35,12 +35,14 @@ const SidebarMenu = () => {
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/dashboard-menu-icon.svg'),
       path: '/dashboard/operations',
+      active: 'dashboard'
     },
     {
       title: 'Operation',
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/cogwheel.svg'),
       path: '/operation/order-processing/flash-route',
+      active: 'operation'
       // children: primaryMenuConfig?.[2].children
     },
     {
@@ -48,6 +50,7 @@ const SidebarMenu = () => {
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/Driver-icon.svg'),
       path: '/drivers',
+      active: 'drivers'
       // children: primaryMenuConfig?.[3].children
     },
     {
@@ -55,6 +58,7 @@ const SidebarMenu = () => {
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/delivery-icon.svg'),
       path: '/vehicles',
+      active: 'vehicles'
       // children: primaryMenuConfig?.[4].children
     },
     {
@@ -62,18 +66,21 @@ const SidebarMenu = () => {
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/customer-icon.svg'),
       path: '/customers/customer-list',
+      active: 'customers'
     },
     {
       title: 'Shipments',
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/distribution-icon.svg'),
       path: '/shipments/pre-shipment',
+      active: 'shipments'
     },
     {
       title: 'Settings',
       type: 'img',
       icon: toAbsoluteUrl('/media/app/sidebar/setting-icon.svg'),
       path: '/settings/users',
+      active: 'settings'
       // children: megaMenuConfig?.[5].children
     }
   ];
@@ -89,11 +96,12 @@ const SidebarMenu = () => {
   }
 
   const buildMenuItemRoot = (item: IMenuItemConfig, index: number, level: number = 0) => {
+    let activePath = pathname?.split("/")[1];
     if (item.children) {
       return (
         <MenuItem
           key={index}
-          className={pathname.includes(item.children.path) ? ` active show here` : ''}
+          className={activePath === (item.children.active) ? ` active show here` : ''}
           toggle="dropdown"
           trigger="hover"
           dropdownProps={{
@@ -160,7 +168,7 @@ const SidebarMenu = () => {
       );
     } else {
       return (
-        <MenuItem key={index} className={(pathname  !== "/" ) && (item.path.includes(pathname) || item.path.includes(pathname.split("/")[1])) ? ` active show here` : ''}>
+        <MenuItem key={index} className={(pathname  !== "/" ) && (activePath === (item.active)) ? ` active show here` : ''}>
           <MenuLink
             path={item.path}
             onClick={() => handleClickPath()}

@@ -53,10 +53,10 @@ const PlanDetails = (props: any) => {
 
     const [isOpen, setIsOpen] = useState(false)
     const [open, setOpen] = useState(false)
-    const [age, setAge] = useState('');
+    const [selectedOrder, setSelectedOrder] = useState('');
 
     const handleChange = (event: SelectChangeEvent) => {
-        setAge(event.target.value);
+        setSelectedOrder(event.target.value);
     };
     const { id } = useParams();
 
@@ -213,7 +213,7 @@ const PlanDetails = (props: any) => {
                         <div className="flex items-center w-full relative ">
                             <FormControl sx={{ minWidth: "100%", margin: 0 }}>
                                 <Select
-                                    value={age}
+                                    value={selectedOrder}
                                     onChange={handleChange}
                                     displayEmpty
                                     inputProps={{ 'aria-label': 'Without label' }}
