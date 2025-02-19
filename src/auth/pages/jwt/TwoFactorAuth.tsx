@@ -14,10 +14,8 @@ const TwoFactorAuth = () => {
     setCodeInputs(updatedInputs);
   };
 
-
   const navigate = useNavigate();
   const location = useLocation();
-  console.log(location.state?.from?.pathname, location.state, "location.state?.from?.pathname")
   const redirectLocation: string = '/auth/2faqr';
 
   const handleSubmit = () => {
@@ -32,32 +30,29 @@ const TwoFactorAuth = () => {
   useEffect(() => {
     document.querySelectorAll('input').forEach((input:any) => {
       input.addEventListener("keydown", function(event:any) {
-        input.oninput = function() {
-          let { nextElementSibling }:any = this;
-          while (nextElementSibling && nextElementSibling.tagName !== 'INPUT') {
-            nextElementSibling = nextElementSibling.nextElementSibling;
-            nextElementSibling.focus();
-          }
-          if (nextElementSibling) {
-            nextElementSibling.focus();
-          }
-        }
+        // input.oninput = function() {
+        //   let { nextElementSibling }:any = this;
+        //   while (nextElementSibling && nextElementSibling.tagName !== 'INPUT') {
+        //     nextElementSibling = nextElementSibling.nextElementSibling;
+        //     nextElementSibling.focus();
+        //   }
+        //   if (nextElementSibling) {
+        //     nextElementSibling.focus();
+        //   }
+        // }
 
         // Number 13 is the "Enter" key on the keyboard
         if (event.keyCode === 13 || input.value.length == 1) {
           // Focus on the next sibling
-          input.nextElementSibling.focus()
+          input.nextElementSibling.focus();
         }
-        if( event.keyCode == 8)
-          {
+        if( event.keyCode == 8){
             if (input.previousElementSibling != null)
             {
                 input.previousElementSibling.focus();
             }
           }
       });
-
-     
     });
   }, [])
 

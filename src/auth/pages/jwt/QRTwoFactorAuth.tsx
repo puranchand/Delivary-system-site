@@ -13,7 +13,6 @@ const QRTwoFactorAuth = () => {
 
   const navigate = useNavigate();
   const location = useLocation();
-  console.log(location.state?.from?.pathname, location.state, "location.state?.from?.pathname")
   const redirectLocation: string = '/';
 
   const handleSubmit = () => {

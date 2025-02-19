@@ -32,6 +32,7 @@ import FormControl from '@mui/material/FormControl';
 import Select, { SelectChangeEvent } from '@mui/material/Select';
 import TextField from '@mui/material/TextField';
 import { toast } from "sonner";
+import MategrialSelect from "./MategrialSelect";
 
 const OrderProductType: OrderCardTypes = [
     { label: 'Total Weight:', value: '50 kg' },
@@ -120,7 +121,15 @@ const PlanDetails = (props: any) => {
 
 
     const handleRemove = () => {
-
+        toast(``, {
+            description: "Remove selected Order",
+            action: {
+                label: 'close',
+                onClick: () => console.log('close')
+            },
+            position: 'top-center',
+            duration: 2000
+        });
     }
 
     const renderContent = () => {
@@ -210,22 +219,14 @@ const PlanDetails = (props: any) => {
                         </h3>
                     </div>
                     <div className="flex-wrap gap-2 border-b-0 mt-2 px-4">
-                        <div className="flex items-center w-full relative ">
-                            <FormControl sx={{ minWidth: "100%", margin: 0 }}>
-                                <Select
-                                    value={selectedOrder}
-                                    onChange={handleChange}
-                                    displayEmpty
-                                    inputProps={{ 'aria-label': 'Without label' }}
-                                >
-                                    <TextField className="w-full mb-2 h-[64px]" sx={{ margin: '0 0 10px 0', padding: '4.5px 14px' }} placeholder="Type here" />
-
-                                    {UsersData.map((val: any) => {
-                                        return <MenuItem value={val.orderId}>{val.orderId}</MenuItem>
-                                    })}
-                                </Select>
-                            </FormControl>
-                        </div>
+                        
+                        <MategrialSelect
+                            options={UsersData}
+                            optionKey={"orderId"}
+                            selectedOption={selectedOrder}
+                            handleChange={handleChange}
+                            placeholder=""
+                        />
                     </div>
                     <div className="flex justify-between gap-2 px-0 border-b-0 mt-2 px-2 bottom-5 absolute w-full">
                         <button className="btn btn-sm btn-outline btn-secondary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(false)}>Cancel</button>

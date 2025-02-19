@@ -1,10 +1,9 @@
-import { type MouseEvent, useCallback, useMemo, useRef, useState } from 'react';
+import { memo, type MouseEvent, useCallback, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import clsx from 'clsx';
 import * as Yup from 'yup';
 import { useFormik } from 'formik';
 import { KeenIcon } from '@/components';
-import { toAbsoluteUrl } from '@/utils';
 import { useAuthContext } from '@/auth';
 import { useLayout } from '@/providers';
 import { Alert } from '@/components';
@@ -33,10 +32,24 @@ const initialValues = {
   remember: false
 };
 
+const MemoizedReCAPTCHA = memo(({ recaptchaRef, handleRecaptcha }:any) => {
+  return <GoogleReCaptchaProvider
+  type="v2-checkbox"
+  siteKey="6Le7wb4qAAAAALEp3IUIhmHoRqJ6YaxCVUn1KUnq"
+>
+
+  <div className="captcha" style={{ transform: "scale(0.95)", transformOrigin: "0 0" }}>
+    <GoogleReCaptchaCheckbox
+      ref={recaptchaRef}
+      onChange={(token) => handleRecaptcha(token)}
+    />
+  </div>
+</GoogleReCaptchaProvider>;
+});
+
 const Login = () => {
   let recaptchaRef: any = useRef();
   const [capchaToken, setCapchaToken] = useState("");
-  const [isVerified, setIsVerified] = useState(false);
 
   const [loading, setLoading] = useState(false);
   const { login } = useAuthContext();
@@ -46,52 +59,10 @@ const Login = () => {
   const from = '/auth/2fa';
   const [showPassword, setShowPassword] = useState(false);
   const { currentLayout } = useLayout();
-  const [callback, setcallback] = useState("")
-
-  
-
-  const handleSubmit: any = async (e: any) => {
-    const secretKey = '6Le7wb4qAAAAAEYl8F0ODLzzP_C_GQE8cX_I29tm'; // Your secret key from Google reCAPTCHA
-
-    try {
-      const response = await axios.post(`https://www.google.com/recaptcha/api/siteverify`, null, {
-        params: {
-          secret: secretKey,
-          response: capchaToken,
-        },
-      });
-
-      const { success, score } = response.data;
-      if (success) {
-        console.log(success, "success")
-        // res.json({ message: 'reCAPTCHA verified successfully', score });
-      } else {
-        console.log("error")
-        // res.status(400).json({ message: 'reCAPTCHA verification failed', error: response.data['error-codes'] });
-      }
-    } catch (error) {
-      console.log("something went wrong")
-      // res.status(500).json({ message: 'Server error', error: error.message });
-    }
-  };
-
-  // const handleRecaptcha = useCallback((value: any) => {
-    // if (value) {
-    //   setIsVerified(true); // Captcha solved successfully
-    // } else {
-    //   setIsVerified(false); // Captcha failed or reset
-    // }
-  //   useMemo(() => {
-  //     setCapchaToken(value)
-  //   }, [capchaToken]);
-
-  // }, []);
 
   const handleRecaptcha = useCallback((capchaToken: string) => {
     setCapchaToken(capchaToken || '');
   }, []);
-
-  console.log(capchaToken, "capchaToken--->12")
 
   const formik = useFormik({
     initialValues,
@@ -127,10 +98,7 @@ const Login = () => {
   };
 
   return (
-    <GoogleReCaptchaProvider
-      type="v2-checkbox"
-      siteKey="6Le7wb4qAAAAALEp3IUIhmHoRqJ6YaxCVUn1KUnq"
-    >
+   
       <div className="card max-w-[370px] w-full max-h-[471px] h-full">
         <form
           className="card-body flex flex-col gap-5 p-10 justify-center"
@@ -148,40 +116,6 @@ const Login = () => {
             </Link>
           </div> */}
           </div>
-
-          {/* <div className="grid grid-cols-2 gap-2.5">
-          <a href="#" className="btn btn-light btn-sm justify-center">
-            <img
-              src={toAbsoluteUrl('/media/brand-logos/google.svg')}
-              className="size-3.5 shrink-0"
-            />
-            Use Google
-          </a>
-
-          <a href="#" className="btn btn-light btn-sm justify-center">
-            <img
-              src={toAbsoluteUrl('/media/brand-logos/apple-black.svg')}
-              className="size-3.5 shrink-0 dark:hidden"
-            />
-            <img
-              src={toAbsoluteUrl('/media/brand-logos/apple-white.svg')}
-              className="size-3.5 shrink-0 light:hidden"
-            />
-            Use Apple
-          </a>
-        </div> */}
-
-          {/* <div className="flex items-center gap-2">
-          <span className="border-t border-gray-200 w-full"></span>
-          <span className="text-2xs text-gray-500 font-medium uppercase">Or</span>
-          <span className="border-t border-gray-200 w-full"></span>
-        </div> */}
-
-          {/* <Alert variant="primary">
-          Use <span className="font-semibold text-gray-900">demo@keenthemes.com</span> username and{' '}
-          <span className="font-semibold text-gray-900">demo1234</span> password.
-        </Alert> */}
-
           {formik.status && <Alert variant="danger">{formik.status}</Alert>}
 
           <div className="flex flex-col gap-1">
@@ -250,28 +184,19 @@ const Login = () => {
             />
             <span className="checkbox-label">Remember me</span>
           </label>
-
-          <div className="captcha" style={{ transform: "scale(0.95)", transformOrigin: "0 0" }}>
-            <GoogleReCaptchaCheckbox
-              ref={recaptchaRef}
-              onChange={(capchaToken: any) => handleRecaptcha(capchaToken)}
-            />
-          </div>
+          <MemoizedReCAPTCHA  recaptchaRef={recaptchaRef} handleRecaptcha={handleRecaptcha} />
 
           <button
             type="submit"
             className="btn btn-primary flex justify-center"
-            // disabled={true}
             disabled={!capchaToken || loading || formik.isSubmitting}
-            // onClick={handleSubmit}
-            onClick={recaptchaRef.reset}
           >
             {loading ? 'Please wait...' : 'Sign In'}
           </button>
 
         </form>
       </div>
-    </GoogleReCaptchaProvider>
+   
   );
 };
 
