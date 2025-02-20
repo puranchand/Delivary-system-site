@@ -66,6 +66,7 @@ const PlottingDomestic = () => {
     return (
         <Operation
             pageTitle={"Plotting"}
+            contentClass="plotting-wrapper"
             totalCount={tableData.length}
             breadcrumbRoutes={routeConfig}
             navRoutes={dataItems}
