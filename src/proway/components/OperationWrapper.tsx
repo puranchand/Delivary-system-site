@@ -9,9 +9,9 @@ import { useResponsive } from '@/hooks';
 const OperationWrapper = (props: any) => {
     const mobileMode = useResponsive('down', 'sm');
     return (
-        <div className={`operation-wrapper w-full ${mobileMode ? '': 'mt-36'}`}>
+        <div className={`operation-wrapper w-full overflow-hidden ${mobileMode ? '': 'mt-36'}`}>
             <OperationHeader />
-            <div className='w-full z-10 mt-10'>
+            <div className={`w-full z-10 mt-10 ${props.contentClass}`}>
                 <div className='w-full h-full'>
                     {props.children}
                 </div>

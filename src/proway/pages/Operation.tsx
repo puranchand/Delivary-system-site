@@ -69,7 +69,7 @@ const dataItems: INavbarMenuItems = [
 
 
 const Operation = (props: any) => {
-    const { pageTitle = "Order Processing", totalCount = 0, breadcrumbRoutes = [...routeConfig], navRoutes = [], navRoutesRightButtons } = props;
+    const { pageTitle = "Order Processing", totalCount = 0, breadcrumbRoutes = [...routeConfig], navRoutes = [], navRoutesRightButtons, contentClass } = props;
     // const navigate = useNavigate();
    
     const [showFilter, setShowFilter] = useState(false);
@@ -127,7 +127,7 @@ const Operation = (props: any) => {
     }
 
     return (
-        <OperationWrapper>
+        <OperationWrapper contentClass={contentClass}>
             <div className='px-0'>
                 <Container>
                     <div className='px-0'>

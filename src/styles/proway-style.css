@@ -294,6 +294,12 @@ img.active-rating {
     margin: 0 !important;
 }
 
+.plotting-wrapper {
+    height: calc(100vh - 150px);
+    overflow: auto;
+    margin-top: 0;
+}
+
 @media only screen and (min-width: 1280px) {
     .container-fixed {
         max-width: 100% !important;

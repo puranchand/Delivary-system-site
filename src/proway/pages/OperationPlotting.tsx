@@ -89,7 +89,7 @@ const OperationPlotting = () => {
         setOpenPlanDrawer(isOpen)
     }
 
-    const handleSubmit = (value:boolean, title:string) => {
+    const handleSubmit = (value: boolean, title: string) => {
         setOpenPlanDrawer(value)
         navigate("/operation/plans/flash-route")
         removeLocalStorageItem("orderUserList")
@@ -107,55 +107,58 @@ const OperationPlotting = () => {
     const searchingKeys = ["operationID", "orderId", "courierZone", "Weight"]
 
     return (
-        <Operation
-            pageTitle={"Plotting"}
-            totalCount={(table1List?.length + table2List?.length) || 0}
-            breadcrumbRoutes={routeConfig}
-            navRoutes={dataItems}
-            navRoutesRightButtons={
-                <div className="flex justify-center items-center" style={{position: "relative", bottom: '6px'}}>
-                     <button
-                        className={`btn btn-sm btn-light btn-primary justify-center mr-2 min-h-[50px] inline-block opacity-50 `}
+        <>
+            <Operation
+                pageTitle={"Plotting"}
+                contentClass="plotting-wrapper"
+                totalCount={(table1List?.length + table2List?.length) || 0}
+                breadcrumbRoutes={routeConfig}
+                navRoutes={dataItems}
+                navRoutesRightButtons={
+                    <div className="flex justify-center items-center" style={{ position: "relative", bottom: '6px' }}>
+                        <button
+                            className={`btn btn-sm btn-light btn-primary justify-center mr-2 min-h-[50px] inline-block opacity-50 `}
                         // onClick={() => handPlanData(true)}
-                    >
-                        <img src={toAbsoluteUrl("/media/colored-icon/scooter.svg")} />
-                    </button>
-                    <button
-                        className={`btn btn-sm btn-light btn-primary justify-center min-h-[50px] inline-block	mr-2`}
+                        >
+                            <img src={toAbsoluteUrl("/media/colored-icon/scooter.svg")} />
+                        </button>
+                        <button
+                            className={`btn btn-sm btn-light btn-primary justify-center min-h-[50px] inline-block	mr-2`}
                         // onClick={() => handPlanData(true)}
-                    >
-                        <img src={toAbsoluteUrl("/media/colored-icon/suv-car.svg")} />
-                    </button>
-                    <button
-                        className={`btn btn-sm btn-outline btn-primary justify-center min-w-[100px] inline-block `}
-                        onClick={() => handPlanData(true)}
-                    >
-                        {"Plan"}
-                    </button>
-                </div>
+                        >
+                            <img src={toAbsoluteUrl("/media/colored-icon/suv-car.svg")} />
+                        </button>
+                        <button
+                            className={`btn btn-sm btn-outline btn-primary justify-center min-w-[100px] inline-block `}
+                            onClick={() => handPlanData(true)}
+                        >
+                            {"Plan"}
+                        </button>
+                    </div>
 
-            }
-        >
-            <>
-            <Container>
-                <Grid gap='2' lgGap='2' mdCol='1' lgCol='2' xlCol='2' >
-                    <div className="">
-                        <InnerScrollDiv heigth='calc(100vh - 235px)'>
-                            <OperationBatchTable dataList={table1List} btnTitle="Add" searchKeys={searchingKeys} />
-                        </InnerScrollDiv>
-                    </div>
-                    <div className="">
-                        <InnerScrollDiv heigth='calc(100vh - 235px)'>
-                            <OperationBatchTable dataList={table2List.slice(0, 3)} searchKeys={searchingKeys} btnTitle="Remove" btnClass="btn-danger" />
-                        </InnerScrollDiv>
-                    </div>
-                </Grid>
-            </Container>
-            <Drawer anchor={"right"} className="plan-details-drawer" open={openPlanDrawer} onClose={() => handPlanData(false)}>
-                <PlanDetails handleCancel={handPlanData} handleSubmit={() => handleSubmit(false, "Plan Created")}/>
-            </Drawer>
-            </>
-        </Operation>
+                }
+            >
+                {/* <InnerScrollDiv heigth='calc(100vh - 235px)'> */}
+                    <Container>
+                        <Grid gap='2' lgGap='2' mdCol='1' lgCol='2' xlCol='2' >
+                            <div className="">
+                                {/* <InnerScrollDiv heigth='calc(100vh - 235px)'> */}
+                                    <OperationBatchTable dataList={table1List} btnTitle="Add" searchKeys={searchingKeys} />
+                                {/* </InnerScrollDiv> */}
+                            </div>
+                            <div className="">
+                                {/* <InnerScrollDiv heigth='calc(100vh - 235px)'> */}
+                                    <OperationBatchTable dataList={table2List.slice(0, 3)} searchKeys={searchingKeys} btnTitle="Remove" btnClass="btn-danger" />
+                                {/* </InnerScrollDiv> */}
+                            </div>
+                        </Grid>
+                    </Container>
+                    <Drawer anchor={"right"} className="plan-details-drawer" open={openPlanDrawer} onClose={() => handPlanData(false)}>
+                        <PlanDetails handleCancel={handPlanData} handleSubmit={() => handleSubmit(false, "Plan Created")} />
+                    </Drawer>
+                {/* </InnerScrollDiv> */}
+            </Operation>
+        </>
     )
 }
 
