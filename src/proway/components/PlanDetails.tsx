@@ -1,38 +1,20 @@
 // import React from "react";
 // import { Container } from "@/components/container";
-import { BreadcrumbTypes, Drawer } from "@/components";
-import { Textarea } from "@/components/ui/textarea";
-import { useResponsive } from "@/hooks";
-import { About } from "@/pages/public-profile/profiles/default";
+import { ContentLoader, Drawer } from "@/components";
 import FromToGMap, { MapCenterLocationType, MapLocationType } from "@/proway/components/FromToGMap";
 import { Grid } from "@/proway/components/Grid";
-import ImageSlider from "@/proway/components/ImageSlider";
-import { ModalComponent } from "@/proway/components/ModalComponent";
 import { OrderCardTypes, OrderDetailCard } from "@/proway/components/OrderDetailCard";
-import OrderDetailWrapper from "@/proway/components/OrderDetailWrapper";
-import SmallCard from "@/proway/components/SmallCard";
 import { toAbsoluteUrl } from "@/utils";
 import { useState } from "react";
-import { useLocation, useParams } from "react-router-dom";
-import { Navbar } from "./OperationNav";
+import { useParams } from "react-router-dom";
 import InnerScrollDiv from "./InnerScrollDiv";
-// import {
-//     Select,
-//     SelectContent,
-//     SelectItem,
-//     SelectTrigger,
-//     SelectValue,
-// } from '@/components/ui/select';
-import { PlanDetailTable } from "@/pages/network/user-table/team-crew/blocks/users/PlanDetailTable";
 import DragDrop from "./DragAndDrop/DragDrop";
 import UsersData from '@/proway/data/UserSortTableData.json';
-import MenuItem from '@mui/material/MenuItem';
-import FormHelperText from '@mui/material/FormHelperText';
-import FormControl from '@mui/material/FormControl';
+// import Datalist from '@/proway/data/OrderData.json'
 import Select, { SelectChangeEvent } from '@mui/material/Select';
-import TextField from '@mui/material/TextField';
 import { toast } from "sonner";
 import MategrialSelect from "./MategrialSelect";
+import { userDataByTitle } from "@/lib/utils";
 
 const OrderProductType: OrderCardTypes = [
     { label: 'Total Weight:', value: '50 kg' },
@@ -49,36 +31,81 @@ interface INavbarMenuItem {
 interface INavbarMenuItems extends Array<INavbarMenuItem> { }
 
 const PlanDetails = (props: any) => {
+    // const ordersData:any = userDataByTitle(Datalist, "orderList")
+    // const ordersOption:any = userDataByTitle(Datalist, "orderListOption")
+    
     const { parentPath = "/flash-route", handleCancel } = props;
+    const { id } = useParams();
     //   const { pathname } = useLocation();
+    const demoList: any = UsersData
 
-    const [isOpen, setIsOpen] = useState(false)
-    const [open, setOpen] = useState(false)
-    const [selectedOrder, setSelectedOrder] = useState('');
+    const [isOpen, setIsOpen] = useState(false);
+    const [open, setOpen] = useState(false);
+    const [loader, setLoader] = useState(false);
+    const [selectedOrderId, setSelectedOrderId] = useState('');
+    const [orderList, setOrderList] = useState([]);
+    const [drawerTitle, setDrawerTitle] = useState("");
+
+    useState(() => {
+        if (!orderList?.length) {
+            setOrderList(demoList)
+        }
+    })
+
 
     const handleChange = (event: SelectChangeEvent) => {
-        setSelectedOrder(event.target.value);
+        setSelectedOrderId(event.target.value);
     };
-    const { id } = useParams();
-
-    const [drawerTitle, setDrawerTitle] = useState("");
 
     const toggleDrawer = (value: boolean, title: string = "") => {
         setOpen(value)
         setDrawerTitle(title)
     }
 
-    const handleSubmit = (value:boolean, title:string) => {
-        setOpen(value)
-        toast(``, {
-            description: "Order " + title,
-            action: {
-                label: 'close',
-                onClick: () => console.log('close')
-            },
-            position: 'top-center',
-            duration: 2000
-        });
+    const handleClose = () => {
+        setOpen(false)
+        setSelectedOrderId('')
+    }
+
+    const handleSubmit = (value: boolean, title: string) => {
+        if (selectedOrderId) {
+            setOpen(value)
+            setLoader(true)
+            const selectedItem = orderList.find((i: any) => i.orderId === selectedOrderId)
+            const getUpdatedList: any = handleAdd(orderList, selectedItem)
+            setOrderList(getUpdatedList)
+            setSelectedOrderId('')
+            setTimeout(() => {
+                setLoader(false)
+            }, 1000)
+            toast(``, {
+                description: "Order " + title,
+                action: {
+                    label: 'close',
+                    onClick: () => console.log('close')
+                },
+                position: 'top-center',
+                duration: 2000
+            });
+        } else {
+            toast(``, {
+                description: "Please select Order!",
+                action: {
+                    label: 'close',
+                    onClick: () => console.log('close')
+                },
+                position: 'top-center',
+                duration: 2000
+            });
+        }
+
+    }
+
+    const handleAdd = (list: any, selectedbj: any) => {
+        console.log(list, "ppp", selectedbj)
+        const updatedList = list.concat([selectedbj])
+        console.log(updatedList, "updatedList---")
+        return updatedList;
     }
 
     // Central location (Iraq) prop varibale mapCenter
@@ -146,7 +173,15 @@ const PlanDetails = (props: any) => {
                                 <button className="btn btn-sm btn-outline btn-danger text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => handleRemove()}>{"Remove"}</button>
                             </div>
                         </div>
-                        <DragDrop data={UsersData} />
+
+                        {loader ?
+                            <div className="flex justify-center min-h-[250px]">
+                                <ContentLoader />
+                            </div>
+                            :
+                            <DragDrop data={orderList} />
+                        }
+
                     </div>
                     <div className='mt-1 mb-2 lg:w-[60%] h-full'>
                         {/* <img src={toAbsoluteUrl('/media/app/map-img.png')} alt="map" className="w-full" /> */}
@@ -219,18 +254,17 @@ const PlanDetails = (props: any) => {
                         </h3>
                     </div>
                     <div className="flex-wrap gap-2 border-b-0 mt-2 px-4">
-                        
                         <MategrialSelect
                             options={UsersData}
                             optionKey={"orderId"}
-                            selectedOption={selectedOrder}
+                            selectedOption={selectedOrderId}
                             handleChange={handleChange}
                             placeholder=""
                         />
                     </div>
                     <div className="flex justify-between gap-2 px-0 border-b-0 mt-2 px-2 bottom-5 absolute w-full">
-                        <button className="btn btn-sm btn-outline btn-secondary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => toggleDrawer(false)}>Cancel</button>
-                        <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => handleSubmit(false, drawerTitle)}>{"Submit"}</button>
+                        <button className="btn btn-sm btn-outline btn-secondary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => handleClose()}>Cancel</button>
+                        <button className="btn btn-sm btn-outline btn-primary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" disabled={selectedOrderId ? false : true} onClick={() => handleSubmit(false, drawerTitle)}>{"Submit"}</button>
                     </div>
                 </div>
             </Drawer>

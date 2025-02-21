@@ -43,7 +43,7 @@ export const updateOrAdd = (arr: any, key: string, newItem: any) => {
   // get the object have the same key
   const find = arr?.length && arr.find((item: any) => item[key] === newItem[key]);
 
-  if (find) { // the find object is a reference type
+  if (find && key) { // the find object is a reference type
     const ItemIndex = arr.findIndex((x: any) => x[key] === newItem[key]);
     arr[ItemIndex] = { ...find, ...newItem } // update the value
   } else {

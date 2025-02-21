@@ -1,3 +1,4 @@
+import React from "react";
 import { KeenIcon } from "@/components";
 import { toAbsoluteUrl } from "@/utils";
 import {
@@ -8,8 +9,9 @@ import {
 
 import { CSS } from "@dnd-kit/utilities";
 import { useState } from "react";
+import Checkbox from '@mui/material/Checkbox';
 
-const Task = ({ id, data }: any) => {
+const Task = ({ id, data, handleChange, checked }: any) => {
   const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id });
 
   const style = {
@@ -28,10 +30,15 @@ const Task = ({ id, data }: any) => {
     >
       <tr className="border-b hover:bg-muted/30 data-[state=selected]:bg-muted/50 [&amp;_>:last-child]:border-e-0">
         <td className="p-2.5 border align-middle [&amp;:has([role=checkbox])]:p-0">
-          <button type="button" role="checkbox" aria-checked="false" data-state="unchecked" value="on"
+          {/* <button type="button" role="checkbox" aria-checked="false" data-state="unchecked" value="on"
             className="peer size-5 bg-light-light shrink-0 rounded-md border border-input ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=checked]:text-primary-foreground align-[inherit]"
             aria-label="Select row">
-          </button>
+          </button> */}
+          <Checkbox
+            checked={checked.includes(id)}
+            onChange={(event) => handleChange(event, id)}
+            inputProps={{ 'aria-label': 'controlled' }}
+          />
         </td>
         {/* <td className="p-2.5 border align-middle [&amp;:has([role=checkbox])]:p-0 text-gray-800 font-normal">
           {data.operationID}
@@ -84,10 +91,33 @@ const Task = ({ id, data }: any) => {
 
 export const Column = ({ tasks }: any) => {
   const [searchInput, setSearchInput] = useState('');
+  const [checked, setChecked] = React.useState(true);
+  const [checkedAll, setCheckedAll] = React.useState(true);
+  const [checkedList, setCheckedList] = React.useState([]);
+
+  
   // const tableHead = ["Operation ID", "Order ID", "Dimensions", "Weight", "Courier Zone", "From", "To"]
   const tableHead = ["Order ID", "Dimensions", "Weight"]
   const tableColumn = [...tasks]
 
+  const handleChangeAll = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setCheckedAll(event.target.checked);
+  };
+
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>, id:any) => {
+    console.log(event.target.checked, "event.target.checked", id)
+    setChecked(event.target.checked);
+    if(event.target.checked){
+      let updatedList:any = checkedList;
+      updatedList.push(id)
+      setCheckedList(updatedList)
+    }
+    else {
+      let updatedList:any = checkedList.filter((item:any) => item.id !== id);
+      console.log(updatedList, "updatedList")
+      setCheckedList(updatedList)
+    }
+  };
 
   const handleSearchTable = (e: any) => {
     e.preventDefault()
@@ -132,7 +162,12 @@ export const Column = ({ tasks }: any) => {
           <thead className="[&_tr]:border-b">
             <tr className="border-b bg-muted/30 data-[state=selected]:bg-muted [&_>:last-child]:border-e-0">
               <th colSpan={1} className="px-2.5 border-e h-12 text-left rtl:text-right align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pe-0 w-0">
-                <button type="button" role="checkbox" aria-checked="false" data-state="unchecked" value="on" className="peer size-5 bg-light-light shrink-0 rounded-md border border-input ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=checked]:text-primary-foreground align-[inherit]" aria-label="Select all" />
+                <Checkbox
+                  checked={checkedAll}
+                  onChange={handleChangeAll}
+                  inputProps={{ 'aria-label': 'controlled' }}
+                  aria-label="Select all"
+                />
               </th>
               {tableHead.map((head: string, index: number) => {
                 return (
@@ -150,7 +185,7 @@ export const Column = ({ tasks }: any) => {
             </tr>
           </thead>
           <SortableContext items={tasks} strategy={verticalListSortingStrategy}>
-            {tasks.map((task: any) => (<Task id={task.id} data={task} />))}
+            {tasks.map((task: any) => (<Task id={task.id} data={task} checked={checkedList} handleChange={handleChange} />))}
           </SortableContext>
         </table>
       </div>
