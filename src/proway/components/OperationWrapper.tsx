@@ -11,7 +11,7 @@ const OperationWrapper = (props: any) => {
     return (
         <div className={`operation-wrapper w-full overflow-hidden ${mobileMode ? '': 'mt-36'}`}>
             <OperationHeader />
-            <div className={`w-full z-10 mt-10 ${props.contentClass}`}>
+            <div className={`w-full z-10 mt-0 ${props.contentClass}`}>
                 <div className='w-full h-full'>
                     {props.children}
                 </div>

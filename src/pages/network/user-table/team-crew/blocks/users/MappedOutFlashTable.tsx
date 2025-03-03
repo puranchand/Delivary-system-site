@@ -396,7 +396,7 @@ const MappedOutFlashTable = (props: any) => {
     const getUserList: any = getLocalStorage("orderUserList");
 
     const getUserData = () => {
-        if (!getUserList) {
+        if (!getUserList && !getUserList.length) {
             dispatch(handleOrderUserList(data))
             setLocalStorage("orderUserList", data)
         } else {

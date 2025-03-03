@@ -8,13 +8,6 @@ import {
     KeenIcon,
     DataGridRowSelectAll,
     DataGridRowSelect,
-    Menu,
-    MenuToggle,
-    MenuIcon,
-    MenuItem,
-    MenuLink,
-    MenuSub,
-    MenuTitle
 } from '@/components';
 import { ColumnDef, Column, RowSelectionState } from '@tanstack/react-table';
 // import { toast } from 'sonner';
@@ -273,18 +266,22 @@ const CustomersTable = (props: any) => {
     const getUserList:any = getLocalStorage("orderUserList");
 
     const getUserData = () => {
-       
-        if (!getUserList?.length) {
+        if (!getUserList && !getUserList?.length) {
             dispatch(handleOrderUserList(data))
             setLocalStorage("orderUserList", data)
         } else {
             dispatch(handleOrderUserList(getUserList))
+            setLocalStorage("orderUserList", getUserList)
         }
     }
 
     useEffect(() => {
+        dispatch(handleOrderUserList([]))
         removeLocalStorageItem("orderUserList")
-        getUserData()
+        setTimeout(() => {
+            getUserData()
+        }, 1000)
+        
     }, [])
     
     const [searchInput, setSearchInput] = useState('');

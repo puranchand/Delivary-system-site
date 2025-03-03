@@ -383,7 +383,19 @@ img.active-rating {
     }
 }
 
+@media only screen and (max-width: 1023px) {
+    .order-details-conatiner {
+        height: 100% !important;
+    }
+ 
+    .operation-wrapper {
+        height: calc(100% - 7rem);
+        overflow: auto !important;
+    }
+}
+
 @media only screen and (max-width: 1024px) {
+
     .product-image-slider-modal {
         max-width: 691px;
         width: 100%;

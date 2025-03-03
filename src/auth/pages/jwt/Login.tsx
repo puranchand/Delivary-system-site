@@ -13,11 +13,6 @@ import axios from 'axios';
 
 const loginSchema = Yup.object().shape({
   email: Yup.string().email('Invalid email').required('Required'),
-  // Yup.string()
-  //   .email('Wrong email format')
-  //   .min(3, 'Minimum 3 symbols')
-  //   .max(50, 'Maximum 50 symbols')
-  //   .required('Email is required'),
   password: Yup.string()
     .min(3, 'Minimum 3 symbols')
     .max(50, 'Maximum 50 symbols')
@@ -106,15 +101,6 @@ const Login = () => {
         >
           <div className="text-center mb-2.5">
             <h3 className="text-lg font-normal text-gray-900 leading-none mb-2.5">Sign in</h3>
-            {/* <div className="flex items-center justify-center font-medium">
-            <span className="text-2sm text-gray-600 me-1.5">Need an account?</span>
-            <Link
-              to={currentLayout?.name === 'auth-branded' ? '/auth/signup' : '/auth/classic/signup'}
-              className="text-2sm link"
-            >
-              Sign up
-            </Link>
-          </div> */}
           </div>
           {formik.status && <Alert variant="danger">{formik.status}</Alert>}
 

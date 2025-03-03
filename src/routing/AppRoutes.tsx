@@ -1,7 +1,6 @@
 /* eslint-disable prettier/prettier */
 import { ReactElement } from 'react';
 import { Navigate, Route, Routes } from 'react-router';
-import { DefaultPage, Demo1DarkSidebarPage } from '@/pages/dashboards';
 import {
   ProfileDefaultPage,
 } from '@/pages/public-profile';
@@ -10,15 +9,7 @@ import { AuthPage } from '@/auth';
 import { RequireAuth } from '@/auth/RequireAuth';
 import { Demo8Layout } from '@/layouts/demo8';
 import { ErrorsRouting } from '@/errors';
-import {
-  AuthenticationGetStartedPage
-} from '@/pages/authentication';
-import { Dashboard } from '@/proway/pages/Dashboard';
-import Operation from '@/proway/pages/Operation';
 import OperationPlotting from '@/proway/pages/OperationPlotting';
-import OperationPlans from '@/proway/pages/OperationPlans';
-import OperationMappedOut from '@/proway/pages/OperationMappedOut';
-import OperationShipments from '@/proway/pages/OperationShipments';
 import FlashRoute from '@/proway/pages/operationRoute/FlashRoute';
 import BatchRoute from '@/proway/pages/operationRoute/BatchRoute';
 import Domestic from '@/proway/pages/operationRoute/Domestic';

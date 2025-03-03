@@ -12,7 +12,7 @@ const CustomersWrapper = (props: any) => {
     return (
         <div className={`operation-wrapper w-full ${mobileMode ? '': 'mt-36'}`}>
             <CustomerHeader />
-            <div className='w-full z-10 mt-10'>
+            <div className={`w-full z-10 ${mobileMode ? 'mt-6' : ''}`}>
                 <div className='w-full h-full'>
                     {props.children}
                 </div>

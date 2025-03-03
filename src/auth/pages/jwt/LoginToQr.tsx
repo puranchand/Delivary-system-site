@@ -42,7 +42,6 @@ const LoginToQr = () => {
   const [codeInputs, setCodeInputs] = useState(Array(6).fill(''));
   const [copyValue, setCopyValue] = useState(randomQrCode);
   const [copied, setCopied] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
 
   const [loading, setLoading] = useState(false);
   const { login } = useAuthContext();
@@ -110,22 +109,12 @@ const LoginToQr = () => {
           className="h-[100px] w-auto mb-2"
           alt="two-factor-authentication"
         />
-        {/* <img
-          src={toAbsoluteUrl('/media/illustrations/two-factor-authentication.svg')}
-          className="light:hidden h-[100px] w-auto mb-2"
-          alt="two-factor-authentication"
-        /> */}
 
         <div className="text-center mb-1">
           <h3 className="text-lg font-medium text-gray-900">Two-factor authentication</h3>
         </div>
 
         <div className="flex flex-wrap justify-center gap-2.5">
-          {/* <img
-            src={toAbsoluteUrl('/media/illustrations/qr-code.svg')}
-            className="h-[100px] w-auto mb-2"
-            alt="qr-code"
-          /> */}
           <QRCode value={copyValue} className="h-[100px] w-auto mb-2"/>
         </div>
         

@@ -169,6 +169,7 @@ const MultiDragDrop = () => {
   });
 
   const dragEndHandler = (e: DragEndEvent) => {
+    
     const { active, over } = e;
     // Check if item is drag into unknown area
     if (!over || !active.data.current || !over.data.current) return;

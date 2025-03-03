@@ -83,7 +83,7 @@ const OrderDetailWrapper = (props: any) => {
                             <Navbar data={navRoutes} classes="bg-[--tw-header-bg] dark:bg-[--tw-header-bg-dark] mb-1" />
                             {rightSideTab ? <div className='right-tab-wrapper overflow-x-auto'>{rightSideTab()}</div> : ""}
                         </Grid>
-                        <InnerScrollDiv heigth='calc(100vh - 270px)'>
+                        <InnerScrollDiv className="order-details-conatiner" heigth='calc(100vh - 270px)'>
                             {props.children}
                         </InnerScrollDiv>
                     </div>

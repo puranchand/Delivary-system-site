@@ -2,11 +2,21 @@ import { toAbsoluteUrl } from "@/utils";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { Checkbox } from "@mui/material";
+import { useState } from "react";
+// import { Checkbox } from '@/components/ui/checkbox';
 
 const TaskItem = (props: any) => {
   const { data } = props;
   const { id } = data
   const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id });
+  const [isChecked, setIsChecked] = useState(false);
+  const [isCheckedId, setIsCheckedId] = useState("");
+
+  const handleCheck = (e: any, id: string) => {
+    setIsChecked(e.target.checked)
+    setIsCheckedId(id)
+    e.preventDefault();
+  }
 
   return (
     <tr
@@ -21,14 +31,14 @@ const TaskItem = (props: any) => {
       className="border-b hover:bg-muted/30 data-[state=selected]:bg-muted/50 [&amp;_>:last-child]:border-e-0"
     >
       <td className="p-2.5 border align-middle [&amp;:has([role=checkbox])]:p-0">
-        {/* <button type="button" role="checkbox" aria-checked="false" data-state="unchecked" value="on"
-          className="peer size-5 bg-light-light shrink-0 rounded-md border border-input ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=checked]:text-primary-foreground align-[inherit]"
-          aria-label="Select row">
-        </button> */}
-        <Checkbox
-          className="peer size-5 bg-light-light shrink-0 rounded-md border border-input ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=checked]:text-primary-foreground align-[inherit]"
-          aria-label="Select row"
-        />
+        <input
+            type="checkbox"
+            // onChange={(e) => handleCheck(e, props.data?.id)}
+            // checked={data?.id === isCheckedId ? true : false}
+            // checked={isChecked}
+            className="peer size-5 bg-light-light shrink-0 rounded-md border border-input focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=checked]:text-primary-foreground align-[inherit]"
+            aria-label="Select row"
+          />
       </td>
       <td className="p-2.5 border align-middle [&amp;:has([role=checkbox])]:p-0 text-gray-800 font-normal">
         {data.operationID}
