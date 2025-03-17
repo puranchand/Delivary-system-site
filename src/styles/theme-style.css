@@ -16,6 +16,10 @@
    border-color: #F8285A;
 }
 
+.btn-outline.btn-danger {
+    border-color: #F8285A;
+ }
+
 .btn-outline.btn-success {
     border-color: #17C653;
 }
@@ -50,6 +54,12 @@ button.absolute.ring-offset-background {
 
 .btn-secondary i {
     color: #344054;
+}
+
+.btn-outline.btn-voilet {
+    color: rgba(114, 57, 234, 1);
+    border: 1px solid rgba(114, 57, 234, 1);
+    background-color: rgba(114, 57, 234, 0.15);
 }
 
 .no-border {

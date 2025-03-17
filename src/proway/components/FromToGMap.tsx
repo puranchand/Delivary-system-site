@@ -37,6 +37,7 @@ function FromToGMap(props: any) {
   const containerStyle = {
     width: width,
     height: height,
+    minWidth: "300px",
   }
 
   const [map, setMap] = React.useState(null)

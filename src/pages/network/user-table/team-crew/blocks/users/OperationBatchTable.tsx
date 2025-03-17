@@ -69,83 +69,95 @@ const OperationBatchTable = (props: any) => {
                 enableSorting: false,
                 enableHiding: false,
                 meta: {
-                    headerClassName: 'w-0'
+                    headerClassName: 'w-0 p-0.5 px-0.5 justify-center',
                 }
             },
             {
                 accessorFn: (row: ITableData) => row,
                 id: 'operationID',
-                header: ({ column }) => <DataGridColumnHeader title="Operation ID" filter={<ColumnInputFilter column={column} />} column={column} />,
+                header: ({ column }) => <div className='whitespace-nowrap text-center'>Operation ID</div>,
                 enableSorting: true,
                 cell: (info) => {
                     return info.row.original.operationID;
                 },
                 meta: {
-                    className: 'min-w-[100px]',
-                    cellClassName: 'font-normal',
+                    className: 'min-w-[100px] p-0',
+                    cellClassName: 'font-normal p-0.5 whitespace-nowrap text-center text-xs',
+                    headerClassName: 'p-0.5 justify-center'
                 }
             },
             {
                 accessorFn: (row: ITableData) => row,
                 id: 'orderId',
-                header: ({ column }) => <DataGridColumnHeader title="Order ID" filter={<ColumnInputFilter column={column} />} column={column} />,
+                header: ({ column }) => <div className='whitespace-nowrap text-center'>Order ID</div>,
+                // <DataGridColumnHeader title="Order ID" filter={<ColumnInputFilter column={column} />} column={column} />,
                 enableSorting: true,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
                     return row.original.orderId;
                 },
                 meta: {
-                    className: 'min-w-[100px]',
-                    cellClassName: 'font-normal',
+                    className: 'whitespace-nowrap text-center',
+                    cellClassName: 'font-normal p-0.5 whitespace-nowrap text-center text-xs',
+                    headerClassName: 'p-0.5 justify-center'
                 }
             },
             {
                 accessorFn: (row) => row.dimensions,
                 id: 'dimensions',
-                header: ({ column }) => <DataGridColumnHeader title="Dimensions" column={column} />,
+                header: ({ column }) => <div className='whitespace-nowrap text-center'>Dimensions</div>,
+                // <DataGridColumnHeader title="Dimensions" column={column} />,
                 enableSorting: true,
                 cell: (info) => {
                     return info.row.original.dimensions;
                 },
                 meta: {
-                    headerClassName: 'min-w-[80px]',
+                    className: 'whitespace-nowrap text-center lg:hidden',
+                    cellClassName: 'font-normal p-0.5 whitespace-nowrap text-center text-xs lg:hidden',
+                    headerClassName: 'min-w-[80px] p-0.5 justify-center lg:hidden',
                 }
             },
             {
                 accessorFn: (row) => row.status,
                 id: 'weight',
-                header: ({ column }) => <DataGridColumnHeader title="Weight" column={column} />,
+                header: ({ column }) => <div className='whitespace-nowrap text-center'>Weight</div>,
                 enableSorting: true,
                 cell: (info) => {
                     return info.row.original.weight;
                 },
                 meta: {
-                    headerClassName: 'min-w-[80px]'
+                    className: 'whitespace-nowrap text-center',
+                    cellClassName: 'font-normal p-0.5 whitespace-nowrap text-center text-xs',
+                    headerClassName: 'min-w-[50px] p-0.5 justify-center'
                 }
             },
             {
                 accessorFn: (row) => row.courierZone,
                 id: 'courierZone',
-                header: ({ column }) => <DataGridColumnHeader title="Courier Zone" column={column} />,
+                header: ({ column }) => <div className='whitespace-nowrap text-center'>Courier Zone</div>,
+                // <DataGridColumnHeader title="Courier Zone" column={column} />,
                 enableSorting: true,
                 cell: (info) => {
                     return info.row.original.courierZone;
                 },
                 meta: {
-                    headerClassName: 'min-w-[80px]'
+                    className: 'whitespace-nowrap text-center lg:hidden',
+                    cellClassName: 'font-normal p-0.5 whitespace-nowrap text-center text-xs lg:hidden',
+                    headerClassName: 'min-w-[80px] p-0.5 justify-center lg:hidden'
                 }
             },
             {
                 accessorFn: (row) => row.from,
                 id: 'from',
-                header: ({ column }) => <DataGridColumnHeader title="From" column={column} />,
+                header: ({ column }) => <div className='whitespace-nowrap text-center'>From</div>,
+                // <DataGridColumnHeader title="From" column={column} />,
                 enableSorting: true,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
                     return (
                         <div className="flex items-center gap-2">
                             <div className="flex flex-col gap-0.5">
                                 {/* <Link to="" */}
-                                <a href={row.original.fromAddress} target='_blank' className="text-sm font-medium hover:text-primary-active mb-px whitespace-nowrap">
-                                    <span className='min-w-12 inline-block'>{row.original.from}</span>
+                                <a href={row.original.fromAddress} target='_blank' className="text-xs font-medium hover:text-primary-active mb-px whitespace-nowrap">
+                                    <span className='min-w-10 inline-block'>{row.original.from}</span>
                                     <img src={toAbsoluteUrl('/media/app/link-icon.svg')} className='w-auto h-17 inline-block mx-2' alt="link-icon" />
                                 </a>
                             </div>
@@ -153,13 +165,15 @@ const OperationBatchTable = (props: any) => {
                     );
                 },
                 meta: {
-                    headerClassName: 'min-w-[80px]',
-                    cellClassName: 'font-normal',
+                    className: 'whitespace-nowrap text-center',
+                    cellClassName: 'font-normal p-0.5 whitespace-nowrap text-center text-xs',
+                    headerClassName: 'min-w-[80px] p-0.5 justify-center',
                 }
             },
             {
                 id: 'to',
-                header: ({ column }) => <DataGridColumnHeader title="To" column={column} />,
+                header: ({ column }) => <div className='whitespace-nowrap text-center'>To</div>,
+                // <DataGridColumnHeader title="To" column={column} />,
                 enableSorting: false,
                 cell: ({ row }) => {  // 'row' argumentini cell funksiyasiga qo'shdik
                     return (
@@ -167,8 +181,8 @@ const OperationBatchTable = (props: any) => {
                         <div className="flex items-center gap-4">
                             <div className="flex flex-col gap-0.5 whitespace-nowrap">
                                 {/* <Link></Link> */}
-                                <a href={row.original.toAddress} target='_blank' className="text-sm font-medium hover:text-primary-active mb-px">
-                                    <span className='min-w-12 inline-block'>{row.original.to}</span>
+                                <a href={row.original.toAddress} target='_blank' className="text-xs font-medium hover:text-primary-active mb-px">
+                                    <span className='min-w-10 inline-block'>{row.original.to}</span>
                                     <img src={toAbsoluteUrl('/media/app/link-icon.svg')} className='w-auto h-17 inline-block mx-2' alt="link-icon" />
                                 </a>
                             </div>
@@ -176,7 +190,9 @@ const OperationBatchTable = (props: any) => {
                     );
                 },
                 meta: {
-                    headerClassName: 'w-[90px]'
+                    className: 'whitespace-nowrap text-center',
+                    cellClassName: 'font-normal p-0.5 whitespace-nowrap text-center text-xs',
+                    headerClassName: 'w-[80px] p-0.5 justify-center'
                 }
             },
         ],

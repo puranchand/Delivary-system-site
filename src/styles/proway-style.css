@@ -306,6 +306,23 @@ img.active-rating {
     overflow: auto;
 }
 
+.Operation-Batch-split-Table .\[\&\>\[data-container\]\>\[data-table\]\>thead\>tr\>th\:first-child\]\:px-5>[data-container]>[data-table]>thead>tr>th:first-child,
+.Operation-Batch-split-Table .\[\&\>\[data-container\]\>\[data-table\]\>tbody\>tr\>td\:first-child\]\:px-5>[data-container]>[data-table]>tbody>tr>td:first-child {
+    text-align: center;
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+}
+
+.order-label-header {
+    position: absolute;
+    top: -50px;
+}
+
+.details-main-content {
+    position: relative;
+    top: -50px;
+}
+
 @media only screen and (min-width: 1280px) {
     .container-fixed {
         max-width: 100% !important;
@@ -396,6 +413,11 @@ img.active-rating {
 
 @media only screen and (max-width: 1024px) {
 
+    .details-main-content {
+        position: relative;
+        top: -10px;
+    }
+
     .product-image-slider-modal {
         max-width: 691px;
         width: 100%;
@@ -426,6 +448,11 @@ img.active-rating {
 @media only screen and (max-width: 768px) {
     .plotting-wrapper {
         margin-top: 10px;
+    }
+
+    .plan-preview-top-header {
+        justify-content: flex-start !important;
+        overflow: auto;
     }
 }
 

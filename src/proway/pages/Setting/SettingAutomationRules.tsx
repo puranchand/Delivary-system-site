@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { BreadcrumbTypes } from "@/components";
 import Setting from "./Setting";
 import { CommonTable } from "@/proway/tables/CommonTable";
-import { userDataByTitle } from "@/lib/utils";
+import { UniqueId, userDataByTitle } from "@/lib/utils";
 import SettingUserData from "../../data/settingData.json";
 import {
     DataGridColumnHeader,
@@ -36,55 +36,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Separator } from "@/components/ui/separator";
 import { ModalComponent } from "@/proway/components/ModalComponent";
 
-const stagesList: any = [
-    {
-        icon: toAbsoluteUrl('/media/app/shipment-icon/stage-pre-shipment.svg'),
-        title: 'Pre Shipment',
-        description: 'count 4',
-        checked: true
-    },
-    // {
-    //     icon: toAbsoluteUrl('/media/app/shipment-icon/stage-in-transit.svg'),
-    //     title: 'In-Transit',
-    //     description: 'count 6',
-    //     checked: false
-    // },
-    // {
-    //     icon: toAbsoluteUrl('/media/app/shipment-icon/stage-delivery.svg'),
-    //     title: 'Delivery',
-    //     description: 'count 2',
-    //     checked: true
-    // },
-    // {
-    //     icon: toAbsoluteUrl('/media/app/shipment-icon/stage-post-delivery.svg'),
-    //     title: 'Post Delivery',
-    //     description: 'count 2',
-    //     checked: false
-    // }
-];
-
-// const actionList: any = [
-//     {
-//         icon: toAbsoluteUrl('/media/app/shipment-icon/recept-icon.svg'),
-//         title: 'Receipt',
-//         checked: true
-//     },
-//     {
-//         icon: toAbsoluteUrl('/media/app/shipment-icon/create-label.svg'),
-//         title: 'Create Label',
-//         checked: false
-//     },
-//     {
-//         icon: toAbsoluteUrl('/media/app/opration-icon/pause-action.svg'),
-//         title: 'Put On Hold',
-//         checked: true
-//     },
-//     {
-//         icon: toAbsoluteUrl('/media/app/opration-icon/close-action.svg'),
-//         title: 'Cancel',
-//         checked: false
-//     }
-// ];
+const ruleCount = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
 const routeConfig: BreadcrumbTypes = [
     {
@@ -101,10 +53,33 @@ const routeConfig: BreadcrumbTypes = [
 
 const UserList: any = userDataByTitle(SettingUserData, "users")
 
+interface RuleDataType {
+    id: string;
+    rule: number;
+    tiles: string;
+    action: string;
+}
+
+const defaultItem: RuleDataType = {
+    id: UniqueId(0),
+    rule: 1,
+    tiles: "",
+    action: "",
+}
+
+    
+const defaultTileItem:any = {
+    id: UniqueId(9),
+    firstField : "",
+    secondField : "",
+    thirdField: "",
+}
+
 const SettingAutomationRules = () => {
+
     const { id } = useParams()
     const selectedUser: any = UserList.find((data: any) => data.id === id)
-    
+
     const [userDetails, setUserDetails] = useState({
         firstName: "Max",
         lastName: "Smith",
@@ -114,8 +89,22 @@ const SettingAutomationRules = () => {
         address: "888P+WJM, Baghdad, Baghdad Governorate, Iraq",
         walletBalance: "200$",
         city: "Baghdad",
-
     });
+
+
+
+    const [ruleList, setRuleList] = useState<RuleDataType[]>([]);
+    const [tileList, setTileList] = useState<any>([]);
+
+    useEffect(() => {
+        if (!ruleList.length) {
+            setRuleList([defaultItem])
+        }
+
+        if (!tileList.length) {
+            setTileList([defaultTileItem])
+        }
+    }, [])
 
     useEffect(() => {
         if (selectedUser) {
@@ -123,7 +112,26 @@ const SettingAutomationRules = () => {
         }
     }, [])
 
+    const handleAddRule = () => {
+        const newData = {
+            id: UniqueId(ruleList.length + 1),
+            rule: ruleList.length + 1,
+            tiles: "",
+            action: "",
+        }
+        const updatedData: any = ruleList.concat([newData])
+        setRuleList(updatedData)
+    }
+
+   
+
+    const handleDeleteRule = (id: string) => {
+        const updatedList: any = ruleList.filter(val => val.id !== id)
+        setRuleList(updatedList)
+    }
+
     const renderCardItem = (item: any, index: number) => {
+        
         return (
             <div key={index} className="rounded-xl border p-4  gap-2.5 mb-4">
                 <div className="flex items-center justify-between mb-4">
@@ -137,10 +145,10 @@ const SettingAutomationRules = () => {
                     </div>
 
                     <div className="switch switch-sm">
-                        <button className="rounded btn btn-sm btn-outline btn-primary no-hover p-0" >
-                            <img src={"/media/app/blue-pencil.svg"} className="h-[14px] w-[32px] inline-block" alt='view-details' />
+                        <button className="rounded btn btn-sm btn-outline btn-voilet no-hover p-0" >
+                            <img src={"/media/app/duplicate.svg"} className="h-[14px] w-[32px] inline-block" alt='view-details' />
                         </button>
-                        <button className="rounded btn btn-sm btn-outline btn-danger ml-2  no-hover p-0">
+                        <button className="rounded btn btn-sm btn-outline btn-danger ml-2  no-hover p-0" onClick={() => handleDeleteRule(item.id)}>
                             <img src={"/media/app/red-delete-icon.svg"} className="h-[14px] w-[32px] inline-block" alt='view-details' />
                         </button>
                     </div>
@@ -148,17 +156,18 @@ const SettingAutomationRules = () => {
                 <div>
                     <div className="flex">
                         <div className="mr-4">Rules: </div>
-                        <Select defaultValue="">
+                        <Select defaultValue={item.rule}>
                             <SelectTrigger className="w-40" size="sm">
                                 <SelectValue placeholder="All" />
                             </SelectTrigger>
                             <SelectContent className="w-40">
-                                <SelectItem value="1" className='text-left px-2'>
-                                    1
-                                </SelectItem>
-                                <SelectItem value="2" className='text-left px-2'>
-                                    2
-                                </SelectItem>
+                                {ruleCount.map((i: any, index: number) => {
+                                    return (
+                                        <SelectItem value={i} key={index} className='text-left px-2'>
+                                            {i}
+                                        </SelectItem>
+                                    )
+                                })}
                             </SelectContent>
                         </Select>
                     </div>
@@ -168,7 +177,7 @@ const SettingAutomationRules = () => {
                         <label className="input input-sm w-full">
                             <input
                                 type="text"
-                                placeholder="Search"
+                                placeholder=""
                             // value={searchInput}
                             // onChange={(e) => handleSearchTable(e)}
                             />
@@ -243,7 +252,7 @@ const SettingAutomationRules = () => {
                             </Select>
                             <div className="switch switch-sm">
                                 <button className="rounded btn btn-sm btn-outline btn-primary no-hover p-0" >
-                                    <img src={"/media/app/blue-pencil.svg"} className="h-[14px] w-[32px] inline-block" alt='view-details' />
+                                    <img src={"/media/app/blue-plus-icon.svg"} className="h-[14px] w-[32px] inline-block" alt='view-details' />
                                 </button>
                                 <button className="rounded btn btn-sm btn-outline btn-danger ml-2  no-hover p-0">
                                     <img src={"/media/app/red-delete-icon.svg"} className="h-[14px] w-[32px] inline-block" alt='view-details' />
@@ -251,9 +260,7 @@ const SettingAutomationRules = () => {
                             </div>
                         </div>
                     </div>
-
                 </div>
-
             </div>
         );
     };
@@ -261,7 +268,7 @@ const SettingAutomationRules = () => {
     const renderCard = () => {
         return (
             <div className="card-body ">
-                {stagesList.map((item: any, index: number) => {
+                {ruleList.map((item: any, index: number) => {
                     return renderCardItem(item, index);
                 })}
             </div>
@@ -294,7 +301,7 @@ const SettingAutomationRules = () => {
                                     <div className="flex lg:justify-end">
                                         <button
                                             className="min-h-[32px] btn btn-xs text-sm btn-primary btn-outline rounded-l w-auto justify-center whitespace-nowrap mr-2"
-                                            // onClick={() => setIsOpen(!isOpen)}
+                                            onClick={() => handleAddRule()}
                                         >
                                             {"Add New Rule"}
                                         </button>

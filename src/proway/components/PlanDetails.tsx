@@ -15,6 +15,8 @@ import Select, { SelectChangeEvent } from '@mui/material/Select';
 import { toast } from "sonner";
 import MategrialSelect from "./MategrialSelect";
 import { userDataByTitle } from "@/lib/utils";
+import { SelectValue, SelectTrigger, SelectContent, SelectItem } from "@/components/ui/select";
+import GridRow, { GridCol } from "./Grid/MuiGrid";
 
 const OrderProductType: OrderCardTypes = [
     { label: 'Total Weight:', value: '50 kg' },
@@ -33,7 +35,7 @@ interface INavbarMenuItems extends Array<INavbarMenuItem> { }
 const PlanDetails = (props: any) => {
     // const ordersData:any = userDataByTitle(Datalist, "orderList")
     // const ordersOption:any = userDataByTitle(Datalist, "orderListOption")
-    
+
     const { parentPath = "/flash-route", handleCancel } = props;
     const { id } = useParams();
     //   const { pathname } = useLocation();
@@ -161,10 +163,12 @@ const PlanDetails = (props: any) => {
 
     const renderContent = () => {
         return (
-            <InnerScrollDiv className="mt-6 mb-4" heigth={`calc(100vh - 220px)`}>
-                <div className="flex relative w-full mb-2">
+            <InnerScrollDiv className="pt-10 mb-4" 
+            // heigth={`calc(100vh - 220px)`}
+            >
+                <div className="flex relative w-full mb-2 border-b">
                     <div className='mt-1 mb-2 lg:w-[40%] h-full'>
-                        <div className="flex flex-wrap justify-between gap-2 px-0 border-b-0 mt-2 mb-4 items-center">
+                        <div className="flex flex-wrap justify-between gap-2 px-0 border-b-0 mt-2 mb-4 items-center order-label-header">
                             <h3 className="card-title font-medium text-2xl">
                                 {"Orders"}
                             </h3>
@@ -197,15 +201,18 @@ const PlanDetails = (props: any) => {
     }
 
     return (
-        <div className="px-4 overflow-hidden">
+        <div className="px-4 overflow-auto">
             <div className=''>
-                <Grid className="w-full py-2" xlCol="3" lgCol="3" mdCol="3">
-                    <div className="plan-detail-top d-inline-block border-b-0 flex justify-start items-center">
-                        <h3 className="card-title font-medium text-2xl my-2">
-                            {"Plan preview"}
-                        </h3>
-                    </div>
-                    <div className="flex flex-wrap gap-2.5 justify-center lg:justify-end items-center">
+                <GridRow className="w-full py-2" xlCol="2" lgCol="2" mdCol="2">
+                    <GridCol xs={12} sm={12} md={3} lg={3}>
+                        <div className="plan-detail-top d-inline-block border-b-0 flex justify-start items-center">
+                            <h3 className="card-title font-medium text-2xl my-2">
+                                {"Plan preview"}
+                            </h3>
+                        </div>
+                    </GridCol>
+                    <GridCol xs={12} sm={12} md={3} lg={3}>
+                        <div className="flex flex-wrap gap-2.5 justify-center lg:justify-end items-center">
                         <div className="flex items-center">
                             {/* <Select defaultValue="">
                                 <SelectTrigger className="w-60" size="sm">
@@ -219,25 +226,30 @@ const PlanDetails = (props: any) => {
                             </Select> */}
                         </div>
                     </div>
-                    <div className="flex justify-end items-center">
-                        <div className="d-inline-block text-left">
-                            <img src={toAbsoluteUrl("/media/app/delivary-guy.svg")} alt="delivery-guy" />
+                    </GridCol>
+
+                    <GridCol xs={12} sm={12} md={6} lg={6}>
+                        <div className="flex justify-end items-center plan-preview-top-header">
+                            <div className="text-left">
+                                <img src={toAbsoluteUrl("/media/app/delivary-guy.svg")} alt="delivery-guy" style={{minWidth: "100px"}} />
+                            </div>
+                            <div className="d-inline-block text-center">
+                                <div className="text-sm text-gray-600 pb-1 pe-1 text-center">{"Capacity"}</div>
+                                <h3 className="card-title font-medium text-2xl my-2 mx-4">
+                                    {"40 liters"}
+                                </h3>
+                                <button className="btn btn-sm btn-outline btn-info text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base">Loading</button>
+                            </div>
+                            <OrderDetailCard
+                                className="border-0 mx-2 px-2  rounded-lg min-w-[200px]"
+                                detailList={OrderProductType}
+                            />
                         </div>
-                        <div className="d-inline-block text-center">
-                            <div className="text-sm text-gray-600 pb-1 pe-1 text-center">{"Capacity"}</div>
-                            <h3 className="card-title font-medium text-2xl my-2 mx-4">
-                                {"40 liters"}
-                            </h3>
-                            <button className="btn btn-sm btn-outline btn-info text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base">Loading</button>
-                        </div>
-                        <OrderDetailCard
-                            className="border-0 mx-2 px-2  rounded-lg min-w-[200px]"
-                            detailList={OrderProductType}
-                        />
-                    </div>
-                </Grid>
+                    </GridCol>
+
+                </GridRow>
                 <>
-                    <div className="w-full h-full">
+                    <div className="w-full h-full details-main-content">
                         {renderContent()}
                         <div className="flex justify-end gap-2 px-0 border-b-0 mt-2 mx-2 bottom-0 relative w-full bg-white min-h-[60px]">
                             <button className="btn btn-sm btn-outline btn-secondary text-center mx-2 mt-1 min-w-[120px] items-center justify-center text-base" onClick={() => handleCancel(false)}>Cancel</button>

@@ -137,7 +137,7 @@ const SettingUserDetails = () => {
     }
 
     const handleSubmit = () => {
-        dispatch(handleLoading(true));
+        // dispatch(handleLoading(true));
         let updatedList:any []
         if(id){
             updatedList = updateOrAdd(UserList, "id", { ...selectedUser , ...userDetails })
@@ -146,19 +146,12 @@ const SettingUserDetails = () => {
         }
         
         setTimeout(() => {
-           
             setLocalStorage("SettingUserList", updatedList)
             dispatch(handleSettingUserList(updatedList))
             dispatch(handleLoading(false));
+            navigate(`/settings/users`);
         }, 1000)
-        navigate(`/settings/users`);
-       
         setIsEdited(false);
-        
-
-        // setTimeout(() => {
-        //     dispatch(handleLoading(false));
-        // }, 1000)
     }
 
     const handleDiscard = () => {
